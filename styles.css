@@ -1,922 +1,828 @@
 /* ==========================================================================
-   Taipei 101 AI Hub (88F Cloud Command Floor) — Design System & Layout
-   Palette: Architectural Jade, Taipei Limestone, Tuned Mass Damper Brass
+   TAIPEI 101 AI HUB — 3D Interactive Rooftop Diorama & Bottom Control Sheet
    ========================================================================== */
 
 :root {
-  /* Day (早上) Default Architectural Palette */
-  --bg-page: hsl(165, 18%, 95%);
-  --bg-surface: hsl(0, 0%, 100%);
-  --bg-surface-subtle: hsl(165, 16%, 97%);
-  --bg-floor: hsl(168, 22%, 93%);
-  --bg-desk: hsl(0, 0%, 100%);
-  --bg-desk-hover: hsl(166, 28%, 97%);
+  --navy-active: #1c3d6e;
+  --navy-active-text: #ffffff;
+  --glass-bg: rgba(242, 245, 250, 0.78);
+  --glass-bg-strong: rgba(248, 250, 253, 0.9);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --sheet-bg: #dce2ec;
+  --sheet-card: #eef2f7;
+  --sheet-pill-track: #cfd7e4;
+  --text-main: #182232;
+  --text-sub: #4f5d73;
+  --text-muted: #6e7c91;
+  --border-line: rgba(24, 34, 50, 0.1);
+  --shadow-float: 0 8px 24px rgba(15, 26, 44, 0.16);
+  --shadow-badge: 0 4px 12px rgba(12, 22, 38, 0.22);
 
-  --text-primary: hsl(185, 32%, 14%);
-  --text-secondary: hsl(185, 16%, 36%);
-  --text-muted: hsl(185, 12%, 50%);
+  --tag-ok-bg: #dcf4e8;
+  --tag-ok-fg: #136a43;
+  --tag-guess-bg: #fef0d6;
+  --tag-guess-fg: #945907;
+  --tag-unv-bg: #fde4dc;
+  --tag-unv-fg: #9e3518;
+  --tag-boss-bg: #fbdce2;
+  --tag-boss-fg: #a31d36;
 
-  --border-subtle: hsl(170, 16%, 86%);
-  --border-strong: hsl(172, 20%, 74%);
-
-  /* Taipei 101 Bamboo Jade & Wind Damper Brass */
-  --brand-jade: hsl(168, 58%, 30%);
-  --brand-jade-soft: hsl(168, 42%, 90%);
-  --brand-brass: hsl(38, 72%, 44%);
-  --brand-brass-soft: hsl(40, 78%, 92%);
-
-  /* Verification Ledger Semantic Colors */
-  --status-confirmed: hsl(156, 56%, 28%);
-  --status-confirmed-bg: hsl(156, 46%, 93%);
-  --status-guess: hsl(34, 78%, 36%);
-  --status-guess-bg: hsl(38, 84%, 93%);
-  --status-unverified: hsl(16, 70%, 40%);
-  --status-unverified-bg: hsl(18, 80%, 94%);
-  --status-boss: hsl(352, 66%, 42%);
-  --status-boss-bg: hsl(352, 76%, 95%);
-
-  --shadow-soft: 0 8px 24px -6px hsla(185, 35%, 14%, 0.07);
-  --shadow-elevated: 0 16px 36px -8px hsla(185, 35%, 14%, 0.12);
-
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-
-  --font-sans: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-/* Sunset (傍晚) Theme */
-[data-time="dusk"] {
-  --bg-page: hsl(28, 28%, 93%);
-  --bg-surface: hsl(32, 35%, 98%);
-  --bg-surface-subtle: hsl(30, 26%, 95%);
-  --bg-floor: hsl(28, 24%, 90%);
-  --bg-desk: hsl(34, 40%, 99%);
-  --bg-desk-hover: hsl(32, 48%, 95%);
-
-  --text-primary: hsl(20, 32%, 15%);
-  --text-secondary: hsl(20, 18%, 36%);
-  --text-muted: hsl(20, 12%, 50%);
-
-  --border-subtle: hsl(28, 22%, 83%);
-  --border-strong: hsl(26, 26%, 70%);
-
-  --brand-jade: hsl(172, 54%, 28%);
-  --brand-jade-soft: hsl(172, 34%, 89%);
-  --brand-brass: hsl(24, 76%, 45%);
-  --brand-brass-soft: hsl(28, 82%, 91%);
-}
-
-/* Night (晚上) Theme — Taipei 101 Illuminated Jade & Deep Slate */
 [data-time="night"] {
-  --bg-page: hsl(202, 32%, 9%);
-  --bg-surface: hsl(202, 28%, 13%);
-  --bg-surface-subtle: hsl(202, 26%, 16%);
-  --bg-floor: hsl(202, 30%, 11%);
-  --bg-desk: hsl(202, 25%, 16%);
-  --bg-desk-hover: hsl(196, 28%, 20%);
+  --glass-bg: rgba(22, 32, 48, 0.78);
+  --glass-bg-strong: rgba(26, 38, 56, 0.92);
+  --glass-border: rgba(140, 175, 220, 0.22);
+  --sheet-bg: #121b28;
+  --sheet-card: #1a2638;
+  --sheet-pill-track: #0d1520;
+  --text-main: #edf2f9;
+  --text-sub: #a9b8cc;
+  --text-muted: #7c8da6;
+  --border-line: rgba(255, 255, 255, 0.1);
+  --navy-active: #2e62ad;
 
-  --text-primary: hsl(180, 20%, 94%);
-  --text-secondary: hsl(190, 14%, 72%);
-  --text-muted: hsl(195, 12%, 54%);
-
-  --border-subtle: hsl(202, 22%, 22%);
-  --border-strong: hsl(195, 24%, 32%);
-
-  --brand-jade: hsl(164, 62%, 52%);
-  --brand-jade-soft: hsla(164, 58%, 45%, 0.16);
-  --brand-brass: hsl(40, 86%, 60%);
-  --brand-brass-soft: hsla(40, 86%, 56%, 0.16);
-
-  --status-confirmed: hsl(154, 64%, 64%);
-  --status-confirmed-bg: hsla(154, 58%, 40%, 0.16);
-  --status-guess: hsl(38, 88%, 66%);
-  --status-guess-bg: hsla(38, 80%, 45%, 0.16);
-  --status-unverified: hsl(18, 86%, 68%);
-  --status-unverified-bg: hsla(18, 80%, 46%, 0.16);
-  --status-boss: hsl(352, 84%, 70%);
-  --status-boss-bg: hsla(352, 76%, 48%, 0.18);
-
-  --shadow-soft: 0 10px 28px -6px hsla(205, 50%, 4%, 0.55);
-  --shadow-elevated: 0 18px 42px -8px hsla(205, 60%, 3%, 0.72);
+  --tag-ok-bg: rgba(26, 140, 90, 0.22);
+  --tag-ok-fg: #6ee7b7;
+  --tag-guess-bg: rgba(217, 140, 20, 0.22);
+  --tag-guess-fg: #fcd34d;
+  --tag-unv-bg: rgba(220, 85, 45, 0.22);
+  --tag-unv-fg: #fdba74;
+  --tag-boss-bg: rgba(225, 45, 75, 0.25);
+  --tag-boss-fg: #fda4af;
 }
 
-*,
-*::before,
-*::after {
+*, *::before, *::after {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
-body {
+html, body {
   margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
   font-family: var(--font-sans);
-  background-color: var(--bg-page);
-  color: var(--text-primary);
-  line-height: 1.6;
-  transition: background-color 0.35s ease, color 0.35s ease;
-  -webkit-font-smoothing: antialiased;
+  background: var(--sheet-bg);
+  color: var(--text-main);
+  overflow-x: hidden;
 }
 
-.page-shell {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 20px 20px 56px;
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 100vw;
 }
 
 /* ==========================================================================
-   Panoramic Taipei 101 Skyline Hero Stage
+   3D Interactive Viewport Stage
    ========================================================================== */
 
-.skyline-stage {
+.viewport-stage {
   position: relative;
-  border-radius: var(--radius-lg);
+  width: 100%;
+  height: 62vh;
+  min-height: 430px;
+  max-height: 680px;
   overflow: hidden;
-  box-shadow: var(--shadow-elevated);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-  margin-bottom: 24px;
+  user-select: none;
+  touch-action: none;
+  background: #9ecae1;
 }
 
-.skyline-topbar {
+#office-3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+#office-3d-canvas:active {
+  cursor: grabbing;
+}
+
+/* Projected 3D Floating Badges & Nameplates Overlay */
+.overlay-3d-layer {
   position: absolute;
-  top: 16px;
-  left: 16px;
-  right: 16px;
-  z-index: 10;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ai-pin-3d {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -100%);
+  pointer-events: auto;
+  cursor: pointer;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: opacity 0.15s ease;
+  will-change: transform;
+}
+
+.ai-pin-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 2px solid rgba(24, 34, 50, 0.14);
+  box-shadow: var(--shadow-badge);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: transform 0.16s cubic-bezier(0.2, 0.9, 0.3, 1.2), border-color 0.2s ease;
+}
+
+.ai-pin-3d:hover .ai-pin-icon,
+.ai-pin-3d.is-selected .ai-pin-icon {
+  transform: scale(1.14) translateY(-2px);
+  border-color: #1c3d6e;
+}
+
+.ai-pin-3d.is-working .ai-pin-icon {
+  border-color: #e07a16;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.32), var(--shadow-badge);
+}
+
+.ai-pin-icon svg {
+  width: 23px;
+  height: 23px;
+  display: block;
+}
+
+.ai-pin-status-dot {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: #94a3b8;
+}
+
+.ai-pin-3d.is-working .ai-pin-status-dot {
+  background: #f59e0b;
+  animation: pulseBadge 1.4s infinite;
+}
+
+.ai-pin-3d.is-handed .ai-pin-status-dot {
+  background: #10b981;
+}
+
+@keyframes pulseBadge {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.28); }
+}
+
+.ai-nameplate-3d {
+  background: rgba(255, 255, 255, 0.94);
+  color: #182232;
+  border: 1.5px solid #6b5335;
+  border-radius: 5px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.18;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+  text-align: center;
+}
+
+.ai-nameplate-sub {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  color: #5b6b82;
+}
+
+.desk-sign-3d {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -100%);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.desk-sign-ceo {
+  background: #182232;
+  color: #f5c451;
+  border: 1.5px solid #d4af37;
+  padding: 3px 10px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+}
+
+.zone-orb-3d {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -100%);
+  pointer-events: auto;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(248, 250, 253, 0.92);
+  border: 2.5px solid #c5a059;
+  box-shadow: var(--shadow-badge);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: transform 0.15s ease;
+}
+
+.zone-orb-3d:hover {
+  transform: translate(-50%, -105%) scale(1.1);
+}
+
+.ai-speech-pill {
+  background: #1c3d6e;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+  box-shadow: 0 3px 8px rgba(15, 26, 44, 0.25);
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   Floating Frosted Glass HUD Controls inside 3D Viewport
+   ========================================================================== */
+
+.hud-top-row {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 20;
+  display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
+  pointer-events: none;
 }
 
-.hub-brand-plate {
-  background: hsla(0, 0%, 100%, 0.86);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  padding: 10px 16px;
-  border-radius: var(--radius-md);
-  border: 1px solid hsla(180, 20%, 50%, 0.22);
+.hud-pill {
+  pointer-events: auto;
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-float);
+  border-radius: 18px;
+}
+
+.hud-title-pill {
+  padding: 10px 18px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
-[data-time="night"] .hub-brand-plate {
-  background: hsla(202, 32%, 12%, 0.86);
-}
-
-.hub-brand-plate h1 {
+.hud-title-pill h1 {
   margin: 0;
-  font-size: 1.12rem;
-  font-weight: 800;
+  font-size: 1.08rem;
+  font-weight: 900;
   letter-spacing: 0.03em;
-  color: var(--text-primary);
+  color: var(--text-main);
 }
 
-.hub-floor-tag {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: var(--brand-jade-soft);
-  color: var(--brand-jade);
-}
-
-.time-switcher {
-  display: inline-flex;
-  background: hsla(0, 0%, 100%, 0.86);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+.hud-time-pill {
   padding: 4px;
-  border-radius: 12px;
-  border: 1px solid hsla(180, 20%, 50%, 0.22);
-  gap: 4px;
+  display: inline-flex;
+  gap: 2px;
 }
 
-[data-time="night"] .time-switcher {
-  background: hsla(202, 32%, 12%, 0.86);
-}
-
-.time-btn {
+.hud-time-btn {
   border: none;
   background: transparent;
-  color: var(--text-secondary);
+  color: var(--text-main);
   font-family: var(--font-sans);
-  font-size: 0.84rem;
-  font-weight: 600;
-  padding: 6px 14px;
-  border-radius: 9px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 14px;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.time-btn:hover {
-  color: var(--text-primary);
+.hud-time-btn.is-active {
+  background: var(--navy-active);
+  color: var(--navy-active-text);
 }
 
-.time-btn.is-active {
-  background: var(--brand-jade);
-  color: #ffffff;
-}
-
-[data-time="night"] .time-btn.is-active {
-  color: hsl(202, 35%, 8%);
-}
-
-.skyline-art-wrap {
-  width: 100%;
-  height: 290px;
-  position: relative;
-  overflow: hidden;
-}
-
-.skyline-svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-/* Status Banner Bar Below Skyline */
-.skyline-status-strip {
+/* Bottom Floating Controls over 3D Canvas (Matching Reference Image) */
+.hud-bottom-row {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 20;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  padding: 14px 20px;
-  background: var(--bg-surface);
-  border-top: 1px solid var(--border-subtle);
+  gap: 10px;
+  pointer-events: none;
 }
 
-.status-summary-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
-}
-
-.status-kv {
+.hud-vista-group,
+.hud-cam-group {
   display: flex;
   align-items: center;
   gap: 8px;
+  pointer-events: auto;
+}
+
+.hud-glass-btn {
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--text-main);
+  box-shadow: var(--shadow-float);
+  font-family: var(--font-sans);
   font-size: 0.88rem;
-}
-
-.status-kv-label {
-  color: var(--text-muted);
-  font-weight: 500;
-}
-
-.status-kv-val {
   font-weight: 700;
-  color: var(--text-primary);
+  padding: 10px 15px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.18s ease;
 }
 
-.baton-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 10px;
-  border-radius: 6px;
-  background: var(--brand-brass-soft);
-  color: var(--brand-brass);
-  font-weight: 700;
-  font-size: 0.84rem;
+.hud-glass-btn:hover {
+  background: var(--glass-bg-strong);
 }
 
-.baton-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: currentColor;
-  animation: pulseDot 1.8s infinite ease-in-out;
+.hud-glass-btn:active {
+  transform: scale(0.96);
 }
 
-@keyframes pulseDot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.82); }
+.hud-glass-btn.is-active-mode {
+  background: var(--navy-active);
+  color: var(--navy-active-text);
 }
 
-.hub-quick-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-/* ==========================================================================
-   Buttons
-   ========================================================================== */
-
-.btn {
+.hud-icon-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  font-family: var(--font-sans);
-  font-size: 0.85rem;
+  font-size: 1.18rem;
+  border-radius: 15px;
+}
+
+.hud-gesture-hint {
+  position: absolute;
+  bottom: 66px;
+  left: 16px;
+  z-index: 15;
+  pointer-events: none;
+  font-size: 0.74rem;
   font-weight: 600;
-  padding: 8px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-  color: var(--text-primary);
+  color: var(--text-main);
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  padding: 4px 10px;
+  border-radius: 10px;
+  opacity: 0.86;
+}
+
+/* ==========================================================================
+   Bottom Sheet Panel (區域 / 討論 + Zone Icons + Live GitHub Handoff Cards)
+   ========================================================================== */
+
+.bottom-sheet {
+  flex: 1;
+  background: var(--sheet-bg);
+  padding: 14px 16px 36px;
+  border-top: 1px solid var(--border-line);
+}
+
+.sheet-inner {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.snapshot-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 0.84rem;
+  color: var(--text-sub);
+  font-weight: 600;
+}
+
+.snapshot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini-action-btn {
+  border: 1px solid var(--border-line);
+  background: var(--sheet-card);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 10px;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease;
 }
 
-.btn:hover {
-  background: var(--bg-surface-subtle);
-  border-color: var(--border-strong);
-}
-
-.btn:active {
-  transform: translateY(1px);
-}
-
-.btn-primary {
-  background: var(--brand-jade);
-  border-color: var(--brand-jade);
+.mini-action-btn.is-primary {
+  background: var(--navy-active);
   color: #ffffff;
-}
-
-[data-time="night"] .btn-primary {
-  color: hsl(202, 35%, 9%);
-}
-
-.btn-primary:hover {
-  filter: brightness(1.07);
-  background: var(--brand-jade);
-}
-
-.btn-brass {
-  background: var(--brand-brass-soft);
   border-color: transparent;
-  color: var(--brand-brass);
 }
 
-.btn-brass:hover {
-  border-color: var(--brand-brass);
-  background: var(--brand-brass-soft);
-}
-
-/* ==========================================================================
-   Main Two-Column Workspace: 88F Office Floorplan + Selected Seat Console
-   ========================================================================== */
-
-.office-workspace {
+/* Segmented Tab Bar: 區域 | 討論 */
+.main-tab-track {
   display: grid;
-  grid-template-columns: 1.45fr 1fr;
-  gap: 22px;
-  align-items: start;
-  margin-bottom: 28px;
+  grid-template-columns: 1fr 1fr;
+  background: var(--sheet-pill-track);
+  padding: 5px;
+  border-radius: 18px;
+  margin-bottom: 14px;
+  border: 1px solid var(--border-line);
 }
 
-@media (max-width: 980px) {
-  .office-workspace {
-    grid-template-columns: 1fr;
-  }
-}
-
-.panel-surface {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-soft);
-  overflow: hidden;
-}
-
-.panel-header {
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--border-subtle);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.panel-header h2 {
-  margin: 0;
-  font-size: 1.02rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-}
-
-.panel-subtitle {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
-
-/* 88F Taipei 101 Floor Layout around Golden Wind Damper */
-.floor-blueprint {
-  padding: 20px;
-  background: var(--bg-floor);
-  position: relative;
-}
-
-.damper-core-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 12px 16px;
-  margin-bottom: 16px;
-  border-radius: var(--radius-md);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-}
-
-.damper-orb-wrap {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.damper-orb {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 30%, hsl(45, 92%, 72%), hsl(36, 78%, 46%) 70%, hsl(28, 72%, 30%));
-  box-shadow: 0 4px 12px hsla(38, 80%, 45%, 0.35);
-  flex-shrink: 0;
-  animation: damperSway 5s ease-in-out infinite;
-}
-
-@keyframes damperSway {
-  0%, 100% { transform: translateX(-2px); }
-  50% { transform: translateX(2px); }
-}
-
-.damper-title {
-  font-weight: 700;
-  font-size: 0.9rem;
-}
-
-.damper-desc {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-}
-
-.floor-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  font-size: 0.76rem;
-  color: var(--text-secondary);
-}
-
-.legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.legend-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
-
-.desks-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-@media (max-width: 600px) {
-  .desks-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.desk-unit {
-  position: relative;
-  text-align: left;
-  width: 100%;
+.main-tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-main);
   font-family: var(--font-sans);
-  background: var(--bg-desk);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 14px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  padding: 11px 16px;
+  border-radius: 14px;
   cursor: pointer;
-  transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.desk-unit:hover {
-  background: var(--bg-desk-hover);
-  border-color: var(--border-strong);
-  transform: translateY(-2px);
+.main-tab-btn.is-active {
+  background: var(--navy-active);
+  color: var(--navy-active-text);
+  box-shadow: 0 3px 10px rgba(20, 45, 85, 0.25);
 }
 
-.desk-unit.is-selected {
-  border-color: var(--brand-jade);
-  box-shadow: 0 0 0 2px var(--brand-jade-soft);
-}
-
-.desk-unit.is-active-baton {
-  border-color: var(--brand-brass);
-}
-
-.desk-top-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.desk-zone-tag {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-muted);
-}
-
-.desk-state-badge {
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 6px;
-}
-
-.state-working {
-  background: var(--brand-brass-soft);
-  color: var(--brand-brass);
-}
-
-.state-handed {
-  background: var(--status-confirmed-bg);
-  color: var(--status-confirmed);
-}
-
-.state-standby {
-  background: var(--bg-surface-subtle);
-  color: var(--text-muted);
-}
-
-.desk-identity {
+/* 5 Zone Quick-Jump Icon Buttons (🏢 👑 💬 ☕ 🏊) */
+.zone-icons-strip {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 8px;
-}
-
-.desk-avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 0.88rem;
-  background: var(--brand-jade-soft);
-  color: var(--brand-jade);
-  flex-shrink: 0;
-}
-
-.desk-unit.is-active-baton .desk-avatar {
-  background: var(--brand-brass-soft);
-  color: var(--brand-brass);
-}
-
-.desk-name {
-  font-weight: 700;
-  font-size: 0.96rem;
-  color: var(--text-primary);
-  line-height: 1.25;
-}
-
-.desk-role {
-  font-size: 0.78rem;
-  color: var(--text-secondary);
-}
-
-.desk-bubble {
-  font-size: 0.79rem;
-  color: var(--text-secondary);
-  background: var(--bg-surface-subtle);
-  padding: 7px 10px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.desk-io-tag {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-
-/* ==========================================================================
-   Right Column: Seat Command Console (Inspector & 1-Click Prompt Copy)
-   ========================================================================== */
-
-.inspector-body {
-  padding: 20px;
-}
-
-.inspector-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 6px;
   margin-bottom: 14px;
 }
 
-.inspector-title {
-  margin: 0 0 4px;
-  font-size: 1.16rem;
-  font-weight: 800;
-}
-
-.inspector-meta {
-  font-size: 0.83rem;
-  color: var(--text-secondary);
-}
-
-.inspector-duty {
-  font-size: 0.88rem;
-  color: var(--text-primary);
-  background: var(--bg-surface-subtle);
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  margin-bottom: 16px;
-}
-
-.prompt-box-label {
-  display: flex;
+.zone-sq-btn {
+  width: 54px;
+  height: 50px;
+  flex-shrink: 0;
+  border-radius: 15px;
+  border: 2px solid var(--border-line);
+  background: var(--sheet-card);
+  font-size: 1.38rem;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--text-secondary);
-  margin-bottom: 6px;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease;
 }
 
-.prompt-preview {
-  width: 100%;
-  min-height: 148px;
-  resize: vertical;
-  font-family: var(--font-mono);
-  font-size: 0.79rem;
-  line-height: 1.55;
-  padding: 12px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface-subtle);
-  color: var(--text-primary);
-  margin-bottom: 12px;
+.zone-sq-btn:hover {
+  transform: translateY(-1px);
 }
 
-.inspector-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+.zone-sq-btn.is-active {
+  border-color: var(--navy-active);
+  background: rgba(28, 61, 110, 0.12);
 }
 
-.inspector-actions .btn {
-  flex: 1 1 auto;
+[data-time="night"] .zone-sq-btn.is-active {
+  border-color: #5b95e8;
+  background: rgba(91, 149, 232, 0.2);
 }
 
-/* Boss Decision Alert Box */
-.boss-alert-strip {
-  margin-bottom: 24px;
-  padding: 14px 18px;
-  border-radius: var(--radius-md);
-  background: var(--status-boss-bg);
-  border: 1px solid hsla(352, 66%, 45%, 0.28);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.boss-alert-text {
-  font-size: 0.9rem;
-  color: var(--status-boss);
-}
-
-.boss-alert-text strong {
-  font-weight: 800;
-}
-
-/* ==========================================================================
-   Handoff Log Timeline Section (4-Column Verification Cards)
-   ========================================================================== */
-
-.ledger-section {
-  margin-bottom: 32px;
-}
-
-.ledger-list {
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.handoff-entry {
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  background: var(--bg-surface-subtle);
-  overflow: hidden;
-}
-
-.handoff-entry-head {
-  padding: 12px 16px;
-  background: var(--bg-surface);
-  border-bottom: 1px solid var(--border-subtle);
+/* Boss Decision Banner */
+.boss-banner {
+  background: var(--tag-boss-bg);
+  color: var(--tag-boss-fg);
+  border: 1px solid rgba(163, 29, 54, 0.22);
+  border-radius: 14px;
+  padding: 11px 15px;
+  margin-bottom: 14px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-}
-
-.handoff-id-title {
-  font-weight: 800;
-  font-size: 0.95rem;
-}
-
-.handoff-next-tag {
-  font-size: 0.8rem;
+  font-size: 0.86rem;
   font-weight: 600;
-  color: var(--brand-jade);
-  background: var(--brand-jade-soft);
-  padding: 3px 10px;
-  border-radius: 6px;
 }
 
-.handoff-four-grid {
+/* Agent Roster & Dispatch Cards under 區域 Tab */
+.agents-cards-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
-  padding: 16px;
 }
 
-@media (max-width: 768px) {
-  .handoff-four-grid {
+@media (max-width: 720px) {
+  .agents-cards-grid {
     grid-template-columns: 1fr;
   }
 }
 
-.verify-cell {
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+.agent-card {
+  background: var(--sheet-card);
+  border: 1px solid var(--border-line);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-.verify-cell-title {
-  font-size: 0.8rem;
+.agent-card.is-selected {
+  border-color: var(--navy-active);
+  box-shadow: 0 0 0 2px rgba(28, 61, 110, 0.18);
+}
+
+.agent-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.agent-id-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.agent-badge-mini {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.agent-badge-mini svg {
+  width: 22px;
+  height: 22px;
+}
+
+.agent-card-name {
   font-weight: 800;
-  margin-bottom: 6px;
+  font-size: 0.96rem;
+}
+
+.agent-card-role {
+  font-size: 0.78rem;
+  color: var(--text-sub);
+}
+
+.status-pill {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.pill-working { background: var(--tag-guess-bg); color: var(--tag-guess-fg); }
+.pill-handed { background: var(--tag-ok-bg); color: var(--tag-ok-fg); }
+.pill-standby { background: rgba(120, 135, 160, 0.15); color: var(--text-sub); }
+
+.agent-card-activity {
+  font-size: 0.82rem;
+  color: var(--text-sub);
+  background: rgba(120, 135, 160, 0.09);
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+
+.agent-card-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.agent-card-btns button {
+  flex: 1 1 auto;
+}
+
+/* Handoff Discussion Stream under 討論 Tab */
+.discussion-stream {
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.discussion-stream.is-visible {
+  display: flex;
+}
+
+.zone-panel-wrap.is-hidden {
+  display: none;
+}
+
+.handoff-card {
+  background: var(--sheet-card);
+  border: 1px solid var(--border-line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.handoff-card-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+.handoff-next-pill {
+  font-size: 0.78rem;
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: var(--navy-active);
+  color: #ffffff;
+}
+
+.handoff-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px;
+}
+
+@media (max-width: 680px) {
+  .handoff-grid { grid-template-columns: 1fr; }
+}
+
+.h-box {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--border-line);
+  border-radius: 11px;
+  padding: 10px 12px;
+}
+
+[data-time="night"] .h-box {
+  background: rgba(12, 20, 32, 0.5);
+}
+
+.h-box-tag {
   display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
   padding: 2px 8px;
-  border-radius: 5px;
+  border-radius: 6px;
+  margin-bottom: 6px;
 }
 
-.cell-confirmed .verify-cell-title {
-  background: var(--status-confirmed-bg);
-  color: var(--status-confirmed);
-}
+.tag-1 { background: var(--tag-ok-bg); color: var(--tag-ok-fg); }
+.tag-2 { background: var(--tag-guess-bg); color: var(--tag-guess-fg); }
+.tag-3 { background: var(--tag-unv-bg); color: var(--tag-unv-fg); }
+.tag-4 { background: var(--tag-boss-bg); color: var(--tag-boss-fg); }
 
-.cell-guess .verify-cell-title {
-  background: var(--status-guess-bg);
-  color: var(--status-guess);
-}
-
-.cell-unverified .verify-cell-title {
-  background: var(--status-unverified-bg);
-  color: var(--status-unverified);
-}
-
-.cell-boss .verify-cell-title {
-  background: var(--status-boss-bg);
-  color: var(--status-boss);
-}
-
-.verify-list {
+.h-box ul {
   margin: 0;
   padding-left: 18px;
-  font-size: 0.85rem;
-  color: var(--text-primary);
+  font-size: 0.83rem;
+  line-height: 1.5;
 }
 
-.verify-list li + li {
-  margin-top: 4px;
-}
-
-/* ==========================================================================
-   Quick Handoff Markdown Composer Modal
-   ========================================================================== */
-
-.modal-backdrop {
+/* Modal & Toast */
+.modal-mask {
   position: fixed;
   inset: 0;
-  background: hsla(200, 35%, 8%, 0.62);
+  background: rgba(10, 18, 30, 0.62);
   backdrop-filter: blur(4px);
   display: none;
   align-items: center;
   justify-content: center;
   padding: 16px;
-  z-index: 50;
+  z-index: 90;
 }
 
-.modal-backdrop.is-open {
-  display: flex;
-}
+.modal-mask.is-open { display: flex; }
 
-.modal-dialog {
+.modal-box {
   width: 100%;
-  max-width: 640px;
+  max-width: 580px;
   max-height: 90vh;
   overflow-y: auto;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-elevated);
-  padding: 22px;
+  background: var(--sheet-card);
+  color: var(--text-main);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
 }
 
 .modal-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 14px;
-}
-
-.modal-head h3 {
-  margin: 0;
-  font-size: 1.08rem;
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
   margin-bottom: 12px;
 }
 
-@media (max-width: 560px) {
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
+.modal-head h3 { margin: 0; font-size: 1.05rem; }
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
 }
 
-.form-field {
+@media (max-width: 520px) {
+  .field-row { grid-template-columns: 1fr; }
+}
+
+.field-group {
   display: flex;
   flex-direction: column;
   gap: 4px;
   margin-bottom: 10px;
 }
 
-.form-field label {
-  font-size: 0.8rem;
+.field-group label {
+  font-size: 0.78rem;
   font-weight: 700;
-  color: var(--text-secondary);
+  color: var(--text-sub);
 }
 
-.form-field input,
-.form-field select,
-.form-field textarea {
+.field-group input,
+.field-group select,
+.field-group textarea {
   font-family: var(--font-sans);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   padding: 8px 10px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface-subtle);
-  color: var(--text-primary);
+  border-radius: 10px;
+  border: 1px solid var(--border-line);
+  background: var(--sheet-bg);
+  color: var(--text-main);
 }
 
-.toast-banner {
+.toast-msg {
   position: fixed;
-  bottom: 22px;
-  right: 22px;
-  background: var(--text-primary);
-  color: var(--bg-surface);
-  padding: 10px 16px;
-  border-radius: 10px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  box-shadow: var(--shadow-elevated);
+  bottom: 20px;
+  left: 50%;
+  transform: translate(-50%, 16px);
+  background: #182232;
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-float);
   opacity: 0;
-  transform: translateY(10px);
   pointer-events: none;
   transition: opacity 0.2s ease, transform 0.2s ease;
-  z-index: 80;
+  z-index: 120;
 }
 
-.toast-banner.is-visible {
+.toast-msg.is-shown {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate(-50%, 0);
 }
