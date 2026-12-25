@@ -1,0 +1,922 @@
+/* ==========================================================================
+   Taipei 101 AI Hub (88F Cloud Command Floor) — Design System & Layout
+   Palette: Architectural Jade, Taipei Limestone, Tuned Mass Damper Brass
+   ========================================================================== */
+
+:root {
+  /* Day (早上) Default Architectural Palette */
+  --bg-page: hsl(165, 18%, 95%);
+  --bg-surface: hsl(0, 0%, 100%);
+  --bg-surface-subtle: hsl(165, 16%, 97%);
+  --bg-floor: hsl(168, 22%, 93%);
+  --bg-desk: hsl(0, 0%, 100%);
+  --bg-desk-hover: hsl(166, 28%, 97%);
+
+  --text-primary: hsl(185, 32%, 14%);
+  --text-secondary: hsl(185, 16%, 36%);
+  --text-muted: hsl(185, 12%, 50%);
+
+  --border-subtle: hsl(170, 16%, 86%);
+  --border-strong: hsl(172, 20%, 74%);
+
+  /* Taipei 101 Bamboo Jade & Wind Damper Brass */
+  --brand-jade: hsl(168, 58%, 30%);
+  --brand-jade-soft: hsl(168, 42%, 90%);
+  --brand-brass: hsl(38, 72%, 44%);
+  --brand-brass-soft: hsl(40, 78%, 92%);
+
+  /* Verification Ledger Semantic Colors */
+  --status-confirmed: hsl(156, 56%, 28%);
+  --status-confirmed-bg: hsl(156, 46%, 93%);
+  --status-guess: hsl(34, 78%, 36%);
+  --status-guess-bg: hsl(38, 84%, 93%);
+  --status-unverified: hsl(16, 70%, 40%);
+  --status-unverified-bg: hsl(18, 80%, 94%);
+  --status-boss: hsl(352, 66%, 42%);
+  --status-boss-bg: hsl(352, 76%, 95%);
+
+  --shadow-soft: 0 8px 24px -6px hsla(185, 35%, 14%, 0.07);
+  --shadow-elevated: 0 16px 36px -8px hsla(185, 35%, 14%, 0.12);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Sunset (傍晚) Theme */
+[data-time="dusk"] {
+  --bg-page: hsl(28, 28%, 93%);
+  --bg-surface: hsl(32, 35%, 98%);
+  --bg-surface-subtle: hsl(30, 26%, 95%);
+  --bg-floor: hsl(28, 24%, 90%);
+  --bg-desk: hsl(34, 40%, 99%);
+  --bg-desk-hover: hsl(32, 48%, 95%);
+
+  --text-primary: hsl(20, 32%, 15%);
+  --text-secondary: hsl(20, 18%, 36%);
+  --text-muted: hsl(20, 12%, 50%);
+
+  --border-subtle: hsl(28, 22%, 83%);
+  --border-strong: hsl(26, 26%, 70%);
+
+  --brand-jade: hsl(172, 54%, 28%);
+  --brand-jade-soft: hsl(172, 34%, 89%);
+  --brand-brass: hsl(24, 76%, 45%);
+  --brand-brass-soft: hsl(28, 82%, 91%);
+}
+
+/* Night (晚上) Theme — Taipei 101 Illuminated Jade & Deep Slate */
+[data-time="night"] {
+  --bg-page: hsl(202, 32%, 9%);
+  --bg-surface: hsl(202, 28%, 13%);
+  --bg-surface-subtle: hsl(202, 26%, 16%);
+  --bg-floor: hsl(202, 30%, 11%);
+  --bg-desk: hsl(202, 25%, 16%);
+  --bg-desk-hover: hsl(196, 28%, 20%);
+
+  --text-primary: hsl(180, 20%, 94%);
+  --text-secondary: hsl(190, 14%, 72%);
+  --text-muted: hsl(195, 12%, 54%);
+
+  --border-subtle: hsl(202, 22%, 22%);
+  --border-strong: hsl(195, 24%, 32%);
+
+  --brand-jade: hsl(164, 62%, 52%);
+  --brand-jade-soft: hsla(164, 58%, 45%, 0.16);
+  --brand-brass: hsl(40, 86%, 60%);
+  --brand-brass-soft: hsla(40, 86%, 56%, 0.16);
+
+  --status-confirmed: hsl(154, 64%, 64%);
+  --status-confirmed-bg: hsla(154, 58%, 40%, 0.16);
+  --status-guess: hsl(38, 88%, 66%);
+  --status-guess-bg: hsla(38, 80%, 45%, 0.16);
+  --status-unverified: hsl(18, 86%, 68%);
+  --status-unverified-bg: hsla(18, 80%, 46%, 0.16);
+  --status-boss: hsl(352, 84%, 70%);
+  --status-boss-bg: hsla(352, 76%, 48%, 0.18);
+
+  --shadow-soft: 0 10px 28px -6px hsla(205, 50%, 4%, 0.55);
+  --shadow-elevated: 0 18px 42px -8px hsla(205, 60%, 3%, 0.72);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.6;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 20px 20px 56px;
+}
+
+/* ==========================================================================
+   Panoramic Taipei 101 Skyline Hero Stage
+   ========================================================================== */
+
+.skyline-stage {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-elevated);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  margin-bottom: 24px;
+}
+
+.skyline-topbar {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hub-brand-plate {
+  background: hsla(0, 0%, 100%, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid hsla(180, 20%, 50%, 0.22);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+[data-time="night"] .hub-brand-plate {
+  background: hsla(202, 32%, 12%, 0.86);
+}
+
+.hub-brand-plate h1 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--text-primary);
+}
+
+.hub-floor-tag {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--brand-jade-soft);
+  color: var(--brand-jade);
+}
+
+.time-switcher {
+  display: inline-flex;
+  background: hsla(0, 0%, 100%, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid hsla(180, 20%, 50%, 0.22);
+  gap: 4px;
+}
+
+[data-time="night"] .time-switcher {
+  background: hsla(202, 32%, 12%, 0.86);
+}
+
+.time-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.time-btn:hover {
+  color: var(--text-primary);
+}
+
+.time-btn.is-active {
+  background: var(--brand-jade);
+  color: #ffffff;
+}
+
+[data-time="night"] .time-btn.is-active {
+  color: hsl(202, 35%, 8%);
+}
+
+.skyline-art-wrap {
+  width: 100%;
+  height: 290px;
+  position: relative;
+  overflow: hidden;
+}
+
+.skyline-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Status Banner Bar Below Skyline */
+.skyline-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 20px;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.status-summary-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.status-kv {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+
+.status-kv-label {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.status-kv-val {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.baton-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--brand-brass-soft);
+  color: var(--brand-brass);
+  font-weight: 700;
+  font-size: 0.84rem;
+}
+
+.baton-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulseDot 1.8s infinite ease-in-out;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.82); }
+}
+
+.hub-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.btn:hover {
+  background: var(--bg-surface-subtle);
+  border-color: var(--border-strong);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--brand-jade);
+  border-color: var(--brand-jade);
+  color: #ffffff;
+}
+
+[data-time="night"] .btn-primary {
+  color: hsl(202, 35%, 9%);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.07);
+  background: var(--brand-jade);
+}
+
+.btn-brass {
+  background: var(--brand-brass-soft);
+  border-color: transparent;
+  color: var(--brand-brass);
+}
+
+.btn-brass:hover {
+  border-color: var(--brand-brass);
+  background: var(--brand-brass-soft);
+}
+
+/* ==========================================================================
+   Main Two-Column Workspace: 88F Office Floorplan + Selected Seat Console
+   ========================================================================== */
+
+.office-workspace {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 22px;
+  align-items: start;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 980px) {
+  .office-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel-surface {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.panel-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.panel-subtitle {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* 88F Taipei 101 Floor Layout around Golden Wind Damper */
+.floor-blueprint {
+  padding: 20px;
+  background: var(--bg-floor);
+  position: relative;
+}
+
+.damper-core-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.damper-orb-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.damper-orb {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, hsl(45, 92%, 72%), hsl(36, 78%, 46%) 70%, hsl(28, 72%, 30%));
+  box-shadow: 0 4px 12px hsla(38, 80%, 45%, 0.35);
+  flex-shrink: 0;
+  animation: damperSway 5s ease-in-out infinite;
+}
+
+@keyframes damperSway {
+  0%, 100% { transform: translateX(-2px); }
+  50% { transform: translateX(2px); }
+}
+
+.damper-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.damper-desc {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.floor-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.desks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .desks-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.desk-unit {
+  position: relative;
+  text-align: left;
+  width: 100%;
+  font-family: var(--font-sans);
+  background: var(--bg-desk);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.desk-unit:hover {
+  background: var(--bg-desk-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.desk-unit.is-selected {
+  border-color: var(--brand-jade);
+  box-shadow: 0 0 0 2px var(--brand-jade-soft);
+}
+
+.desk-unit.is-active-baton {
+  border-color: var(--brand-brass);
+}
+
+.desk-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.desk-zone-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.desk-state-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.state-working {
+  background: var(--brand-brass-soft);
+  color: var(--brand-brass);
+}
+
+.state-handed {
+  background: var(--status-confirmed-bg);
+  color: var(--status-confirmed);
+}
+
+.state-standby {
+  background: var(--bg-surface-subtle);
+  color: var(--text-muted);
+}
+
+.desk-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.desk-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.88rem;
+  background: var(--brand-jade-soft);
+  color: var(--brand-jade);
+  flex-shrink: 0;
+}
+
+.desk-unit.is-active-baton .desk-avatar {
+  background: var(--brand-brass-soft);
+  color: var(--brand-brass);
+}
+
+.desk-name {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.desk-role {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.desk-bubble {
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+  background: var(--bg-surface-subtle);
+  padding: 7px 10px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.desk-io-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Right Column: Seat Command Console (Inspector & 1-Click Prompt Copy)
+   ========================================================================== */
+
+.inspector-body {
+  padding: 20px;
+}
+
+.inspector-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.inspector-title {
+  margin: 0 0 4px;
+  font-size: 1.16rem;
+  font-weight: 800;
+}
+
+.inspector-meta {
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+}
+
+.inspector-duty {
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  background: var(--bg-surface-subtle);
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+}
+
+.prompt-box-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.prompt-preview {
+  width: 100%;
+  min-height: 148px;
+  resize: vertical;
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+  line-height: 1.55;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-subtle);
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.inspector-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.inspector-actions .btn {
+  flex: 1 1 auto;
+}
+
+/* Boss Decision Alert Box */
+.boss-alert-strip {
+  margin-bottom: 24px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: var(--status-boss-bg);
+  border: 1px solid hsla(352, 66%, 45%, 0.28);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.boss-alert-text {
+  font-size: 0.9rem;
+  color: var(--status-boss);
+}
+
+.boss-alert-text strong {
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   Handoff Log Timeline Section (4-Column Verification Cards)
+   ========================================================================== */
+
+.ledger-section {
+  margin-bottom: 32px;
+}
+
+.ledger-list {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.handoff-entry {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-subtle);
+  overflow: hidden;
+}
+
+.handoff-entry-head {
+  padding: 12px 16px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.handoff-id-title {
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.handoff-next-tag {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--brand-jade);
+  background: var(--brand-jade-soft);
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+
+.handoff-four-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px;
+}
+
+@media (max-width: 768px) {
+  .handoff-four-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.verify-cell {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.verify-cell-title {
+  font-size: 0.8rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 5px;
+}
+
+.cell-confirmed .verify-cell-title {
+  background: var(--status-confirmed-bg);
+  color: var(--status-confirmed);
+}
+
+.cell-guess .verify-cell-title {
+  background: var(--status-guess-bg);
+  color: var(--status-guess);
+}
+
+.cell-unverified .verify-cell-title {
+  background: var(--status-unverified-bg);
+  color: var(--status-unverified);
+}
+
+.cell-boss .verify-cell-title {
+  background: var(--status-boss-bg);
+  color: var(--status-boss);
+}
+
+.verify-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.verify-list li + li {
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   Quick Handoff Markdown Composer Modal
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: hsla(200, 35%, 8%, 0.62);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.modal-backdrop.is-open {
+  display: flex;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-elevated);
+  padding: 22px;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.modal-head h3 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 560px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.form-field label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-subtle);
+  color: var(--text-primary);
+}
+
+.toast-banner {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: var(--text-primary);
+  color: var(--bg-surface);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-elevated);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 80;
+}
+
+.toast-banner.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
