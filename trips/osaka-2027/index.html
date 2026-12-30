@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大阪 5 天 4 夜雙人慢旅地圖與手冊（2027/03/09–03/13）｜台北 101 AI 總部</title>
+  <meta name="description" content="2027/3/9-3/13 雙人大阪旅遊完整行程、互動式旅行地圖、精細時段規劃與雙人費用預算手冊（無奈良、環球、大阪城）。" />
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --surface: #ffffff;
+      --surface-soft: #faf8f4;
+      --ink: #1c2430;
+      --ink-sub: #4b5563;
+      --ink-muted: #6b7280;
+      --border: #e5dfd5;
+      --accent: #b83b3b; /* Japanese Vermilion */
+      --accent-soft: #fbecec;
+      --indigo: #1f3a5f; /* Aizome Indigo */
+      --indigo-soft: #eaf0f8;
+      --jade: #1f6f5b;
+      --jade-soft: #e6f4f0;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --d1: #d94e4e;
+      --d2: #2563eb;
+      --d3: #0d9488;
+      --d4: #d97706;
+      --d5: #7c3aed;
+      --radius: 16px;
+      --shadow: 0 10px 28px -8px rgba(28, 36, 48, 0.08);
+      --font: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+
+    /* Editorial Cover Header */
+    .cover {
+      background: linear-gradient(135deg, #1b3152 0%, #24456d 55%, #1d575b 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 28px 28px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .cover-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      margin-bottom: 10px;
+    }
+    .cover h1 {
+      margin: 0 0 6px;
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+    }
+    .cover-sub {
+      margin: 0;
+      font-size: 0.94rem;
+      color: rgba(255, 255, 255, 0.86);
+    }
+    .cover-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.12s ease;
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .btn:active { transform: translateY(1px); }
+    .btn-light {
+      background: #ffffff;
+      color: var(--indigo);
+      border-color: #ffffff;
+    }
+    .btn-light:hover { background: #eef3fa; }
+
+    /* Trip Meta Cards inside Cover */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 860px) { .meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .meta-grid { grid-template-columns: 1fr; } }
+    .meta-card {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .meta-label {
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.76);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .meta-val {
+      font-size: 0.94rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .meta-note {
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 3px;
+    }
+
+    /* Notice Strip for Hotel Branch Verification */
+    .notice-bar {
+      background: var(--amber-soft);
+      border: 1px solid #f59e0b66;
+      color: #78350f;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 22px;
+      font-size: 0.86rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Section Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+    .card-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-head h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+    .card-sub {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    /* Day Filter Pills */
+    .day-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .day-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .day-pill:hover { border-color: var(--indigo); }
+    .day-pill.is-active {
+      background: var(--indigo);
+      color: #ffffff;
+      border-color: var(--indigo);
+    }
+
+    /* Interactive Travel Map Workspace */
+    .map-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 0;
+    }
+    @media (max-width: 900px) { .map-layout { grid-template-columns: 1fr; } }
+
+    .map-canvas-wrap {
+      background: #e9f2f7;
+      position: relative;
+      border-right: 1px solid var(--border);
+      min-height: 440px;
+    }
+    @media (max-width: 900px) {
+      .map-canvas-wrap { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+    .osaka-map-svg {
+      width: 100%;
+      height: 100%;
+      min-height: 440px;
+      display: block;
+    }
+    .map-pin { cursor: pointer; transition: opacity 0.2s ease, transform 0.15s ease; }
+    .map-pin.is-dim { opacity: 0.22; }
+    .map-pin:hover circle.pin-bg { filter: brightness(1.1); }
+    .map-route { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: opacity 0.25s ease; }
+
+    .map-inspector {
+      padding: 18px 20px;
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .pin-detail-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .pin-detail-title {
+      margin: 0 0 6px;
+      font-size: 1.16rem;
+      font-weight: 900;
+    }
+    .pin-detail-time {
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--indigo);
+      margin-bottom: 10px;
+    }
+    .pin-detail-desc {
+      font-size: 0.88rem;
+      color: var(--ink-sub);
+      margin: 0 0 12px;
+    }
+    .pin-cost-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      margin-bottom: 10px;
+    }
+    .pin-tip-box {
+      background: var(--jade-soft);
+      color: var(--jade);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .gmap-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--indigo);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .gmap-btn:hover { filter: brightness(1.08); }
+
+    /* Timeline Days */
+    .days-container {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .day-block {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .day-header {
+      padding: 14px 18px;
+      color: #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .day-header h3 {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+    }
+    .day-cost-pill {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .timeline-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .timeline-table tr {
+      border-bottom: 1px solid var(--border);
+    }
+    .timeline-table tr:last-child { border-bottom: none; }
+    .timeline-table td {
+      padding: 12px 14px;
+      vertical-align: top;
+      font-size: 0.88rem;
+    }
+    .col-check { width: 34px; text-align: center; }
+    .col-time {
+      width: 118px;
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--indigo);
+      white-space: nowrap;
+    }
+    .col-price {
+      width: 155px;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .cat-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .cat-flight { background: #e0e7ff; color: #3730a3; }
+    .cat-transit { background: #e0f2fe; color: #0369a1; }
+    .cat-spot { background: #fce7f3; color: #9d174d; }
+    .cat-food { background: #ffedd5; color: #9a3412; }
+    .cat-shop { background: #f3e8ff; color: #6b21a8; }
+    .cat-onsen { background: #dcfce7; color: #166534; }
+
+    .item-title { font-weight: 800; color: var(--ink); }
+    .item-detail { font-size: 0.82rem; color: var(--ink-sub); margin-top: 3px; }
+    .item-gmap {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 0.75rem;
+      color: var(--indigo);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .item-gmap:hover { text-decoration: underline; }
+    .price-main { font-family: var(--mono); font-weight: 800; color: var(--ink); }
+    .price-sub { font-size: 0.74rem; color: var(--ink-muted); display: block; }
+
+    @media (max-width: 700px) {
+      .timeline-table, .timeline-table tbody, .timeline-table tr, .timeline-table td { display: block; width: 100%; }
+      .timeline-table tr { padding: 10px 14px; }
+      .timeline-table td { padding: 2px 0; }
+      .col-check { display: inline-block !important; width: auto; margin-right: 6px; }
+      .col-time { display: inline-block !important; width: auto; }
+      .col-price { text-align: left; margin-top: 4px; }
+    }
+
+    /* Budget Summary Grid */
+    .budget-body { padding: 18px 20px; }
+    .rate-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      color: var(--ink-sub);
+    }
+    .rate-input {
+      width: 76px;
+      font-family: var(--mono);
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+    }
+    .budget-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 860px) { .budget-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .b-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .b-card.is-total {
+      background: var(--indigo);
+      color: #ffffff;
+      border-color: var(--indigo);
+    }
+    .b-label { font-size: 0.78rem; font-weight: 700; opacity: 0.8; margin-bottom: 4px; }
+    .b-jpy { font-family: var(--mono); font-size: 1.15rem; font-weight: 900; }
+    .b-twd { font-size: 0.78rem; opacity: 0.82; margin-top: 2px; }
+
+    /* Handbook Checklist Grid */
+    .handbook-grid {
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 740px) { .handbook-grid { grid-template-columns: 1fr; } }
+    .hb-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .hb-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--indigo);
+    }
+    .hb-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.84rem;
+      color: var(--ink-sub);
+    }
+    .hb-list li + li { margin-top: 6px; }
+
+    /* Print / PDF Stylesheet */
+    @media print {
+      body { background: #ffffff; }
+      .wrap { padding: 0; max-width: 100%; }
+      .cover-actions, .day-pills, .gmap-btn, .item-gmap, .col-check, .rate-bar input { display: none !important; }
+      .card, .day-block { box-shadow: none; break-inside: avoid; }
+      .map-layout { grid-template-columns: 1.2fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Cover Header -->
+    <header class="cover">
+      <div class="cover-top">
+        <div>
+          <span class="cover-kicker">🏙️ 台北 101 AI 總部・首發實戰專案 #001</span>
+          <h1>大阪 5 天 4 夜雙人慢旅地圖與手冊</h1>
+          <p class="cover-sub">2027/03/09 (二) – 03/13 (六)｜純大阪深度＋北大阪勝尾寺＋中之島美術館＆北濱河岸＋阿倍野利久牛舌＋臨空城 Outlet</p>
+        </div>
+        <div class="cover-actions">
+          <button type="button" class="btn btn-light" onclick="window.print()">🖨️ 列印 / 存成 PDF 手冊</button>
+          <a class="btn" href="https://freewind0000-ship-it.github.io/taipei-101-ai-hub/" target="_blank" rel="noopener noreferrer">🏙️ 回台北 101 AI 總部</a>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-card">
+          <div class="meta-label">✈️ 去程航班（3/9 週二）</div>
+          <div class="meta-val">台灣虎航 IT210</div>
+          <div class="meta-note">桃園 T1 06:55 → 關西 T1 10:25</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">✈️ 回程航班（3/13 週六）</div>
+          <div class="meta-val">長榮航空 BR129（酬賓票）</div>
+          <div class="meta-note">關西 T1 18:10 → 桃園 T2 20:25</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">🏠 4 晚住宿基地（已確認）</div>
+          <div class="meta-val">11號公寓式旅館 2（日本橋）</div>
+          <div class="meta-note">Kuromon 2｜日本橋 2-1-19（日本橋站 5 分 / 難波 8 分）</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">💰 當地雙人預估總開銷</div>
+          <div class="meta-val" id="cover-total-jpy">計算中...</div>
+          <div class="meta-note" id="cover-total-twd">含交通＋門票＋餐飲（不含機酒與購物）</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Confirmed Preferences Bar -->
+    <div class="notice-bar" style="background: var(--jade-soft); border-color: #1f6f5b44; color: var(--jade);">
+      <div>
+        <strong>✅ 老闆拍板定案版（v1.2）：</strong>鎖定住宿 <strong>Apartment Hotel 11 Kuromon 2（日本橋 2-1-19）</strong>；全程<strong>零奈良・零環球・零大阪城・零溫泉・零海遊館</strong>；涵蓋<strong>生食海鮮</strong>（木津市場＋黑門市場＋難波頂級壽司）、<strong>阿倍野 12F 仙臺たんや利久厚切牛舌</strong>，與 <strong>Day 5 臨空城 Outlet</strong> 最後血拚直奔機場！
+      </div>
+    </div>
+
+    <!-- Interactive Travel Map Card -->
+    <section class="card" aria-labelledby="map-heading">
+      <div class="card-head">
+        <div>
+          <h2 id="map-heading">🗺️ 互動式大阪 5 日旅行地圖</h2>
+          <div class="card-sub">切換天數可看當日動線箭頭；點擊地圖任一編號地標即可查看精確時段、雙人價格與 Google Maps 導航</div>
+        </div>
+        <div class="day-pills" id="map-day-pills">
+          <button type="button" class="day-pill is-active" data-day="all">5 天全覽</button>
+          <button type="button" class="day-pill" data-day="1">Day 1 難波道頓堀</button>
+          <button type="button" class="day-pill" data-day="2">Day 2 勝尾寺・梅田</button>
+          <button type="button" class="day-pill" data-day="3">Day 3 木津・中之島・北濱</button>
+          <button type="button" class="day-pill" data-day="4">Day 4 橘子街・阿倍野牛舌</button>
+          <button type="button" class="day-pill" data-day="5">Day 5 黑門・臨空城 Outlet</button>
+        </div>
+      </div>
+
+      <div class="map-layout">
+        <div class="map-canvas-wrap">
+          <svg class="osaka-map-svg" id="osaka-map-svg" viewBox="0 0 760 520" aria-label="大阪雙人五日遊互動路線地圖">
+            <defs>
+              <linearGradient id="bayWater" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#c9e4f2" />
+                <stop offset="100%" stop-color="#a8d5ea" />
+              </linearGradient>
+            </defs>
+            <!-- Osaka Bay Water (Left/Southwest) -->
+            <rect x="0" y="0" width="760" height="520" fill="url(#bayWater)" />
+            <!-- Osaka Landmass & Minoh Mountains -->
+            <path d="M220,0 L760,0 L760,520 L270,520 Q285,435 235,380 Q190,335 215,270 Q245,210 250,150 Q255,75 220,0 Z" fill="#f5f1e8" stroke="#d5ccb9" stroke-width="2" />
+            <!-- Artificial Islands: Tempozan & KIX Airport Island -->
+            <rect x="125" y="218" width="92" height="44" rx="10" fill="#ece6da" stroke="#c8bfa8" stroke-width="1.5" />
+            <rect x="60" y="454" width="115" height="44" rx="12" fill="#e5eef4" stroke="#8ab4cf" stroke-width="1.8" />
+            <!-- Sky Gate Bridge KIX <-> Rinku -->
+            <line x1="175" y1="476" x2="262" y2="462" stroke="#64748b" stroke-width="3.5" stroke-dasharray="5,3" />
+            <!-- Yodo River & Dotonbori Canal Hints -->
+            <path d="M240,145 Q420,130 760,92" fill="none" stroke="#9ecae1" stroke-width="12" opacity="0.65" />
+            <path d="M250,272 L575,272" fill="none" stroke="#9ecae1" stroke-width="5" opacity="0.55" />
+
+            <!-- Zone Watermark Labels -->
+            <text x="58" y="38" fill="#477a96" font-size="13" font-weight="800" letter-spacing="2">OSAKA BAY 大阪灣</text>
+            <text x="555" y="46" fill="#6b8068" font-size="12" font-weight="700">北大阪・箕面山區</text>
+            <text x="565" y="160" fill="#8c8070" font-size="12" font-weight="700">北區・梅田商圈</text>
+            <text x="575" y="295" fill="#8c8070" font-size="12" font-weight="700">中央區・難波 / 心齋橋</text>
+            <text x="560" y="395" fill="#8c8070" font-size="12" font-weight="700">浪速區・天王寺阿倍野</text>
+            <text x="78" y="481" fill="#1f3a5f" font-size="11" font-weight="800">關西國際機場 KIX</text>
+
+            <!-- Rail Corridor Hints -->
+            <path d="M445,50 L445,380" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="4,4" fill="none" />
+            <path d="M445,300 L275,460 L125,476" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="4,4" fill="none" />
+
+            <!-- Dynamic Routes & Pins Layers -->
+            <g id="map-routes-layer"></g>
+            <g id="map-pins-layer"></g>
+          </svg>
+        </div>
+
+        <aside class="map-inspector" id="map-inspector">
+          <div>
+            <span class="pin-detail-badge" id="ins-badge" style="background: var(--indigo);">🏠 住宿基地</span>
+            <h3 class="pin-detail-title" id="ins-title">11號公寓式旅館 2（日本橋 Kuromon 2）</h3>
+            <div class="pin-detail-time" id="ins-time">3/9 11:35 寄放行李・15:00 入住 ～ 3/13 10:00 退房</div>
+            <p class="pin-detail-desc" id="ins-desc">地址：大阪市中央區日本橋 2-1-19。步行 5 分鐘至地鐵日本橋站 10 號出口、8 分鐘至南海難波站。附設廚房與洗衣機，雙人連住 4 晚採買與放戰利品都超方便！</p>
+            <div class="pin-cost-box" id="ins-cost">
+              <strong>雙人費用參考：</strong>已預訂住宿（交通基點：日本橋／難波）
+            </div>
+            <div class="pin-tip-box" id="ins-tip">
+              💡 實戰建議：點選左側地圖上任意編號圓點，或切換上方「Day 1 ～ Day 5」查看每日完整路線！
+            </div>
+          </div>
+          <a class="gmap-btn" id="ins-gmap" href="https://www.google.com/maps/search/?api=1&query=Apartment+Hotel+11+Kuromon+2+Osaka" target="_blank" rel="noopener noreferrer">
+            📍 在 Google Maps 開啟導航 ↗
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2-Person Budget Summary Card -->
+    <section class="card" aria-labelledby="budget-heading">
+      <div class="card-head">
+        <div>
+          <h2 id="budget-heading">💴 雙人 5 天 4 夜費用總預算表（不含機票・住宿・個人購物）</h2>
+          <div class="card-sub">所有票價均已核對 2026–2027 最新資訊（含南海 Rapi:t 電子票、勝尾寺 IC 巴士、中之島美術館特展、阿倍野新票價與利久厚切牛舌）</div>
+        </div>
+      </div>
+      <div class="budget-body">
+        <div class="rate-bar">
+          <span>即時匯率試算：1 日圓 (JPY) ＝ <input type="number" id="fx-rate" class="rate-input" value="0.21" step="0.005" min="0.15" max="0.35" /> 新台幣 (TWD)</span>
+          <span>（提示：修改上方匯率，全手冊台幣試算金額將即時重算）</span>
+        </div>
+        <div class="budget-grid" id="budget-summary-grid"></div>
+      </div>
+    </section>
+
+    <!-- Minute-by-Minute 5-Day Itinerary Card -->
+    <section class="card" aria-labelledby="timeline-heading">
+      <div class="card-head">
+        <div>
+          <h2 id="timeline-heading">📅 每日精細時段行程表（幾點到幾點＋雙人費用）</h2>
+          <div class="card-sub">可勾選前方核取方塊作為現場打卡清單；點擊地標旁的「地圖 ↗」可直接跳轉 Google Maps</div>
+        </div>
+      </div>
+      <div class="days-container" id="days-container"></div>
+    </section>
+
+    <!-- Practical Handbook & Pre-Trip Checklist -->
+    <section class="card" aria-labelledby="handbook-heading">
+      <div class="card-head">
+        <div>
+          <h2 id="handbook-heading">📘 雙人行前必讀手冊與避坑清單</h2>
+          <div class="card-sub">出發前 7 天照這份清單檢查，現場零排隊、零踩雷</div>
+        </div>
+      </div>
+      <div class="handbook-grid">
+        <div class="hb-box">
+          <h3>🎫 必先預訂票券與關鍵規則</h3>
+          <ul class="hb-list">
+            <li><strong>南海特急 Rapi:t 電子票</strong>：官網或 Klook/KKday 預購成人 <code>¥1,410/人</code>（比現場 ¥1,670 省 ¥260），QR Code 直接感應進站。</li>
+            <li><strong>勝尾寺阪急巴士（Day 2 必看！）</strong>：2026/10/1 起<strong>不收現金</strong>！務必準備好 Apple Pay Suica/ICOCA 或實體交通卡，單程 ¥800/人。</li>
+            <li><strong>大阪中之島美術館（Day 3）</strong>：週一休館，<strong>3/11 (四) 10:00–17:00 正常開館</strong>！戶外巨大太空貓 <code>SHIP'S CAT</code> 免費拍；特展門票現場或官網購票約 <code>¥1,800/人</code>（已避開整修中的東洋陶磁美術館）。</li>
+            <li><strong>阿倍野 HARUKAS 300 ＆ 利久牛舌（Day 4）</strong>：展望台現場 ¥2,200，Klook/KKday 兌換前可退且常有優惠（約 NT$380–420）；看完夜景直下 12F「<strong>仙臺たんや 利久</strong>」，週五晚餐尖峰建議提前抽號或於 Tabelog 預約。</li>
+          </ul>
+        </div>
+        <div class="hb-box">
+          <h3>✈️ 機場、行李與交通攻略</h3>
+          <ul class="hb-list">
+            <li><strong>去程虎航 IT210（06:55 起飛）</strong>：建議 <strong>04:45 前</strong>抵達桃園第一航廈 7 號櫃檯報到（起飛前 45 分鐘關櫃）。</li>
+            <li><strong>行前填寫 Visit Japan Web</strong>：出發前截圖入境與海關申報 QR Code，縮短 10:25 抵達關西機場的排隊時間。</li>
+            <li><strong>Day 5 臨空城 Outlet 行李寄放</strong>：南海臨空城站 <code>Rinku Papilio</code> 人工寄放每件 <strong>¥500</strong>（09:00–19:00，支援刷卡與現金），逛完 250 間品牌店取行李搭 1 站電車（5 分鐘）直達關西機場 T1。</li>
+            <li><strong>回程長榮 BR129（18:10 起飛）</strong>：最晚 <strong>15:20</strong> 抵達關西機場 T1 長榮櫃檯託運與退稅檢查，留足安檢與免稅店採買時間。</li>
+            <li><strong>日本橋公寓式旅館優點</strong>：房內配有洗衣機，衣服帶 3 套輪換即可，把行李重量留給臨空城 Outlet 戰利品！</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const DAY_META = {
+      1: { color: '#d94e4e', title: 'Day 1｜3/9 (二) 抵達大阪・難波美食・道頓堀遊船・心齋橋' },
+      2: { color: '#2563eb', title: 'Day 2｜3/10 (三) 勝尾寺滿山達摩・中崎町文青咖啡・梅田空中庭園夜景' },
+      3: { color: '#0d9488', title: 'Day 3｜3/11 (四) 木津市場生食・中之島美術館・北濱河岸咖啡・天神橋筋・壽司大餐' },
+      4: { color: '#d97706', title: 'Day 4｜3/12 (五) 難波八阪神社・堀江橘子街・通天閣串炸・阿倍野 300 夜景＆利久牛舌' },
+      5: { color: '#7c3aed', title: 'Day 5｜3/13 (六) 黑門市場早午餐・臨空城 Outlet 最後血拚・長榮 BR129 返台' }
+    };
+
+    const MAP_PINS = [
+      { id: 'hotel', day: 0, label: '🏠', x: 455, y: 295, name: '11號公寓式旅館 2（日本橋 Kuromon 2）', time: '3/9 11:35 寄放 ～ 3/13 10:00 退房', cost: '已預訂（日本橋 2-1-19）', desc: '4 晚連住基地，步行 5 分到日本橋站、8 分到南海難波站，房內有廚房與洗衣機。', tip: '去回程搭南海電鐵都非常順路，晚上逛完道頓堀直接走路回房！', query: 'Apartment Hotel 11 Kuromon 2 Osaka' },
+      // Day 1
+      { id: 'kix-in', day: 1, seq: 1, x: 115, y: 474, name: '關西國際機場 KIX (T1)', time: 'Day 1｜10:25–11:20', cost: '特急 Rapi:t 雙人 ¥2,820', desc: '虎航 IT210 預計 10:25 抵達 T1，通關領行李後搭南海特急 Rapi:t 34 分鐘直達南海難波站。', tip: '事先買好 Rapi:t 電子票（¥1,410/人），掃 QR 直接進閘門免排隊。', query: 'Kansai International Airport Terminal 1' },
+      { id: 'hozenji', day: 1, seq: 2, x: 418, y: 274, name: '法善寺橫丁＆道頓堀美食', time: 'Day 1｜12:20–14:30', cost: '午餐雙人約 ¥4,800', desc: '先逛石板老街法善寺參拜不動明王，再吃章魚燒、大阪燒或拉麵補充早班機體力。', tip: '15:00 可先回 11 號公寓式旅館 2 辦理入住小憩 40 分鐘，晚上更有體力！', query: 'Hozenji Yokocho Osaka' },
+      { id: 'cruise', day: 1, seq: 3, x: 448, y: 256, name: '道頓堀水上觀光船', time: 'Day 1｜17:00–17:30', cost: '雙人 ¥3,000（¥1,500/人）', desc: '從太左衛門橋碼頭出發，20 分鐘船程從水面仰望固力果跑跑人與霓虹運河。', tip: '建議下午先到碼頭櫃檯劃 17:00 藍調時段船班，白天轉夜景最美。', query: 'Tombori River Cruise Osaka' },
+      { id: 'shinsaibashi', day: 1, seq: 4, x: 392, y: 238, name: '心齋橋筋・美國村・燒肉晚餐', time: 'Day 1｜17:45–21:30', cost: '燒肉晚餐雙人約 ¥10,000', desc: '漫步心齋橋商店街、PARCO 與美國村，晚餐享用大阪人氣國產牛燒肉。', tip: '藥妝與日用品建議留到最後兩天買，或直接提回飯店放。', query: 'Shinsaibashi-Suji Shopping Street Osaka' },
+      // Day 2
+      { id: 'katsuoji', day: 2, seq: 1, x: 445, y: 46, name: '勝尾寺（滿山勝運達摩）', time: 'Day 2｜09:40–12:10', cost: '門票 ¥1,000＋來回交通 ¥5,160（雙人）', desc: '大阪超人氣達摩寺！境內石階與樹枝擺滿成千上萬紅色不倒翁，必買勝達摩許願畫眼與集章明信片。', tip: '難波搭御堂筋線直通「箕面萱野站」轉阪急巴士 30 號（巴士只收 IC 卡，不收現金！）。', query: 'Katsuoji Temple Minoh Osaka' },
+      { id: 'nakazaki', day: 2, seq: 2, x: 506, y: 146, name: '中崎町文青老宅咖啡街', time: 'Day 2｜13:45–16:00', cost: '午餐＋咖啡雙人約 ¥5,800', desc: '躲過戰火的昭和木造老宅街區，藏滿質感古著、手作雜貨、布丁與手沖咖啡廳。', tip: '從梅田步行約 8 分鐘即可抵達，午後光線拍老街照片超有氛圍。', query: 'Nakazakicho Osaka' },
+      { id: 'umedasky', day: 2, seq: 3, x: 382, y: 132, name: '梅田藍天大廈・空中庭園展望台', time: 'Day 2｜17:15–19:00', cost: '門票雙人 ¥4,000（¥2,000/人）', desc: '搭乘懸空手扶梯登上 173m 露天 360° 環形屋頂，一次收藏大阪夕陽與百萬夜景。', tip: '3 月中旬日落約 18:00，17:15 上樓剛好從黃昏看到全黑！晚餐在地下街「瀧見小路」吃大阪燒或炸豬排。', query: 'Umeda Sky Building Kuchu Teien Observatory' },
+      // Day 3
+      { id: 'kizu', day: 3, seq: 1, x: 422, y: 342, name: '木津卸賣市場（生食海鮮早午餐）', time: 'Day 3｜08:30–10:15', cost: '海鮮丼＋海膽生魚片雙人約 ¥7,000', desc: '生食控天堂！比黑門市場更在地平價的批發市場，必吃現切鮪魚大腹、海膽鮭魚卵丼與當季草莓。', tip: '木津市場多數攤位上午 11 點前收攤，排在早上 8:30–10:15 最新鮮不擁擠！', query: 'Osaka Kizu Wholesale Market' },
+      { id: 'nakanoshima', day: 3, seq: 2, x: 412, y: 184, name: '大阪中之島美術館＆中央公會堂', time: 'Day 3｜11:00–12:45', cost: '特展門票雙人 ¥3,600（¥1,800/人）', desc: '純黑極簡現代建築地標！廣場巨大太空貓雕塑「SHIP\'S CAT」必拍，3 月檔期為《百年 女性創作》特展；順步散步至百年紅磚「大阪市中央公會堂」。', tip: '週四 10:00–17:00 正常開館，逛完走過水晶橋 10 分鐘即抵北濱河岸咖啡區！', query: 'Nakanoshima Museum of Art Osaka' },
+      { id: 'kitahama', day: 3, seq: 3, x: 474, y: 198, name: '北濱河岸咖啡＆天神橋筋商店街', time: 'Day 3｜13:00–16:45', cost: '河岸午餐 ¥4,600＋商店街點心 ¥1,000', desc: '先在土佐堀川畔露台（NORTHSHORE / 五感北濱本館）享用水岸午餐，午後漫步日本最長 2.6km「天神橋筋商店街」與大阪天滿宮，大啖中村屋可樂餅。', tip: '逛完從南森町站搭堺筋線只要 3 站（6 分鐘）直達日本橋站，先回旅館放戰利品超輕鬆！', query: 'Kitahama Terrace Osaka' },
+      { id: 'nambaparks', day: 3, seq: 4, x: 416, y: 318, name: '難波 Parks 空中花園＆生食壽司晚餐', time: 'Day 3｜17:45–21:10', cost: '函太郎頂級壽司／活海鮮晚餐雙人約 ¥8,600', desc: '逛難波最美梯田式空中花園百貨，晚餐安排生食控必吃的「函太郎頂級迴轉壽司（難波 Parks 內）」或千日前「現撈活海鮮居酒屋」！', tip: '吃飽直接散步 8 分鐘回日本橋旅館，完全不趕車。', query: 'Namba Parks Osaka' },
+      // Day 4
+      { id: 'yasaka', day: 4, seq: 1, x: 398, y: 314, name: '難波八阪神社（巨型獅子殿）', time: 'Day 4｜09:15–10:20', cost: '免費參拜（御守自由選購）', desc: '高 12 公尺的震撼張口獅子舞台，相傳能吸走厄運、招來勝運與金運。', tip: '早上 9:30 前光線斜射獅頭最立體，人潮也比中午少一半。', query: 'Namba Yasaka Jinja Osaka' },
+      { id: 'horie', day: 4, seq: 2, x: 342, y: 250, name: '堀江橘子街 (Orange Street)', time: 'Day 4｜10:30–13:45', cost: '早午餐＋甜點雙人約 ¥5,600', desc: '大阪最有質感的潮流選物、日系戶外品牌、設計家具與甜點咖啡一條街，步調比心齋橋舒適許多。', tip: '推薦在此享用舒芙蕾鬆餅或洋食午餐，下午再往南前往新世界。', query: 'Orange Street Horie Osaka' },
+      { id: 'shinsekai', day: 4, seq: 3, x: 454, y: 368, name: '新世界＆通天閣（元祖串炸）', time: 'Day 4｜14:30–16:40', cost: '串炸點心雙人約 ¥4,200', desc: '感受濃厚昭和下町風情，拍通天閣經典角度，品嚐「禁止沾兩次醬」的大阪元祖達摩串炸。', tip: '從新世界步行約 10 分鐘即可穿過天王寺公園直抵阿倍野 HARUKAS。', query: 'Tsutenkaku Shinsekai Osaka' },
+      { id: 'harukas', day: 4, seq: 4, x: 492, y: 398, name: '阿倍野 HARUKAS 300 ＆ 利久厚切牛舌', time: 'Day 4｜17:15–21:00', cost: '展望台 ¥4,400＋利久牛舌 ¥7,000（雙人）', desc: '登上 300m 全玻璃迴廊欣賞無邊際大阪夕陽夜景，看完搭電梯直下近鐵百貨 12F「仙臺たんや 利久」大啖極厚切炭烤牛舌定食！', tip: '2026/7 新制展望台現場 ¥2,200/人（線上預購省更多）；利久必點極厚切牛舌（塩味／味噌味）配牛尾湯。', query: 'Rikyu Abeno Harukas Dining Osaka' },
+      // Day 5
+      { id: 'kuromon', day: 5, seq: 1, x: 486, y: 298, name: '黑門市場（生魚片早午餐＆伴手禮）', time: 'Day 5｜08:30–09:50', cost: '早午餐雙人約 ¥4,800', desc: '就在日本橋旅館旁！走路 3 分鐘吃黑門三平鮮切黑鮪魚生魚片、高橋食品豆漿、石橋關東煮，回房 10:00 退房。', tip: '離飯店超近，吃飽直接上樓拉行李退房最省力！', query: 'Kuromon Ichiba Market Osaka' },
+      { id: 'rinku', day: 5, seq: 2, x: 268, y: 458, name: '臨空城 Rinku Premium Outlets', time: 'Day 5｜11:15–15:00', cost: '寄物 ¥1,000＋午餐 ¥4,000（雙人）', desc: '關西最大海景 Outlet（約 250 間品牌）！從難波搭南海空港急行 40 分直達，行李寄放車站後盡情血拚看海。', tip: '14:55 取行李搭 15:08 南海電車（1 站 5 分鐘）直達關西機場 T1，15:20 悠閒報到搭 18:10 長榮 BR129！', query: 'Rinku Premium Outlets Osaka' }
+    ];
+
+    const ITINERARY = [
+      {
+        day: 1,
+        items: [
+          { time: '04:45–06:55', cat: 'flight', catName: '去程航班', title: '桃園機場 T1 報到 → 台灣虎航 IT210 起飛', detail: '第 1 航廈 7 號櫃檯報到（06:10 關櫃），飛行約 2.5 小時抵達大阪關西機場。', jpy: 0, note: '機票已訂' },
+          { time: '10:25–11:20', cat: 'transit', catName: '入境交通', title: '抵達關西機場 T1 → 入境領行李 → 搭南海特急 Rapi:t', detail: '持 Visit Japan Web QR 快速通關，11:05 或 11:35 班次 34 分鐘直達南海難波站。', jpy: 2820, unit: '¥1,410×2（電子票）', pinId: 'kix-in' },
+          { time: '11:45–12:15', cat: 'transit', catName: '旅館寄物', title: '步行至「11號公寓式旅館 2」寄放行李', detail: '由南海難波站步行約 8 分鐘至旅館（Kuromon 2 基準）先寄放行李，輕裝出發。', jpy: 0, note: '免費 / 若自助入住依旅館指引', pinId: 'hotel' },
+          { time: '12:20–14:30', cat: 'food', catName: '午餐散步', title: '法善寺橫丁參拜 → 道頓堀人氣美食午餐', detail: '推薦「味乃家」大阪燒或「美津の」山藥燒＋「Wanaka」章魚燒，感受大阪靈魂美食。', jpy: 4800, unit: '雙人預估', pinId: 'hozenji' },
+          { time: '14:45–16:15', cat: 'transit', catName: '辦理入住', title: '回旅館 Check-in 休息充電', detail: '早班機凌晨起床較累，15:00 入住後先洗把臉、補眠 40 分鐘，晚上行程最舒適。', jpy: 0, note: '住宿已訂', pinId: 'hotel' },
+          { time: '16:30–17:30', cat: 'spot', catName: '經典體驗', title: '道頓堀水上觀光船（藍調夜景班次）', detail: '太左衛門橋碼頭登船（20 分鐘），避開人潮從河面拍固力果跑跑人與唐吉訶德摩天輪。', jpy: 3000, unit: '¥1,500×2', pinId: 'cruise' },
+          { time: '17:45–19:30', cat: 'shop', catName: '逛街採買', title: '心齋橋筋商店街・大丸百貨・心齋橋 PARCO', detail: '逛街採買日系服飾、寶可夢中心 DX / 吉伊卡哇專賣店（PARCO 樓上）。', jpy: 0, note: '購物依個人預算', pinId: 'shinsaibashi' },
+          { time: '19:45–21:30', cat: 'food', catName: '晚餐饗宴', title: '心齋橋／難波國產牛燒肉晚餐', detail: '推薦「國產牛燒肉 Aburiya（あぶりや）」或「燒肉力丸」吃到飽，建議提前線上訂位。', jpy: 10000, unit: '¥5,000×2', pinId: 'shinsaibashi' }
+        ]
+      },
+      {
+        day: 2,
+        items: [
+          { time: '08:15–09:40', cat: 'transit', catName: '北大阪交通', title: '難波 → 箕面萱野站 → 阪急巴士 30 號上勝尾寺', detail: '御堂筋線直通北大阪急行 35 分（¥530）＋阪急巴士 22 分（¥800，⚠️只收 IC 卡不收現金！）。', jpy: 2660, unit: '(¥530+¥800)×2', pinId: 'katsuoji' },
+          { time: '09:40–12:10', cat: 'spot', catName: '祈福秘境', title: '勝尾寺參拜・滿山達摩打卡・六站集章明信片', detail: '必拍放生池霧氣與弁天堂、成千上萬達摩牆，體驗手繪勝達摩許願。', jpy: 1000, unit: '入山門票 ¥500×2', pinId: 'katsuoji' },
+          { time: '12:15–13:30', cat: 'transit', catName: '返回市區', title: '勝尾寺搭巴士下山 → 北大阪急行直達梅田', detail: '巴士回箕面萱野（¥800）轉地鐵直達梅田站（¥450），車程合計約 55 分鐘。', jpy: 2500, unit: '(¥800+¥450)×2', pinId: 'katsuoji' },
+          { time: '13:45–16:00', cat: 'food', catName: '午餐＆午茶', title: '中崎町昭和老宅巷弄散策＋質感咖啡午茶', detail: '在巷弄享用洋食／漢堡排午餐，再找一間木造老宅咖啡廳吃焦糖布丁與手沖咖啡。', jpy: 5800, unit: '雙人午餐+咖啡', pinId: 'nakazaki' },
+          { time: '16:10–17:10', cat: 'shop', catName: '百貨逛街', title: '梅田 GRAND FRONT OSAKA / LUCUA', detail: '大阪最大都會百貨區，挑選手工生活雜貨、日系品牌或運動用品。', jpy: 0, note: '購物依個人預算' },
+          { time: '17:15–19:00', cat: 'spot', catName: '高空夜景', title: '梅田藍天大廈・空中庭園展望台（夕陽＋夜景）', detail: '3 月中旬日落約 18:00，登上 173m 露天圓環看魔幻時刻轉為萬家燈火。', jpy: 4000, unit: '¥2,000×2', pinId: 'umedasky' },
+          { time: '19:15–20:45', cat: 'food', catName: '復古晚餐', title: '藍天大廈 B1「瀧見小路」昭和美食街晚餐', detail: '推薦「きじ (Kiji)」大阪燒或「喝鈍」豬排丼，懷舊昭和街道超好拍。', jpy: 4200, unit: '雙人預估', pinId: 'umedasky' },
+          { time: '20:55–21:20', cat: 'transit', catName: '返回旅館', title: '御堂筋線 梅田 → 難波 → 步行回旅館', detail: '直達免轉車，約 10 分鐘回到難波。', jpy: 480, unit: '¥240×2', pinId: 'hotel' }
+        ]
+      },
+      {
+        day: 3,
+        items: [
+          { time: '08:30–10:15', cat: 'food', catName: '生食早午餐', title: '木津卸賣市場（現切黑鮪魚海膽海鮮丼＆草莓）', detail: '由日本橋旅館步行約 12 分（或地鐵 1 站至大國町）。必吃「木津魚市食堂」豪華海鮮丼與現切生魚片！', jpy: 7000, unit: '生食海鮮丼+水果雙人', pinId: 'kizu' },
+          { time: '10:25–10:50', cat: 'transit', catName: '前往中之島', title: '四橋線 大國町 → 肥後橋站 → 步行至中之島美術館', detail: '直達免轉車只要 10 分鐘，出站沿水岸散步 5 分鐘即抵美術館。', jpy: 480, unit: '¥240×2', pinId: 'nakanoshima' },
+          { time: '11:00–12:45', cat: 'spot', catName: '水岸藝術', title: '大阪中之島美術館（太空貓地標＋特展）＆中央公會堂', detail: '先拍戶外巨大太空貓「SHIP\'S CAT」，館內欣賞《百年 女性創作》特展；接著沿河岸漫步欣賞紅磚建築「大阪市中央公會堂」。', jpy: 3600, unit: '特展門票 ¥1,800×2', pinId: 'nakanoshima' },
+          { time: '13:00–14:30', cat: 'food', catName: '河岸午餐', title: '北濱河岸露台咖啡廳午餐（NORTHSHORE / 五感本館）', detail: '坐在土佐堀川水岸露天席享用鮮果輕食、咖哩或五感法式甜點，感受大阪最優雅的歐風水岸氛圍。', jpy: 4600, unit: '雙人河岸午餐+咖啡', pinId: 'kitahama' },
+          { time: '14:45–16:45', cat: 'food', catName: '庶民散策', title: '天神橋筋商店街（日本最長 2.6km）＆大阪天滿宮', detail: '由北濱過橋散步至大阪天滿宮參拜，逛超平價藥妝與在地老舖，必吃排隊名店「中村屋可樂餅」與鯛魚燒！', jpy: 1000, unit: '雙人街邊點心', pinId: 'kitahama' },
+          { time: '17:00–17:20', cat: 'transit', catName: '回旅館放物', title: '堺筋線 南森町 → 日本橋站（直達 3 站）', detail: '僅 6 分鐘直達日本橋站！先回 11 號公寓式旅館 2 放下商店街戰利品、稍微歇腳。', jpy: 380, unit: '¥190×2', pinId: 'hotel' },
+          { time: '17:45–19:15', cat: 'shop', catName: '空中花園', title: '難波 Parks（Namba Parks）梯田花園＆日系選物逛街', detail: '大阪最美峽谷梯田式建築百貨，匯聚 Beams、Francfranc、無印良品與戶外品牌，免淋雨超好逛。', jpy: 0, note: '購物依個人預算', pinId: 'nambaparks' },
+          { time: '19:30–21:10', cat: 'food', catName: '生食晚餐', title: '難波／千日前「函太郎頂級壽司／現撈活海鮮」大餐', detail: '生食控專屬加碼！推薦難波 Parks 內「函太郎頂級迴轉壽司」或千日前現撈活海鮮居酒屋，吃飽散步 8 分回旅館。', jpy: 8600, unit: '雙人壽司海鮮大餐', pinId: 'nambaparks' }
+        ]
+      },
+      {
+        day: 4,
+        items: [
+          { time: '09:15–10:20', cat: 'spot', catName: '人氣神社', title: '難波八阪神社（12 米巨型獅子殿）', detail: '由旅館步行約 14 分鐘。拍下經典巨獅張口祈求勝運與財運，順便挑選可愛獅子御守。', jpy: 0, note: '免費參拜', pinId: 'yasaka' },
+          { time: '10:30–13:45', cat: 'shop', catName: '潮流早午餐', title: '堀江橘子街 (Orange Street) 質感選物＋早午餐甜點', detail: '從神社步行約 15 分或搭地鐵 1 站至四橋。匯聚日系選物店、戶外潮牌、咖啡廳與舒芙蕾鬆餅。', jpy: 5600, unit: '雙人早午餐+甜點', pinId: 'horie' },
+          { time: '13:55–14:20', cat: 'transit', catName: '前往新世界', title: '四橋線 四橋 → 大國町轉御堂筋線 → 動物園前站', detail: '車程約 15 分鐘，出站步行 4 分鐘抵達新世界商店街。', jpy: 380, unit: '¥190×2', pinId: 'shinsekai' },
+          { time: '14:30–16:40', cat: 'food', catName: '下町名物', title: '新世界＆通天閣散策＋元祖串炸下午茶', detail: '必拍通天閣華麗招牌街景，品嚐「元祖串炸達摩（だるま）」或「八重勝」酥脆串炸配生啤。', jpy: 4200, unit: '雙人串炸+飲品', pinId: 'shinsekai' },
+          { time: '16:45–17:10', cat: 'transit', catName: '散步前往', title: '漫步天王寺公園 (TEN-SHIBA) → 阿倍野 HARUKAS', detail: '沿著綠意草坪步道散步 10 分鐘即達阿倍野近鐵百貨大樓。', jpy: 0, note: '步行免費', pinId: 'harukas' },
+          { time: '17:15–19:15', cat: 'spot', catName: '300m 夜景', title: '阿倍野 HARUKAS 300 展望台（夕陽＋百萬夜景）', detail: '60 樓 360° 玻璃迴廊＋58 樓露天中庭吹晚風喝飲料。2026/7 新票價現場 ¥2,200/人（預購省更多）。', jpy: 4400, unit: '¥2,200×2（預購¥3,960）', pinId: 'harukas' },
+          { time: '19:25–21:00', cat: 'food', catName: '牛舌大餐', title: '阿倍野 HARUKAS 12F「仙臺たんや 利久」厚切炭烤牛舌大餐', detail: '看完 300m 夜景搭電梯直下 12 樓開吃！必點「牛たん極焼」極厚切炭烤牛舌定食（塩味／味噌味）配麥飯、濃郁牛尾湯與季節和菓子。', jpy: 7000, unit: '¥3,500×2（極厚切牛舌定食）', pinId: 'harukas' },
+          { time: '21:10–21:35', cat: 'transit', catName: '返回旅館', title: '御堂筋線 天王寺 → 難波 → 步行回旅館整理行李', detail: '3 站 7 分鐘直達難波，順路到超市買宵夜與零食打包裝箱。', jpy: 480, unit: '¥240×2', pinId: 'hotel' }
+        ]
+      },
+      {
+        day: 5,
+        items: [
+          { time: '08:30–09:50', cat: 'food', catName: '市場早午餐', title: '黑門市場早午餐＋最後伴手禮採買', detail: '就在旅館旁！吃高橋食品超濃豆漿、石橋關東煮、現烤和牛串與水果，9:50 回房做最後檢查。', jpy: 4500, unit: '雙人早午餐', pinId: 'kuromon' },
+          { time: '10:00–10:20', cat: 'transit', catName: '退房出發', title: '「11號公寓式旅館 2」退房 → 步行至南海難波站', detail: '推行李步行約 8 分鐘至南海難波站，搭 10:30 左右發車的南海「空港急行」。', jpy: 0, note: '10:00 前退房', pinId: 'hotel' },
+          { time: '10:30–11:15', cat: 'transit', catName: '直達臨空城', title: '南海空港急行 難波 → 臨空城站 (Rinku-Town)', detail: '直達免轉車約 40 分鐘，下車即達關西機場對岸。', jpy: 1560, unit: '¥780×2', pinId: 'rinku' },
+          { time: '11:15–15:00', cat: 'shop', catName: '海景 Outlet', title: '臨空城站寄放行李 → Rinku Premium Outlets 血拚＋午餐', detail: '於車站 Rinku Papilio 人工寄放行李（¥500/件），逛 250 間海景品牌店＋美食街午餐，看海放空。', jpy: 5000, unit: '寄物¥1,000+午餐¥4,000', pinId: 'rinku' },
+          { time: '15:00–15:20', cat: 'transit', catName: '前往機場', title: '取行李 → 搭南海電鐵 臨空城 → 關西機場 T1（1 站 5 分）', detail: '過跨海大橋僅 5 分鐘即抵關西機場站，出站直接連通第 1 航廈報到大廳。', jpy: 740, unit: '¥370×2', pinId: 'kix-in' },
+          { time: '15:20–18:10', cat: 'flight', catName: '返程航班', title: '關西機場 T1 長榮 BR129 報到 → 安檢免稅採買 → 18:10 起飛', detail: '長榮酬賓機票報到託運行李，入關後最後補齊白色戀人／ROYCE 巧克力，預計 20:25 抵達桃園 T2！', jpy: 0, note: '酬賓機票已訂' }
+        ]
+      }
+    ];
+
+    let activeDay = 'all';
+    let fxRate = 0.21;
+
+    function fmtJpy(n) { return '¥' + n.toLocaleString('en-US'); }
+    function fmtTwd(n) { return '約 NT$' + Math.round(n * fxRate).toLocaleString('en-US'); }
+
+    function selectPin(pin) {
+      const badge = document.getElementById('ins-badge');
+      const color = pin.day === 0 ? '#1f3a5f' : DAY_META[pin.day].color;
+      badge.style.background = color;
+      badge.textContent = pin.day === 0 ? '🏠 住宿基地' : `Day ${pin.day}・第 ${pin.seq} 站`;
+      document.getElementById('ins-title').textContent = pin.name;
+      document.getElementById('ins-time').textContent = pin.time;
+      document.getElementById('ins-desc').textContent = pin.desc;
+      document.getElementById('ins-cost').innerHTML = `<strong>雙人費用參考：</strong>${pin.cost}`;
+      document.getElementById('ins-tip').textContent = `💡 實戰建議：${pin.tip}`;
+      document.getElementById('ins-gmap').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pin.query)}`;
+    }
+
+    function renderMap() {
+      const routesG = document.getElementById('map-routes-layer');
+      const pinsG = document.getElementById('map-pins-layer');
+      routesG.innerHTML = '';
+      pinsG.innerHTML = '';
+
+      const hotel = MAP_PINS.find((p) => p.id === 'hotel');
+
+      // Draw day route polylines
+      [1, 2, 3, 4, 5].forEach((d) => {
+        const dayPins = MAP_PINS.filter((p) => p.day === d).sort((a, b) => a.seq - b.seq);
+        const pts = d === 1 ? [...dayPins, hotel] : [hotel, ...dayPins];
+        const dAttr = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x},${p.y}`).join(' ');
+        const isVis = activeDay === 'all' || Number(activeDay) === d;
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', dAttr);
+        path.setAttribute('class', 'map-route');
+        path.setAttribute('stroke', DAY_META[d].color);
+        path.setAttribute('stroke-width', isVis && activeDay !== 'all' ? '4' : '2.4');
+        path.setAttribute('stroke-dasharray', activeDay === 'all' ? '6,5' : 'none');
+        path.setAttribute('opacity', isVis ? (activeDay === 'all' ? '0.68' : '0.92') : '0.1');
+        routesG.appendChild(path);
+      });
+
+      // Draw interactive pins
+      MAP_PINS.forEach((p) => {
+        const isVis = activeDay === 'all' || p.day === 0 || Number(activeDay) === p.day;
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', `map-pin${isVis ? '' : ' is-dim'}`);
+
+        const fill = p.day === 0 ? '#1f3a5f' : DAY_META[p.day].color;
+        const r = p.day === 0 ? 15 : 13;
+
+        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('class', 'pin-bg');
+        c.setAttribute('cx', p.x);
+        c.setAttribute('cy', p.y);
+        c.setAttribute('r', r);
+        c.setAttribute('fill', fill);
+        c.setAttribute('stroke', '#ffffff');
+        c.setAttribute('stroke-width', '2.5');
+        g.appendChild(c);
+
+        const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        t.setAttribute('x', p.x);
+        t.setAttribute('y', p.y + 4);
+        t.setAttribute('text-anchor', 'middle');
+        t.setAttribute('fill', '#ffffff');
+        t.setAttribute('font-size', p.day === 0 ? '12' : '11');
+        t.setAttribute('font-weight', '800');
+        t.textContent = p.day === 0 ? '🏠' : (activeDay === 'all' ? `D${p.day}` : String(p.seq));
+        g.appendChild(t);
+
+        if (isVis) {
+          const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          lbl.setAttribute('x', p.x + 17);
+          lbl.setAttribute('y', p.y + 4);
+          lbl.setAttribute('fill', '#1c2430');
+          lbl.setAttribute('font-size', '11');
+          lbl.setAttribute('font-weight', '800');
+          lbl.setAttribute('paint-order', 'stroke');
+          lbl.setAttribute('stroke', '#ffffff');
+          lbl.setAttribute('stroke-width', '3.2');
+          lbl.textContent = p.name.split('（')[0];
+          g.appendChild(lbl);
+        }
+
+        g.addEventListener('click', () => selectPin(p));
+        pinsG.appendChild(g);
+      });
+    }
+
+    function renderBudgetAndTimeline() {
+      const totals = { transit: 0, spot: 0, food: 0, other: 0 };
+      const container = document.getElementById('days-container');
+      container.innerHTML = '';
+
+      ITINERARY.forEach((dayObj) => {
+        let daySum = 0;
+        dayObj.items.forEach((it) => {
+          daySum += it.jpy;
+          if (it.cat === 'transit') totals.transit += it.jpy;
+          else if (it.cat === 'spot' || it.cat === 'onsen') totals.spot += it.jpy;
+          else if (it.cat === 'food') totals.food += it.jpy;
+          else totals.other += it.jpy;
+        });
+
+        if (activeDay !== 'all' && Number(activeDay) !== dayObj.day) return;
+
+        const meta = DAY_META[dayObj.day];
+        const block = document.createElement('div');
+        block.className = 'day-block';
+        block.innerHTML = `
+          <div class="day-header" style="background:${meta.color}">
+            <h3>${meta.title}</h3>
+            <span class="day-cost-pill">本日雙人預估：${fmtJpy(daySum)}（${fmtTwd(daySum)}）</span>
+          </div>
+          <table class="timeline-table">
+            <tbody>
+              ${dayObj.items.map((it, i) => {
+                const pin = it.pinId ? MAP_PINS.find((p) => p.id === it.pinId) : null;
+                const gmapLink = pin
+                  ? `<a class="item-gmap" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pin.query)}" target="_blank" rel="noopener noreferrer">地圖 ↗</a>`
+                  : '';
+                const priceHtml = it.jpy > 0
+                  ? `<span class="price-main">${fmtJpy(it.jpy)}</span><span class="price-sub">${it.unit || '雙人'} · ${fmtTwd(it.jpy)}</span>`
+                  : `<span class="price-main">¥0</span><span class="price-sub">${it.note || '免費'}</span>`;
+                return `
+                  <tr>
+                    <td class="col-check"><input type="checkbox" aria-label="完成 ${it.title}" /></td>
+                    <td class="col-time">${it.time}</td>
+                    <td>
+                      <div><span class="cat-tag cat-${it.cat}">${it.catName}</span><span class="item-title">${it.title}</span>${gmapLink}</div>
+                      <div class="item-detail">${it.detail}</div>
+                    </td>
+                    <td class="col-price">${priceHtml}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        `;
+        container.appendChild(block);
+      });
+
+      const grand = totals.transit + totals.spot + totals.food + totals.other;
+      document.getElementById('cover-total-jpy').textContent = `${fmtJpy(grand)} / 雙人`;
+      document.getElementById('cover-total-twd').textContent = `${fmtTwd(grand)}（平均每人 ${fmtTwd(grand / 2)}，不含機酒購物）`;
+
+      const bGrid = document.getElementById('budget-summary-grid');
+      const cards = [
+        { label: '🚃 當地交通（含 Rapi:t＆巴士）', jpy: totals.transit },
+        { label: '🎫 景點門票＆美術館／遊船', jpy: totals.spot },
+        { label: '🍣 雙人餐飲＆咖啡早午餐', jpy: totals.food },
+        { label: '🧳 臨空城寄物＆Outlet 餐飲', jpy: totals.other },
+        { label: '✨ 5 天 4 夜雙人總計', jpy: grand, total: true }
+      ];
+      bGrid.innerHTML = cards.map((c) => `
+        <div class="b-card${c.total ? ' is-total' : ''}">
+          <div class="b-label">${c.label}</div>
+          <div class="b-jpy">${fmtJpy(c.jpy)}</div>
+          <div class="b-twd">${fmtTwd(c.jpy)}</div>
+        </div>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('#map-day-pills .day-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeDay = btn.dataset.day;
+          document.querySelectorAll('#map-day-pills .day-pill').forEach((b) =>
+            b.classList.toggle('is-active', b.dataset.day === activeDay)
+          );
+          renderMap();
+          renderBudgetAndTimeline();
+          if (activeDay !== 'all') {
+            const firstPin = MAP_PINS.find((p) => p.day === Number(activeDay) && p.seq === 1);
+            if (firstPin) selectPin(firstPin);
+          }
+        });
+      });
+
+      document.getElementById('fx-rate').addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        if (!isNaN(val) && val > 0.05 && val < 1) {
+          fxRate = val;
+          renderBudgetAndTimeline();
+        }
+      });
+
+      renderMap();
+      renderBudgetAndTimeline();
+    });
+  </script>
+</body>
+</html>
