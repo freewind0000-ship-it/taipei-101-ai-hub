@@ -243,6 +243,12 @@
       min-height: 440px;
       display: block;
     }
+    @media (max-width: 560px) {
+      .osaka-map-svg { height: auto; aspect-ratio: 380 / 520; }
+    }
+    .map-pin:focus-visible circle, .map-pin[aria-pressed="true"] circle {
+      stroke: #172b44;
+    }
     .map-pin { cursor: pointer; transition: opacity 0.2s ease, transform 0.15s ease; }
     .map-pin.is-dim { opacity: 0.22; }
     .map-pin:hover circle.pin-bg { filter: brightness(1.1); }
@@ -411,8 +417,8 @@
       .timeline-table, .timeline-table tbody, .timeline-table tr, .timeline-table td { display: block; width: 100%; }
       .timeline-table tr { padding: 10px 14px; }
       .timeline-table td { padding: 2px 0; }
-      .col-check { display: inline-block !important; width: auto; margin-right: 6px; }
-      .col-time { display: inline-block !important; width: auto; }
+      .timeline-table .col-check { display: inline-block !important; width: auto; margin-right: 6px; }
+      .timeline-table .col-time { display: inline-block !important; width: auto; }
       .col-price { text-align: left; margin-top: 4px; }
     }
 
@@ -547,7 +553,7 @@
       <div class="card-head">
         <div>
           <h2 id="map-heading">🗺️ 互動式大阪 5 日旅行地圖</h2>
-          <div class="card-sub">切換天數可看當日動線箭頭；點擊地圖任一編號地標即可查看精確時段、雙人價格與 Google Maps 導航</div>
+          <div class="card-sub">示意圖非等比例，切換天數可看當日動線；點擊地圖任一編號地標即可查看精確時段、雙人價格與 Google Maps 導航</div>
         </div>
         <div class="day-pills" id="map-day-pills">
           <button type="button" class="day-pill is-active" data-day="all">5 天全覽</button>
@@ -561,7 +567,8 @@
 
       <div class="map-layout">
         <div class="map-canvas-wrap">
-          <svg class="osaka-map-svg" id="osaka-map-svg" viewBox="0 0 760 520" aria-label="大阪雙人五日遊互動路線地圖">
+          <svg class="osaka-map-svg" id="osaka-map-svg" viewBox="-90 0 560 520" aria-label="大阪雙人五日遊互動路線地圖">
+            <svg x="-90" width="560" height="520" viewBox="0 0 760 520" preserveAspectRatio="none">
             <defs>
               <linearGradient id="bayWater" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#c9e4f2" />
@@ -581,18 +588,7 @@
             <path d="M240,145 Q420,130 760,92" fill="none" stroke="#9ecae1" stroke-width="12" opacity="0.65" />
             <path d="M250,272 L575,272" fill="none" stroke="#9ecae1" stroke-width="5" opacity="0.55" />
 
-            <!-- Zone Watermark Labels -->
-            <text x="58" y="38" fill="#477a96" font-size="13" font-weight="800" letter-spacing="2">OSAKA BAY 大阪灣</text>
-            <text x="555" y="46" fill="#6b8068" font-size="12" font-weight="700">北大阪・箕面山區</text>
-            <text x="565" y="160" fill="#8c8070" font-size="12" font-weight="700">北區・梅田商圈</text>
-            <text x="575" y="295" fill="#8c8070" font-size="12" font-weight="700">中央區・難波 / 心齋橋</text>
-            <text x="560" y="395" fill="#8c8070" font-size="12" font-weight="700">浪速區・天王寺阿倍野</text>
-            <text x="78" y="481" fill="#1f3a5f" font-size="11" font-weight="800">關西國際機場 KIX</text>
-
-            <!-- Rail Corridor Hints -->
-            <path d="M445,50 L445,380" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="4,4" fill="none" />
-            <path d="M445,300 L275,460 L125,476" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="4,4" fill="none" />
-
+            </svg>
             <!-- Dynamic Routes & Pins Layers -->
             <g id="map-routes-layer"></g>
             <g id="map-pins-layer"></g>
@@ -629,7 +625,7 @@
       </div>
       <div class="budget-body">
         <div class="rate-bar">
-          <span>即時匯率試算：1 日圓 (JPY) ＝ <input type="number" id="fx-rate" class="rate-input" value="0.21" step="0.005" min="0.15" max="0.35" /> 新台幣 (TWD)</span>
+          <span>即時匯率試算：1 日圓 (JPY) ＝ <input type="number" id="fx-rate" class="rate-input" value="0.21" step="any" min="0.15" max="0.35" /> 新台幣 (TWD)</span>
           <span>（提示：修改上方匯率，全手冊台幣試算金額將即時重算）</span>
         </div>
         <div class="budget-grid" id="budget-summary-grid"></div>
@@ -690,32 +686,34 @@
     };
 
     const MAP_PINS = [
-      { id: 'hotel', day: 0, label: '🏠', x: 455, y: 295, name: '11號公寓式旅館 2（日本橋 Kuromon 2）', time: '3/9 11:35 寄放 ～ 3/13 10:00 退房', cost: '已預訂（日本橋 2-1-19）', desc: '4 晚連住基地，步行 5 分到日本橋站、8 分到南海難波站，房內有廚房與洗衣機。', tip: '去回程搭南海電鐵都非常順路，晚上逛完道頓堀直接走路回房！', query: 'Apartment Hotel 11 Kuromon 2 Osaka' },
+      { id: 'hotel', day: 0, label: '🏠', x: 235, y: 280, short: '日本橋旅館', name: '11號公寓式旅館 2（日本橋 Kuromon 2）', time: '3/9 11:35 寄放 ～ 3/13 10:00 退房', cost: '已預訂（日本橋 2-1-19）', desc: '4 晚連住基地，步行 5 分到日本橋站、8 分到南海難波站，房內有廚房與洗衣機。', tip: '去回程搭南海電鐵都非常順路，晚上逛完道頓堀直接走路回房！', query: 'Apartment Hotel 11 Kuromon 2 Osaka' },
       // Day 1
-      { id: 'kix-in', day: 1, seq: 1, x: 115, y: 474, name: '關西國際機場 KIX (T1)', time: 'Day 1｜10:25–11:20', cost: '特急 Rapi:t 雙人 ¥2,820', desc: '虎航 IT210 預計 10:25 抵達 T1，通關領行李後搭南海特急 Rapi:t 34 分鐘直達南海難波站。', tip: '事先買好 Rapi:t 電子票（¥1,410/人），掃 QR 直接進閘門免排隊。', query: 'Kansai International Airport Terminal 1' },
-      { id: 'hozenji', day: 1, seq: 2, x: 418, y: 274, name: '法善寺橫丁＆道頓堀美食', time: 'Day 1｜12:20–14:30', cost: '午餐雙人約 ¥4,800', desc: '先逛石板老街法善寺參拜不動明王，再吃章魚燒、大阪燒或拉麵補充早班機體力。', tip: '15:00 可先回 11 號公寓式旅館 2 辦理入住小憩 40 分鐘，晚上更有體力！', query: 'Hozenji Yokocho Osaka' },
-      { id: 'cruise', day: 1, seq: 3, x: 448, y: 256, name: '道頓堀水上觀光船', time: 'Day 1｜17:00–17:30', cost: '雙人 ¥3,000（¥1,500/人）', desc: '從太左衛門橋碼頭出發，20 分鐘船程從水面仰望固力果跑跑人與霓虹運河。', tip: '建議下午先到碼頭櫃檯劃 17:00 藍調時段船班，白天轉夜景最美。', query: 'Tombori River Cruise Osaka' },
-      { id: 'shinsaibashi', day: 1, seq: 4, x: 392, y: 238, name: '心齋橋筋・美國村・燒肉晚餐', time: 'Day 1｜17:45–21:30', cost: '燒肉晚餐雙人約 ¥10,000', desc: '漫步心齋橋商店街、PARCO 與美國村，晚餐享用大阪人氣國產牛燒肉。', tip: '藥妝與日用品建議留到最後兩天買，或直接提回飯店放。', query: 'Shinsaibashi-Suji Shopping Street Osaka' },
+      { id: 'kix-in', day: 1, seq: 1, x: 120, y: 490, short: '關西機場 T1', name: '關西國際機場 KIX (T1)', time: 'Day 1｜10:25–11:20', cost: '特急 Rapi:t 雙人 ¥2,820', desc: '虎航 IT210 預計 10:25 抵達 T1，通關領行李後搭南海特急 Rapi:t 34 分鐘直達南海難波站。', tip: '事先買好 Rapi:t 電子票（¥1,410/人），掃 QR 直接進閘門免排隊。', query: 'Kansai International Airport Terminal 1' },
+      { id: 'hozenji', day: 1, seq: 2, x: 130, y: 280, short: '法善寺橫丁', name: '法善寺橫丁＆道頓堀美食', time: 'Day 1｜12:20–14:30', cost: '午餐雙人約 ¥4,800', desc: '先逛石板老街法善寺參拜不動明王，再吃章魚燒、大阪燒或拉麵補充早班機體力。', tip: '15:00 可先回 11 號公寓式旅館 2 辦理入住小憩 40 分鐘，晚上更有體力！', query: 'Hozenji Yokocho Osaka' },
+      { id: 'cruise', day: 1, seq: 3, x: 235, y: 238, short: '道頓堀遊船', name: '道頓堀水上觀光船', time: 'Day 1｜17:00–17:30', cost: '雙人 ¥3,000（¥1,500/人）', desc: '從太左衛門橋碼頭出發，20 分鐘船程從水面仰望固力果跑跑人與霓虹運河。', tip: '建議下午先到碼頭櫃檯劃 17:00 藍調時段船班，白天轉夜景最美。', query: 'Tombori River Cruise Osaka' },
+      { id: 'shinsaibashi', day: 1, seq: 4, x: 130, y: 196, short: '心齋橋筋', name: '心齋橋筋・美國村・燒肉晚餐', time: 'Day 1｜17:45–21:30', cost: '燒肉晚餐雙人約 ¥10,000', desc: '漫步心齋橋商店街、PARCO 與美國村，晚餐享用大阪人氣國產牛燒肉。', tip: '藥妝與日用品建議留到最後兩天買，或直接提回飯店放。', query: 'Shinsaibashi-Suji Shopping Street Osaka' },
       // Day 2
-      { id: 'katsuoji', day: 2, seq: 1, x: 445, y: 46, name: '勝尾寺（滿山勝運達摩）', time: 'Day 2｜09:40–12:10', cost: '門票 ¥1,000＋來回交通 ¥5,160（雙人）', desc: '大阪超人氣達摩寺！境內石階與樹枝擺滿成千上萬紅色不倒翁，必買勝達摩許願畫眼與集章明信片。', tip: '難波搭御堂筋線直通「箕面萱野站」轉阪急巴士 30 號（巴士只收 IC 卡，不收現金！）。', query: 'Katsuoji Temple Minoh Osaka' },
-      { id: 'nakazaki', day: 2, seq: 2, x: 506, y: 146, name: '中崎町文青老宅咖啡街', time: 'Day 2｜13:45–16:00', cost: '午餐＋咖啡雙人約 ¥5,800', desc: '躲過戰火的昭和木造老宅街區，藏滿質感古著、手作雜貨、布丁與手沖咖啡廳。', tip: '從梅田步行約 8 分鐘即可抵達，午後光線拍老街照片超有氛圍。', query: 'Nakazakicho Osaka' },
-      { id: 'umedasky', day: 2, seq: 3, x: 382, y: 132, name: '梅田藍天大廈・空中庭園展望台', time: 'Day 2｜17:15–19:00', cost: '門票雙人 ¥4,000（¥2,000/人）', desc: '搭乘懸空手扶梯登上 173m 露天 360° 環形屋頂，一次收藏大阪夕陽與百萬夜景。', tip: '3 月中旬日落約 18:00，17:15 上樓剛好從黃昏看到全黑！晚餐在地下街「瀧見小路」吃大阪燒或炸豬排。', query: 'Umeda Sky Building Kuchu Teien Observatory' },
+      { id: 'katsuoji', day: 2, seq: 1, x: 130, y: 28, short: '勝尾寺', name: '勝尾寺（滿山勝運達摩）', time: 'Day 2｜09:40–12:10', cost: '門票 ¥1,000＋來回交通 ¥5,160（雙人）', desc: '大阪超人氣達摩寺！境內石階與樹枝擺滿成千上萬紅色不倒翁，必買勝達摩許願畫眼與集章明信片。', tip: '難波搭御堂筋線直通「箕面萱野站」轉阪急巴士 30 號（巴士只收 IC 卡，不收現金！）。', query: 'Katsuoji Temple Minoh Osaka' },
+      { id: 'nakazaki', day: 2, seq: 2, x: 235, y: 28, short: '中崎町', name: '中崎町文青老宅咖啡街', time: 'Day 2｜13:45–16:00', cost: '午餐＋咖啡雙人約 ¥5,800', desc: '躲過戰火的昭和木造老宅街區，藏滿質感古著、手作雜貨、布丁與手沖咖啡廳。', tip: '從梅田步行約 8 分鐘即可抵達，午後光線拍老街照片超有氛圍。', query: 'Nakazakicho Osaka' },
+      { id: 'umedasky', day: 2, seq: 3, x: 130, y: 70, short: '梅田藍天大廈', name: '梅田藍天大廈・空中庭園展望台', time: 'Day 2｜17:15–19:00', cost: '門票雙人 ¥4,000（¥2,000/人）', desc: '搭乘懸空手扶梯登上 173m 露天 360° 環形屋頂，一次收藏大阪夕陽與百萬夜景。', tip: '3 月中旬日落約 18:00，17:15 上樓剛好從黃昏看到全黑！晚餐在地下街「瀧見小路」吃大阪燒或炸豬排。', query: 'Umeda Sky Building Kuchu Teien Observatory' },
       // Day 3 (獨立地標導航)
-      { id: 'kizu', day: 3, seq: 1, x: 422, y: 342, name: '木津卸賣市場（生食海鮮早午餐）', time: 'Day 3｜08:30–10:15', cost: '海鮮丼＋海膽生魚片雙人約 ¥7,000', desc: '生食控天堂！已核對官方年度日曆，2027/3/11 (四) 為開市日，必吃現切鮪魚大腹、海膽鮭魚卵丼與當季草莓。', tip: '木津市場多數攤位上午 11 點前收攤，排在早上 8:30–10:15 最新鮮不擁擠！', query: 'Osaka Kizu Wholesale Market' },
-      { id: 'nakanoshima', day: 3, seq: 2, x: 382, y: 184, name: '大阪中之島美術館（太空貓＋特展）', time: 'Day 3｜11:00–12:20', cost: '特展現場票 ¥3,800（預售 ¥3,400）', desc: '純黑極簡現代建築地標！廣場巨大太空貓「SHIP\'S CAT」免費拍，3/11 展期涵蓋特展《つくる女性の100年》。', tip: '由肥後橋站 4 號出口步行約 10 分鐘；預售票 ¥1,700/人比現場 ¥1,900 省 ¥200。', query: 'Nakanoshima Museum of Art Osaka' },
-      { id: 'publichall', day: 3, seq: 3, x: 438, y: 180, name: '大阪市中央公會堂（百年紅磚建築）', time: 'Day 3｜12:25–12:50', cost: '免費外觀拍照／公共區參觀', desc: '文藝復興風格百年紅磚歷史建築，沿中之島水岸散步拍照極具歐風質感。', tip: '從美術館沿水岸步道往東走即達，過橋 3 分鐘就是北濱咖啡區。', query: 'Osaka City Central Public Hall' },
-      { id: 'kitahama', day: 3, seq: 4, x: 468, y: 204, name: '北濱咖啡（河岸露台／五感 2F 沙龍）', time: 'Day 3｜13:00–14:30', cost: '午餐＋咖啡雙人約 ¥4,600', desc: '分列兩大選擇：河岸露台（如 NORTHSHORE，依當日營業與露台席為準）或室內古典沙龍（五感北濱本館 2F，不接受訂位）。', tip: '若遇河岸露台客滿或下雨，步行 3 分鐘轉進五感北濱本館 2F 沙龍最優雅。', query: 'NORTHSHORE Kitahama Osaka' },
-      { id: 'tenmangu', day: 3, seq: 5, x: 512, y: 172, name: '大阪天滿宮＆天神橋筋商店街南段', time: 'Day 3｜14:45–16:45', cost: '街邊點心雙人約 ¥1,000', desc: '集中逛天神橋筋南段（1–3 丁目）減少折返！先參拜大阪天滿宮，再吃中村屋可樂餅與採買平價藥妝。', tip: '結束後由南森町站（K13）搭堺筋線 4 站（¥240/人）直達日本橋站（K17）回旅館放戰利品！', query: 'Osaka Tenmangu Shrine' },
-      { id: 'nambaparks', day: 3, seq: 6, x: 416, y: 318, name: '難波 Parks 空中花園＆生食壽司晚餐', time: 'Day 3｜17:45–21:10', cost: '函太郎頂級壽司／活海鮮晚餐雙人約 ¥8,600', desc: '逛難波最美梯田式空中花園百貨，晚餐安排生食控必吃的「函太郎頂級迴轉壽司（難波 Parks 內）」或千日前現撈活海鮮！', tip: '吃飽直接散步 8 分鐘回日本橋旅館，完全不趕車。', query: 'Namba Parks Osaka' },
+      { id: 'kizu', day: 3, seq: 1, x: 130, y: 406, short: '木津市場', name: '木津卸賣市場（生食海鮮早午餐）', time: 'Day 3｜08:30–10:15', cost: '海鮮丼＋海膽生魚片雙人約 ¥7,000', desc: '生食控天堂！已核對官方年度日曆，2027/3/11 (四) 為開市日，必吃現切鮪魚大腹、海膽鮭魚卵丼與當季草莓。', tip: '木津市場多數攤位上午 11 點前收攤，排在早上 8:30–10:15 最新鮮不擁擠！', query: 'Osaka Kizu Wholesale Market' },
+      { id: 'nakanoshima', day: 3, seq: 2, x: 130, y: 112, short: '中之島美術館', name: '大阪中之島美術館（太空貓＋特展）', time: 'Day 3｜11:00–12:20', cost: '特展現場票 ¥3,800（預售 ¥3,400）', desc: '純黑極簡現代建築地標！廣場巨大太空貓「SHIP\'S CAT」免費拍，3/11 展期涵蓋特展《つくる女性の100年》。', tip: '由肥後橋站 4 號出口步行約 10 分鐘；預售票 ¥1,700/人比現場 ¥1,900 省 ¥200。', query: 'Nakanoshima Museum of Art Osaka' },
+      { id: 'publichall', day: 3, seq: 3, x: 130, y: 154, short: '中央公會堂', name: '大阪市中央公會堂（百年紅磚建築）', time: 'Day 3｜12:25–12:50', cost: '免費外觀拍照／公共區參觀', desc: '文藝復興風格百年紅磚歷史建築，沿中之島水岸散步拍照極具歐風質感。', tip: '從美術館沿水岸步道往東走即達，過橋 3 分鐘就是北濱咖啡區。', query: 'Osaka City Central Public Hall' },
+      { id: 'kitahama', day: 3, seq: 4, x: 235, y: 154, short: 'NORTHSHORE', name: 'NORTHSHORE 北濱（河岸露台候選）', time: 'Day 3｜13:00–14:30', cost: '午餐＋咖啡雙人約 ¥4,600', desc: '分列兩大選擇：河岸露台（如 NORTHSHORE，依當日營業與露台席為準）或室內古典沙龍（五感北濱本館 2F，不接受訂位）。', tip: '若遇河岸露台客滿或下雨，步行 3 分鐘轉進五感北濱本館 2F 沙龍最優雅。', query: 'NORTHSHORE Kitahama Osaka' },
+      { id: 'gokan', day: 3, seq: 4, alternative: true, x: 235, y: 196, short: '五感北濱', name: '五感北濱本館（2F 沙龍）', time: 'Day 3｜13:00–14:30', cost: '午餐雙人約 ¥4,600（與河岸咖啡二選一）', desc: '室內古典沙龍，提供甜點與輕食。', tip: '不接受訂位，現場依序入座。', query: 'GOKAN Kitahama Main Store Osaka' },
+      { id: 'tenmangu', day: 3, seq: 5, x: 235, y: 112, short: '大阪天滿宮', name: '大阪天滿宮', time: 'Day 3｜14:45–16:45', cost: '參拜免費，點心另列於商店街', desc: '集中逛天神橋筋南段（1–3 丁目）減少折返！先參拜大阪天滿宮，再吃中村屋可樂餅與採買平價藥妝。', tip: '結束後由南森町站（K13）搭堺筋線 4 站（¥240/人）直達日本橋站（K17）回旅館放戰利品！', query: 'Osaka Tenmangu Shrine' },
+      { id: 'tenjin', day: 3, seq: 6, x: 235, y: 70, short: '天神橋筋南段', name: '天神橋筋商店街南段', time: 'Day 3｜14:45–16:45（含參拜）', cost: '街邊點心雙人約 ¥1,000', desc: '參拜後逛 1–3 丁目。', tip: '由南森町搭堺筋線回日本橋。', query: 'Tenjinbashisuji Shopping Street 2-chome Osaka' },
+      { id: 'nambaparks', day: 3, seq: 7, x: 130, y: 364, short: '難波 Parks', name: '難波 Parks 空中花園＆生食壽司晚餐', time: 'Day 3｜17:45–21:10', cost: '函太郎頂級壽司／活海鮮晚餐雙人約 ¥8,600', desc: '逛難波最美梯田式空中花園百貨，晚餐安排生食控必吃的「函太郎頂級迴轉壽司（難波 Parks 內）」或千日前現撈活海鮮！', tip: '吃飽直接散步 8 分鐘回日本橋旅館，完全不趕車。', query: 'Namba Parks Osaka' },
       // Day 4 (獨立地標導航)
-      { id: 'yasaka', day: 4, seq: 1, x: 398, y: 314, name: '難波八阪神社（巨型獅子殿）', time: 'Day 4｜09:15–10:20', cost: '免費參拜（御守自由選購）', desc: '高 12 公尺的震撼張口獅子舞台，相傳能吸走厄運、招來勝運與金運。', tip: '早上 9:30 前光線斜射獅頭最立體，人潮也比中午少一半。', query: 'Namba Yasaka Jinja Osaka' },
-      { id: 'horie', day: 4, seq: 2, x: 342, y: 250, name: '堀江橘子街 (Orange Street)', time: 'Day 4｜10:30–13:45', cost: '早午餐＋甜點雙人約 ¥5,600', desc: '大阪最有質感的潮流選物、日系戶外品牌、設計家具與甜點咖啡一條街，步調比心齋橋舒適許多。', tip: '推薦在此享用舒芙蕾鬆餅或洋食午餐，下午再往南前往新世界。', query: 'Orange Street Horie Osaka' },
-      { id: 'shinsekai', day: 4, seq: 3, x: 454, y: 368, name: '新世界＆通天閣（元祖串炸）', time: 'Day 4｜14:30–16:40', cost: '串炸點心雙人約 ¥4,200', desc: '感受濃厚昭和下町風情，拍通天閣經典角度，品嚐「禁止沾兩次醬」的大阪元祖達摩串炸。', tip: '從新世界步行約 10 分鐘即可穿過天王寺公園直抵阿倍野 HARUKAS。', query: 'Tsutenkaku Shinsekai Osaka' },
-      { id: 'harukas', day: 4, seq: 4, x: 484, y: 390, name: '阿倍野 HARUKAS 300 展望台', time: 'Day 4｜17:15–19:00', cost: '門票雙人 ¥4,400（預購約 ¥3,960）', desc: '300 公尺高空全玻璃落地窗與 58 樓露天中庭，飽覽大阪無邊際夕陽與百萬夜景。', tip: '建議 19:00 準時離場，預留 30 分鐘搭電梯轉乘下樓至 12F 報到用餐，完全不趕！', query: 'Harukas 300 Observatory Osaka' },
-      { id: 'rikyu', day: 4, seq: 5, x: 516, y: 418, name: '仙臺たんや 利久（阿倍野 HARUKAS 12F）', time: 'Day 4｜19:30–21:00', cost: '厚切牛舌定食雙人約 ¥7,000', desc: '阿倍野近鐵百貨 12F Dining！11:00–22:00 營業（L.O. 21:00），必點極厚切炭烤牛舌定食配麥飯與牛尾湯。', tip: '可電話預約 06-6627-7011 或透過官方 Hitosara 入口訂位，避開週五晚間尖峰久候！', query: 'Rikyu Abeno Harukas Dining Osaka' },
+      { id: 'yasaka', day: 4, seq: 1, x: 130, y: 322, short: '難波八阪神社', name: '難波八阪神社（巨型獅子殿）', time: 'Day 4｜09:15–10:20', cost: '免費參拜（御守自由選購）', desc: '高 12 公尺的震撼張口獅子舞台，相傳能吸走厄運、招來勝運與金運。', tip: '早上 9:30 前光線斜射獅頭最立體，人潮也比中午少一半。', query: 'Namba Yasaka Jinja Osaka' },
+      { id: 'horie', day: 4, seq: 2, x: 130, y: 238, short: '堀江橘子街', name: '堀江橘子街 (Orange Street)', time: 'Day 4｜10:30–13:45', cost: '早午餐＋甜點雙人約 ¥5,600', desc: '大阪最有質感的潮流選物、日系戶外品牌、設計家具與甜點咖啡一條街，步調比心齋橋舒適許多。', tip: '推薦在此享用舒芙蕾鬆餅或洋食午餐，下午再往南前往新世界。', query: 'Orange Street Horie Osaka' },
+      { id: 'shinsekai', day: 4, seq: 3, x: 235, y: 364, short: '新世界通天閣', name: '新世界＆通天閣（元祖串炸）', time: 'Day 4｜14:30–16:40', cost: '串炸點心雙人約 ¥4,200', desc: '感受濃厚昭和下町風情，拍通天閣經典角度，品嚐「禁止沾兩次醬」的大阪元祖達摩串炸。', tip: '從新世界步行約 10 分鐘即可穿過天王寺公園直抵阿倍野 HARUKAS。', query: 'Tsutenkaku Shinsekai Osaka' },
+      { id: 'harukas', day: 4, seq: 4, x: 235, y: 406, short: 'HARUKAS 300', name: '阿倍野 HARUKAS 300 展望台', time: 'Day 4｜17:15–19:00', cost: '門票雙人 ¥4,400（預購約 ¥3,960）', desc: '300 公尺高空全玻璃落地窗與 58 樓露天中庭，飽覽大阪無邊際夕陽與百萬夜景。', tip: '建議 19:00 準時離場，預留 30 分鐘搭電梯轉乘下樓至 12F 報到用餐，完全不趕！', query: 'Harukas 300 Observatory Osaka' },
+      { id: 'rikyu', day: 4, seq: 5, x: 235, y: 448, short: '利久牛舌 12F', name: '仙臺たんや 利久（阿倍野 HARUKAS 12F）', time: 'Day 4｜19:30–21:00', cost: '厚切牛舌定食雙人約 ¥7,000', desc: '阿倍野近鐵百貨 12F Dining！11:00–22:00 營業（L.O. 21:00），必點極厚切炭烤牛舌定食配麥飯與牛尾湯。', tip: '可電話預約 06-6627-7011 或透過官方 Hitosara 入口訂位，避開週五晚間尖峰久候！', query: 'Rikyu Abeno Harukas Dining Osaka' },
       // Day 5
-      { id: 'kuromon', day: 5, seq: 1, x: 486, y: 298, name: '黑門市場（生魚片早午餐＆伴手禮）', time: 'Day 5｜08:30–09:50', cost: '早午餐雙人約 ¥4,500', desc: '就在日本橋旅館旁！走路 3 分鐘吃黑門三平鮮切黑鮪魚生魚片、高橋食品豆漿、石橋關東煮，回房 10:00 退房。', tip: '離飯店超近，吃飽直接上樓拉行李退房最省力！', query: 'Kuromon Ichiba Market Osaka' },
-      { id: 'rinku', day: 5, seq: 2, x: 268, y: 458, name: '臨空城 Rinku Premium Outlets', time: 'Day 5｜11:15–15:00', cost: '寄物 ¥1,000＋午餐 ¥4,000（雙人）', desc: '關西最大海景 Outlet（約 250 間品牌）！從難波搭南海空港急行 40 分直達，行李寄放車站後盡情血拚看海。', tip: '14:55 取行李搭 15:08 南海電車（1 站 5 分鐘）直達關西機場 T1，15:20 悠閒報到搭 18:10 長榮 BR129！', query: 'Rinku Premium Outlets Osaka' }
+      { id: 'kuromon', day: 5, seq: 1, x: 235, y: 322, short: '黑門市場', name: '黑門市場（生魚片早午餐＆伴手禮）', time: 'Day 5｜08:30–09:50', cost: '早午餐雙人約 ¥4,500', desc: '就在日本橋旅館旁！走路 3 分鐘吃黑門三平鮮切黑鮪魚生魚片、高橋食品豆漿、石橋關東煮，回房 10:00 退房。', tip: '離飯店超近，吃飽直接上樓拉行李退房最省力！', query: 'Kuromon Ichiba Market Osaka' },
+      { id: 'rinku', day: 5, seq: 2, x: 120, y: 448, short: '臨空城 Outlet', name: '臨空城 Rinku Premium Outlets', time: 'Day 5｜11:15–15:00', cost: '寄物 ¥1,000＋午餐 ¥4,000（雙人）', desc: '關西最大海景 Outlet（約 250 間品牌）！從難波搭南海空港急行 40 分直達，行李寄放車站後盡情血拚看海。', tip: '14:55 取行李搭 15:08 南海電車（1 站 5 分鐘）直達關西機場 T1，15:20 悠閒報到搭 18:10 長榮 BR129！', query: 'Rinku Premium Outlets Osaka' }
     ];
 
     const ITINERARY = [
@@ -812,11 +810,21 @@
 
     let activeDay = 'all';
     let fxRate = 0.21;
+    const compactMap = matchMedia('(max-width: 560px)');
+    function sizeMap() {
+      document.getElementById('osaka-map-svg').setAttribute('viewBox',
+        compactMap.matches ? '0 0 380 520' : '-90 0 560 520');
+    }
+    compactMap.addEventListener('change', sizeMap);
+    sizeMap();
+    const completed = new Set();
 
     function fmtJpy(n) { return '¥' + n.toLocaleString('en-US'); }
     function fmtTwd(n) { return '約 NT$' + Math.round(n * fxRate).toLocaleString('en-US'); }
 
     function selectPin(pin) {
+      document.querySelectorAll('.map-pin').forEach(el =>
+        el.setAttribute('aria-pressed', String(el.dataset.pin === pin.id)));
       const badge = document.getElementById('ins-badge');
       const color = pin.day === 0 ? '#1f3a5f' : DAY_META[pin.day].color;
       badge.style.background = color;
@@ -839,9 +847,20 @@
 
       // Draw day route polylines
       [1, 2, 3, 4, 5].forEach((d) => {
-        const dayPins = MAP_PINS.filter((p) => p.day === d).sort((a, b) => a.seq - b.seq);
+        const dayPins = MAP_PINS.filter((p) => p.day === d && !p.alternative).sort((a, b) => a.seq - b.seq);
         const pts = d === 1 ? [...dayPins, hotel] : [hotel, ...dayPins];
-        const dAttr = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x},${p.y}`).join(' ');
+        // Day 3 returns to the hotel before Namba Parks. Day 5 ends at KIX.
+        if (d === 3) pts.splice(-1, 0, hotel);
+        if (d === 5) pts.push(MAP_PINS.find(p => p.id === 'kix-in'));
+        const dAttr = pts.map((p, i) => {
+          const prev = pts[i - 1];
+          // Keep longer connections in the gap between the two columns.
+          if (prev && Math.abs(prev.y - p.y) > 50) {
+            const lane = 158 + d * 8;
+            return `L${lane},${prev.y} V${p.y} H${p.x}`;
+          }
+          return `${i === 0 ? 'M' : 'L'}${p.x},${p.y}`;
+        }).join(' ');
         const isVis = activeDay === 'all' || Number(activeDay) === d;
         const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
         path.setAttribute('d', dAttr);
@@ -860,7 +879,17 @@
         g.setAttribute('class', `map-pin${isVis ? '' : ' is-dim'}`);
 
         const fill = p.day === 0 ? '#1f3a5f' : DAY_META[p.day].color;
-        const r = p.day === 0 ? 15 : 13;
+        const r = 17;
+        g.dataset.pin = p.id;
+        g.setAttribute('role', 'button');
+        g.setAttribute('aria-label', p.name);
+        g.setAttribute('tabindex', '0');
+        g.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectPin(p);
+          }
+        });
 
         const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         c.setAttribute('class', 'pin-bg');
@@ -877,22 +906,24 @@
         t.setAttribute('y', p.y + 4);
         t.setAttribute('text-anchor', 'middle');
         t.setAttribute('fill', '#ffffff');
-        t.setAttribute('font-size', p.day === 0 ? '12' : '11');
+        t.setAttribute('font-size', '13');
         t.setAttribute('font-weight', '800');
-        t.textContent = p.day === 0 ? '🏠' : (activeDay === 'all' ? `D${p.day}` : String(p.seq));
+        t.textContent = p.day === 0 ? '🏠' : (activeDay === 'all' ? `D${p.day}` : String(p.seq) + (p.alternative ? '備' : ''));
         g.appendChild(t);
 
         if (isVis) {
           const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-          lbl.setAttribute('x', p.x + 17);
+          const left = p.x < 190;
+          lbl.setAttribute('text-anchor', left ? 'end' : 'start');
+          lbl.setAttribute('x', p.x + (left ? -22 : 22));
           lbl.setAttribute('y', p.y + 4);
           lbl.setAttribute('fill', '#1c2430');
-          lbl.setAttribute('font-size', '11');
+          lbl.setAttribute('font-size', '14');
           lbl.setAttribute('font-weight', '800');
           lbl.setAttribute('paint-order', 'stroke');
           lbl.setAttribute('stroke', '#ffffff');
           lbl.setAttribute('stroke-width', '3.2');
-          lbl.textContent = p.name.split('（')[0];
+          lbl.textContent = p.short;
           g.appendChild(lbl);
         }
 
@@ -928,7 +959,8 @@
           </div>
           <table class="timeline-table">
             <tbody>
-              ${dayObj.items.map((it) => {
+              ${dayObj.items.map((it, index) => {
+                const key = `${dayObj.day}-${index}`;
                 let gmapLink = '';
                 if (it.navLinks && it.navLinks.length) {
                   gmapLink = it.navLinks.map((n) =>
@@ -945,7 +977,7 @@
                   : `<span class="price-main">¥0</span><span class="price-sub">${it.note || '免費'}</span>`;
                 return `
                   <tr>
-                    <td class="col-check"><input type="checkbox" aria-label="完成 ${it.title}" /></td>
+                    <td class="col-check"><input type="checkbox" data-item="${key}" ${completed.has(key) ? 'checked' : ''} aria-label="完成 ${it.title}" /></td>
                     <td class="col-time">${it.time}</td>
                     <td>
                       <div><span class="cat-tag cat-${it.cat}">${it.catName}</span><span class="item-title">${it.title}</span>${gmapLink}</div>
@@ -991,22 +1023,28 @@
           );
           renderMap();
           renderBudgetAndTimeline();
-          if (activeDay !== 'all') {
+          if (activeDay === 'all') selectPin(MAP_PINS.find(p => p.day === 0));
+          else {
             const firstPin = MAP_PINS.find((p) => p.day === Number(activeDay) && p.seq === 1);
             if (firstPin) selectPin(firstPin);
           }
         });
       });
 
+      document.getElementById('days-container').addEventListener('change', e => {
+        const key = e.target.dataset.item;
+        if (key) e.target.checked ? completed.add(key) : completed.delete(key);
+      });
       document.getElementById('fx-rate').addEventListener('input', (e) => {
         const val = parseFloat(e.target.value);
-        if (!isNaN(val) && val > 0.05 && val < 1) {
+        if (val >= Number(e.target.min) && val <= Number(e.target.max)) {
           fxRate = val;
           renderBudgetAndTimeline();
         }
       });
 
       renderMap();
+      selectPin(MAP_PINS.find(p => p.day === 0));
       renderBudgetAndTimeline();
     });
   </script>
