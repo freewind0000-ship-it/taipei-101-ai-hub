@@ -391,6 +391,7 @@
     .cat-food { background: #ffedd5; color: #9a3412; }
     .cat-shop { background: #f3e8ff; color: #6b21a8; }
     .cat-onsen { background: #dcfce7; color: #166534; }
+    .cat-luggage { background: #fef3c7; color: #92400e; }
 
     .item-title { font-weight: 800; color: var(--ink); }
     .item-detail { font-size: 0.82rem; color: var(--ink-sub); margin-top: 3px; }
@@ -537,7 +538,7 @@
     <!-- Confirmed Preferences Bar -->
     <div class="notice-bar" style="background: var(--jade-soft); border-color: #1f6f5b44; color: var(--jade);">
       <div>
-        <strong>✅ 老闆拍板定案版（v1.2）：</strong>鎖定住宿 <strong>Apartment Hotel 11 Kuromon 2（日本橋 2-1-19）</strong>；全程<strong>零奈良・零環球・零大阪城・零溫泉・零海遊館</strong>；涵蓋<strong>生食海鮮</strong>（木津市場＋黑門市場＋難波頂級壽司）、<strong>阿倍野 12F 仙臺たんや利久厚切牛舌</strong>，與 <strong>Day 5 臨空城 Outlet</strong> 最後血拚直奔機場！
+        <strong>✅ 品質長複驗修正版（v1.3）：</strong>鎖定住宿 <strong>Apartment Hotel 11 Kuromon 2（日本橋 2-1-19）</strong>；全程<strong>零奈良・零環球・零大阪城・零溫泉・零海遊館</strong>；已依交接 #005 完成 <strong>QA-01～QA-09 全面精校</strong>（木津 3/11 開市日核實、中之島美術館票價與步程、北濱河岸／五感室內分列、南森町回程 4 站車資、利久電話與 Hitosara 預約＋30 分緩衝、預算分類 ¥101,080 精算、所有景點獨立 Google Maps 導航）。
       </div>
     </div>
 
@@ -660,8 +661,9 @@
           <ul class="hb-list">
             <li><strong>南海特急 Rapi:t 電子票</strong>：官網或 Klook/KKday 預購成人 <code>¥1,410/人</code>（比現場 ¥1,670 省 ¥260），QR Code 直接感應進站。</li>
             <li><strong>勝尾寺阪急巴士（Day 2 必看！）</strong>：2026/10/1 起<strong>不收現金</strong>！務必準備好 Apple Pay Suica/ICOCA 或實體交通卡，單程 ¥800/人。</li>
-            <li><strong>大阪中之島美術館（Day 3）</strong>：週一休館，<strong>3/11 (四) 10:00–17:00 正常開館</strong>！戶外巨大太空貓 <code>SHIP'S CAT</code> 免費拍；特展門票現場或官網購票約 <code>¥1,800/人</code>（已避開整修中的東洋陶磁美術館）。</li>
-            <li><strong>阿倍野 HARUKAS 300 ＆ 利久牛舌（Day 4）</strong>：展望台現場 ¥2,200，Klook/KKday 兌換前可退且常有優惠（約 NT$380–420）；看完夜景直下 12F「<strong>仙臺たんや 利久</strong>」，週五晚餐尖峰建議提前抽號或於 Tabelog 預約。</li>
+            <li><strong>木津市場＆中之島美術館（Day 3）</strong>：木津市場已核對官方年度日曆，<strong>2027/3/11 (四) 為開市日</strong>；中之島美術館特展「つくる女性の100年」展期涵蓋 3/11，成人現場 <code>¥1,900/人</code>（預售 <code>¥1,700/人</code>），肥後橋站 4 號出口步行約 10 分鐘。</li>
+            <li><strong>北濱咖啡備案（Day 3）</strong>：<strong>河岸露台</strong>可選 NORTHSHORE（依當日營業與露台席供應為準）；<strong>室內古典沙龍</strong>可選五感北濱本館 2F（不接受訂位，現場候位）。</li>
+            <li><strong>阿倍野 HARUKAS 300 ＆ 利久牛舌（Day 4）</strong>：展望台現場 ¥2,200（預購省更多），建議 <strong>19:00 離場</strong>預留 30 分鐘搭電梯下 12F 候位；「<strong>仙臺たんや 利久 阿倍野店</strong>」（11:00–22:00，L.O. 21:00）可電洽 <code>06-6627-7011</code> 或透過官方 <a href="https://hitosara.com/0004027252/" target="_blank" rel="noopener noreferrer">Hitosara 預約頁 ↗</a> 訂位。</li>
           </ul>
         </div>
         <div class="hb-box">
@@ -682,7 +684,7 @@
     const DAY_META = {
       1: { color: '#d94e4e', title: 'Day 1｜3/9 (二) 抵達大阪・難波美食・道頓堀遊船・心齋橋' },
       2: { color: '#2563eb', title: 'Day 2｜3/10 (三) 勝尾寺滿山達摩・中崎町文青咖啡・梅田空中庭園夜景' },
-      3: { color: '#0d9488', title: 'Day 3｜3/11 (四) 木津市場生食・中之島美術館・北濱河岸咖啡・天神橋筋・壽司大餐' },
+      3: { color: '#0d9488', title: 'Day 3｜3/11 (四) 木津市場生食・中之島美術館・北濱咖啡・天神橋筋南段・壽司大餐' },
       4: { color: '#d97706', title: 'Day 4｜3/12 (五) 難波八阪神社・堀江橘子街・通天閣串炸・阿倍野 300 夜景＆利久牛舌' },
       5: { color: '#7c3aed', title: 'Day 5｜3/13 (六) 黑門市場早午餐・臨空城 Outlet 最後血拚・長榮 BR129 返台' }
     };
@@ -698,18 +700,21 @@
       { id: 'katsuoji', day: 2, seq: 1, x: 445, y: 46, name: '勝尾寺（滿山勝運達摩）', time: 'Day 2｜09:40–12:10', cost: '門票 ¥1,000＋來回交通 ¥5,160（雙人）', desc: '大阪超人氣達摩寺！境內石階與樹枝擺滿成千上萬紅色不倒翁，必買勝達摩許願畫眼與集章明信片。', tip: '難波搭御堂筋線直通「箕面萱野站」轉阪急巴士 30 號（巴士只收 IC 卡，不收現金！）。', query: 'Katsuoji Temple Minoh Osaka' },
       { id: 'nakazaki', day: 2, seq: 2, x: 506, y: 146, name: '中崎町文青老宅咖啡街', time: 'Day 2｜13:45–16:00', cost: '午餐＋咖啡雙人約 ¥5,800', desc: '躲過戰火的昭和木造老宅街區，藏滿質感古著、手作雜貨、布丁與手沖咖啡廳。', tip: '從梅田步行約 8 分鐘即可抵達，午後光線拍老街照片超有氛圍。', query: 'Nakazakicho Osaka' },
       { id: 'umedasky', day: 2, seq: 3, x: 382, y: 132, name: '梅田藍天大廈・空中庭園展望台', time: 'Day 2｜17:15–19:00', cost: '門票雙人 ¥4,000（¥2,000/人）', desc: '搭乘懸空手扶梯登上 173m 露天 360° 環形屋頂，一次收藏大阪夕陽與百萬夜景。', tip: '3 月中旬日落約 18:00，17:15 上樓剛好從黃昏看到全黑！晚餐在地下街「瀧見小路」吃大阪燒或炸豬排。', query: 'Umeda Sky Building Kuchu Teien Observatory' },
-      // Day 3
-      { id: 'kizu', day: 3, seq: 1, x: 422, y: 342, name: '木津卸賣市場（生食海鮮早午餐）', time: 'Day 3｜08:30–10:15', cost: '海鮮丼＋海膽生魚片雙人約 ¥7,000', desc: '生食控天堂！比黑門市場更在地平價的批發市場，必吃現切鮪魚大腹、海膽鮭魚卵丼與當季草莓。', tip: '木津市場多數攤位上午 11 點前收攤，排在早上 8:30–10:15 最新鮮不擁擠！', query: 'Osaka Kizu Wholesale Market' },
-      { id: 'nakanoshima', day: 3, seq: 2, x: 412, y: 184, name: '大阪中之島美術館＆中央公會堂', time: 'Day 3｜11:00–12:45', cost: '特展門票雙人 ¥3,600（¥1,800/人）', desc: '純黑極簡現代建築地標！廣場巨大太空貓雕塑「SHIP\'S CAT」必拍，3 月檔期為《百年 女性創作》特展；順步散步至百年紅磚「大阪市中央公會堂」。', tip: '週四 10:00–17:00 正常開館，逛完走過水晶橋 10 分鐘即抵北濱河岸咖啡區！', query: 'Nakanoshima Museum of Art Osaka' },
-      { id: 'kitahama', day: 3, seq: 3, x: 474, y: 198, name: '北濱河岸咖啡＆天神橋筋商店街', time: 'Day 3｜13:00–16:45', cost: '河岸午餐 ¥4,600＋商店街點心 ¥1,000', desc: '先在土佐堀川畔露台（NORTHSHORE / 五感北濱本館）享用水岸午餐，午後漫步日本最長 2.6km「天神橋筋商店街」與大阪天滿宮，大啖中村屋可樂餅。', tip: '逛完從南森町站搭堺筋線只要 3 站（6 分鐘）直達日本橋站，先回旅館放戰利品超輕鬆！', query: 'Kitahama Terrace Osaka' },
-      { id: 'nambaparks', day: 3, seq: 4, x: 416, y: 318, name: '難波 Parks 空中花園＆生食壽司晚餐', time: 'Day 3｜17:45–21:10', cost: '函太郎頂級壽司／活海鮮晚餐雙人約 ¥8,600', desc: '逛難波最美梯田式空中花園百貨，晚餐安排生食控必吃的「函太郎頂級迴轉壽司（難波 Parks 內）」或千日前「現撈活海鮮居酒屋」！', tip: '吃飽直接散步 8 分鐘回日本橋旅館，完全不趕車。', query: 'Namba Parks Osaka' },
-      // Day 4
+      // Day 3 (獨立地標導航)
+      { id: 'kizu', day: 3, seq: 1, x: 422, y: 342, name: '木津卸賣市場（生食海鮮早午餐）', time: 'Day 3｜08:30–10:15', cost: '海鮮丼＋海膽生魚片雙人約 ¥7,000', desc: '生食控天堂！已核對官方年度日曆，2027/3/11 (四) 為開市日，必吃現切鮪魚大腹、海膽鮭魚卵丼與當季草莓。', tip: '木津市場多數攤位上午 11 點前收攤，排在早上 8:30–10:15 最新鮮不擁擠！', query: 'Osaka Kizu Wholesale Market' },
+      { id: 'nakanoshima', day: 3, seq: 2, x: 382, y: 184, name: '大阪中之島美術館（太空貓＋特展）', time: 'Day 3｜11:00–12:20', cost: '特展現場票 ¥3,800（預售 ¥3,400）', desc: '純黑極簡現代建築地標！廣場巨大太空貓「SHIP\'S CAT」免費拍，3/11 展期涵蓋特展《つくる女性の100年》。', tip: '由肥後橋站 4 號出口步行約 10 分鐘；預售票 ¥1,700/人比現場 ¥1,900 省 ¥200。', query: 'Nakanoshima Museum of Art Osaka' },
+      { id: 'publichall', day: 3, seq: 3, x: 438, y: 180, name: '大阪市中央公會堂（百年紅磚建築）', time: 'Day 3｜12:25–12:50', cost: '免費外觀拍照／公共區參觀', desc: '文藝復興風格百年紅磚歷史建築，沿中之島水岸散步拍照極具歐風質感。', tip: '從美術館沿水岸步道往東走即達，過橋 3 分鐘就是北濱咖啡區。', query: 'Osaka City Central Public Hall' },
+      { id: 'kitahama', day: 3, seq: 4, x: 468, y: 204, name: '北濱咖啡（河岸露台／五感 2F 沙龍）', time: 'Day 3｜13:00–14:30', cost: '午餐＋咖啡雙人約 ¥4,600', desc: '分列兩大選擇：河岸露台（如 NORTHSHORE，依當日營業與露台席為準）或室內古典沙龍（五感北濱本館 2F，不接受訂位）。', tip: '若遇河岸露台客滿或下雨，步行 3 分鐘轉進五感北濱本館 2F 沙龍最優雅。', query: 'NORTHSHORE Kitahama Osaka' },
+      { id: 'tenmangu', day: 3, seq: 5, x: 512, y: 172, name: '大阪天滿宮＆天神橋筋商店街南段', time: 'Day 3｜14:45–16:45', cost: '街邊點心雙人約 ¥1,000', desc: '集中逛天神橋筋南段（1–3 丁目）減少折返！先參拜大阪天滿宮，再吃中村屋可樂餅與採買平價藥妝。', tip: '結束後由南森町站（K13）搭堺筋線 4 站（¥240/人）直達日本橋站（K17）回旅館放戰利品！', query: 'Osaka Tenmangu Shrine' },
+      { id: 'nambaparks', day: 3, seq: 6, x: 416, y: 318, name: '難波 Parks 空中花園＆生食壽司晚餐', time: 'Day 3｜17:45–21:10', cost: '函太郎頂級壽司／活海鮮晚餐雙人約 ¥8,600', desc: '逛難波最美梯田式空中花園百貨，晚餐安排生食控必吃的「函太郎頂級迴轉壽司（難波 Parks 內）」或千日前現撈活海鮮！', tip: '吃飽直接散步 8 分鐘回日本橋旅館，完全不趕車。', query: 'Namba Parks Osaka' },
+      // Day 4 (獨立地標導航)
       { id: 'yasaka', day: 4, seq: 1, x: 398, y: 314, name: '難波八阪神社（巨型獅子殿）', time: 'Day 4｜09:15–10:20', cost: '免費參拜（御守自由選購）', desc: '高 12 公尺的震撼張口獅子舞台，相傳能吸走厄運、招來勝運與金運。', tip: '早上 9:30 前光線斜射獅頭最立體，人潮也比中午少一半。', query: 'Namba Yasaka Jinja Osaka' },
       { id: 'horie', day: 4, seq: 2, x: 342, y: 250, name: '堀江橘子街 (Orange Street)', time: 'Day 4｜10:30–13:45', cost: '早午餐＋甜點雙人約 ¥5,600', desc: '大阪最有質感的潮流選物、日系戶外品牌、設計家具與甜點咖啡一條街，步調比心齋橋舒適許多。', tip: '推薦在此享用舒芙蕾鬆餅或洋食午餐，下午再往南前往新世界。', query: 'Orange Street Horie Osaka' },
       { id: 'shinsekai', day: 4, seq: 3, x: 454, y: 368, name: '新世界＆通天閣（元祖串炸）', time: 'Day 4｜14:30–16:40', cost: '串炸點心雙人約 ¥4,200', desc: '感受濃厚昭和下町風情，拍通天閣經典角度，品嚐「禁止沾兩次醬」的大阪元祖達摩串炸。', tip: '從新世界步行約 10 分鐘即可穿過天王寺公園直抵阿倍野 HARUKAS。', query: 'Tsutenkaku Shinsekai Osaka' },
-      { id: 'harukas', day: 4, seq: 4, x: 492, y: 398, name: '阿倍野 HARUKAS 300 ＆ 利久厚切牛舌', time: 'Day 4｜17:15–21:00', cost: '展望台 ¥4,400＋利久牛舌 ¥7,000（雙人）', desc: '登上 300m 全玻璃迴廊欣賞無邊際大阪夕陽夜景，看完搭電梯直下近鐵百貨 12F「仙臺たんや 利久」大啖極厚切炭烤牛舌定食！', tip: '2026/7 新制展望台現場 ¥2,200/人（線上預購省更多）；利久必點極厚切牛舌（塩味／味噌味）配牛尾湯。', query: 'Rikyu Abeno Harukas Dining Osaka' },
+      { id: 'harukas', day: 4, seq: 4, x: 484, y: 390, name: '阿倍野 HARUKAS 300 展望台', time: 'Day 4｜17:15–19:00', cost: '門票雙人 ¥4,400（預購約 ¥3,960）', desc: '300 公尺高空全玻璃落地窗與 58 樓露天中庭，飽覽大阪無邊際夕陽與百萬夜景。', tip: '建議 19:00 準時離場，預留 30 分鐘搭電梯轉乘下樓至 12F 報到用餐，完全不趕！', query: 'Harukas 300 Observatory Osaka' },
+      { id: 'rikyu', day: 4, seq: 5, x: 516, y: 418, name: '仙臺たんや 利久（阿倍野 HARUKAS 12F）', time: 'Day 4｜19:30–21:00', cost: '厚切牛舌定食雙人約 ¥7,000', desc: '阿倍野近鐵百貨 12F Dining！11:00–22:00 營業（L.O. 21:00），必點極厚切炭烤牛舌定食配麥飯與牛尾湯。', tip: '可電話預約 06-6627-7011 或透過官方 Hitosara 入口訂位，避開週五晚間尖峰久候！', query: 'Rikyu Abeno Harukas Dining Osaka' },
       // Day 5
-      { id: 'kuromon', day: 5, seq: 1, x: 486, y: 298, name: '黑門市場（生魚片早午餐＆伴手禮）', time: 'Day 5｜08:30–09:50', cost: '早午餐雙人約 ¥4,800', desc: '就在日本橋旅館旁！走路 3 分鐘吃黑門三平鮮切黑鮪魚生魚片、高橋食品豆漿、石橋關東煮，回房 10:00 退房。', tip: '離飯店超近，吃飽直接上樓拉行李退房最省力！', query: 'Kuromon Ichiba Market Osaka' },
+      { id: 'kuromon', day: 5, seq: 1, x: 486, y: 298, name: '黑門市場（生魚片早午餐＆伴手禮）', time: 'Day 5｜08:30–09:50', cost: '早午餐雙人約 ¥4,500', desc: '就在日本橋旅館旁！走路 3 分鐘吃黑門三平鮮切黑鮪魚生魚片、高橋食品豆漿、石橋關東煮，回房 10:00 退房。', tip: '離飯店超近，吃飽直接上樓拉行李退房最省力！', query: 'Kuromon Ichiba Market Osaka' },
       { id: 'rinku', day: 5, seq: 2, x: 268, y: 458, name: '臨空城 Rinku Premium Outlets', time: 'Day 5｜11:15–15:00', cost: '寄物 ¥1,000＋午餐 ¥4,000（雙人）', desc: '關西最大海景 Outlet（約 250 間品牌）！從難波搭南海空港急行 40 分直達，行李寄放車站後盡情血拚看海。', tip: '14:55 取行李搭 15:08 南海電車（1 站 5 分鐘）直達關西機場 T1，15:20 悠閒報到搭 18:10 長榮 BR129！', query: 'Rinku Premium Outlets Osaka' }
     ];
 
@@ -743,12 +748,36 @@
       {
         day: 3,
         items: [
-          { time: '08:30–10:15', cat: 'food', catName: '生食早午餐', title: '木津卸賣市場（現切黑鮪魚海膽海鮮丼＆草莓）', detail: '由日本橋旅館步行約 12 分（或地鐵 1 站至大國町）。必吃「木津魚市食堂」豪華海鮮丼與現切生魚片！', jpy: 7000, unit: '生食海鮮丼+水果雙人', pinId: 'kizu' },
-          { time: '10:25–10:50', cat: 'transit', catName: '前往中之島', title: '四橋線 大國町 → 肥後橋站 → 步行至中之島美術館', detail: '直達免轉車只要 10 分鐘，出站沿水岸散步 5 分鐘即抵美術館。', jpy: 480, unit: '¥240×2', pinId: 'nakanoshima' },
-          { time: '11:00–12:45', cat: 'spot', catName: '水岸藝術', title: '大阪中之島美術館（太空貓地標＋特展）＆中央公會堂', detail: '先拍戶外巨大太空貓「SHIP\'S CAT」，館內欣賞《百年 女性創作》特展；接著沿河岸漫步欣賞紅磚建築「大阪市中央公會堂」。', jpy: 3600, unit: '特展門票 ¥1,800×2', pinId: 'nakanoshima' },
-          { time: '13:00–14:30', cat: 'food', catName: '河岸午餐', title: '北濱河岸露台咖啡廳午餐（NORTHSHORE / 五感本館）', detail: '坐在土佐堀川水岸露天席享用鮮果輕食、咖哩或五感法式甜點，感受大阪最優雅的歐風水岸氛圍。', jpy: 4600, unit: '雙人河岸午餐+咖啡', pinId: 'kitahama' },
-          { time: '14:45–16:45', cat: 'food', catName: '庶民散策', title: '天神橋筋商店街（日本最長 2.6km）＆大阪天滿宮', detail: '由北濱過橋散步至大阪天滿宮參拜，逛超平價藥妝與在地老舖，必吃排隊名店「中村屋可樂餅」與鯛魚燒！', jpy: 1000, unit: '雙人街邊點心', pinId: 'kitahama' },
-          { time: '17:00–17:20', cat: 'transit', catName: '回旅館放物', title: '堺筋線 南森町 → 日本橋站（直達 3 站）', detail: '僅 6 分鐘直達日本橋站！先回 11 號公寓式旅館 2 放下商店街戰利品、稍微歇腳。', jpy: 380, unit: '¥190×2', pinId: 'hotel' },
+          { time: '08:30–10:15', cat: 'food', catName: '生食早午餐', title: '木津卸賣市場（現切黑鮪魚海膽海鮮丼＆草莓）', detail: '已核對官方年度日曆，2027/3/11 (四) 為開市日！由日本橋旅館步行約 12 分，必吃「木津魚市食堂」海鮮丼。', jpy: 7000, unit: '生食海鮮丼+水果雙人', pinId: 'kizu' },
+          { time: '10:25–10:55', cat: 'transit', catName: '前往中之島', title: '四橋線 大國町 → 肥後橋站（4 號出口步行約 10 分）', detail: '直達免轉車約 10 分鐘，自肥後橋站 4 號出口沿水岸步行約 10 分鐘抵達大阪中之島美術館。', jpy: 480, unit: '¥240×2', pinId: 'nakanoshima' },
+          {
+            time: '11:00–12:50', cat: 'spot', catName: '水岸藝術', title: '大阪中之島美術館（特展＋太空貓）→ 大阪市中央公會堂',
+            detail: '先拍廣場巨大太空貓「SHIP\'S CAT」，館內看特展《つくる女性の100年》（現場 ¥1,900／預售 ¥1,700）；12:25 漫步至百年紅磚中央公會堂拍照。',
+            jpy: 3800, unit: '現場票 ¥1,900×2（預售¥3,400）',
+            navLinks: [
+              { label: '中之島美術館', query: 'Nakanoshima Museum of Art Osaka' },
+              { label: '中央公會堂', query: 'Osaka City Central Public Hall' }
+            ]
+          },
+          {
+            time: '13:00–14:30', cat: 'food', catName: '北濱午餐', title: '北濱咖啡午餐（河岸露台／五感北濱本館 2F 沙龍二選一）',
+            detail: '河岸露台派：NORTHSHORE 等河畔名店（依當日營業與露台席為準）；室內古典沙龍派：五感北濱本館 2F（不接受訂位，現場候位）。',
+            jpy: 4600, unit: '雙人午餐+咖啡',
+            navLinks: [
+              { label: 'NORTHSHORE 北濱', query: 'NORTHSHORE Kitahama Osaka' },
+              { label: '五感北濱本館', query: 'GOKAN Kitahama Main Store Osaka' }
+            ]
+          },
+          {
+            time: '14:45–16:45', cat: 'food', catName: '庶民散策', title: '大阪天滿宮參拜＆天神橋筋商店街南段（1–3 丁目）',
+            detail: '集中逛南段減少折返！先參拜大阪天滿宮，再逛 1–3 丁目平價藥妝與老舖，必吃排隊名店「中村屋可樂餅」。',
+            jpy: 1000, unit: '雙人街邊點心',
+            navLinks: [
+              { label: '大阪天滿宮', query: 'Osaka Tenmangu Shrine' },
+              { label: '天神橋筋南段', query: 'Tenjinbashisuji Shopping Street 2-chome Osaka' }
+            ]
+          },
+          { time: '17:00–17:20', cat: 'transit', catName: '回旅館放物', title: '堺筋線 南森町 (K13) → 日本橋站 (K17)（直達 4 站）', detail: '約 8 分鐘直達日本橋站（成人 ¥240/人）！先回 11 號公寓式旅館 2 放下商店街戰利品、稍微歇腳。', jpy: 480, unit: '¥240×2', pinId: 'hotel' },
           { time: '17:45–19:15', cat: 'shop', catName: '空中花園', title: '難波 Parks（Namba Parks）梯田花園＆日系選物逛街', detail: '大阪最美峽谷梯田式建築百貨，匯聚 Beams、Francfranc、無印良品與戶外品牌，免淋雨超好逛。', jpy: 0, note: '購物依個人預算', pinId: 'nambaparks' },
           { time: '19:30–21:10', cat: 'food', catName: '生食晚餐', title: '難波／千日前「函太郎頂級壽司／現撈活海鮮」大餐', detail: '生食控專屬加碼！推薦難波 Parks 內「函太郎頂級迴轉壽司」或千日前現撈活海鮮居酒屋，吃飽散步 8 分回旅館。', jpy: 8600, unit: '雙人壽司海鮮大餐', pinId: 'nambaparks' }
         ]
@@ -757,12 +786,13 @@
         day: 4,
         items: [
           { time: '09:15–10:20', cat: 'spot', catName: '人氣神社', title: '難波八阪神社（12 米巨型獅子殿）', detail: '由旅館步行約 14 分鐘。拍下經典巨獅張口祈求勝運與財運，順便挑選可愛獅子御守。', jpy: 0, note: '免費參拜', pinId: 'yasaka' },
-          { time: '10:30–13:45', cat: 'shop', catName: '潮流早午餐', title: '堀江橘子街 (Orange Street) 質感選物＋早午餐甜點', detail: '從神社步行約 15 分或搭地鐵 1 站至四橋。匯聚日系選物店、戶外潮牌、咖啡廳與舒芙蕾鬆餅。', jpy: 5600, unit: '雙人早午餐+甜點', pinId: 'horie' },
+          { time: '10:30–13:45', cat: 'food', catName: '潮流早午餐', title: '堀江橘子街 (Orange Street) 質感選物＋早午餐甜點', detail: '從神社步行約 15 分或搭地鐵 1 站至四橋。匯聚日系選物店、戶外潮牌、咖啡廳與舒芙蕾鬆餅（費用歸入餐飲）。', jpy: 5600, unit: '雙人早午餐+甜點', pinId: 'horie' },
           { time: '13:55–14:20', cat: 'transit', catName: '前往新世界', title: '四橋線 四橋 → 大國町轉御堂筋線 → 動物園前站', detail: '車程約 15 分鐘，出站步行 4 分鐘抵達新世界商店街。', jpy: 380, unit: '¥190×2', pinId: 'shinsekai' },
           { time: '14:30–16:40', cat: 'food', catName: '下町名物', title: '新世界＆通天閣散策＋元祖串炸下午茶', detail: '必拍通天閣華麗招牌街景，品嚐「元祖串炸達摩（だるま）」或「八重勝」酥脆串炸配生啤。', jpy: 4200, unit: '雙人串炸+飲品', pinId: 'shinsekai' },
           { time: '16:45–17:10', cat: 'transit', catName: '散步前往', title: '漫步天王寺公園 (TEN-SHIBA) → 阿倍野 HARUKAS', detail: '沿著綠意草坪步道散步 10 分鐘即達阿倍野近鐵百貨大樓。', jpy: 0, note: '步行免費', pinId: 'harukas' },
-          { time: '17:15–19:15', cat: 'spot', catName: '300m 夜景', title: '阿倍野 HARUKAS 300 展望台（夕陽＋百萬夜景）', detail: '60 樓 360° 玻璃迴廊＋58 樓露天中庭吹晚風喝飲料。2026/7 新票價現場 ¥2,200/人（預購省更多）。', jpy: 4400, unit: '¥2,200×2（預購¥3,960）', pinId: 'harukas' },
-          { time: '19:25–21:00', cat: 'food', catName: '牛舌大餐', title: '阿倍野 HARUKAS 12F「仙臺たんや 利久」厚切炭烤牛舌大餐', detail: '看完 300m 夜景搭電梯直下 12 樓開吃！必點「牛たん極焼」極厚切炭烤牛舌定食（塩味／味噌味）配麥飯、濃郁牛尾湯與季節和菓子。', jpy: 7000, unit: '¥3,500×2（極厚切牛舌定食）', pinId: 'harukas' },
+          { time: '17:15–19:00', cat: 'spot', catName: '300m 夜景', title: '阿倍野 HARUKAS 300 展望台（夕陽＋百萬夜景）', detail: '60 樓 360° 玻璃迴廊＋58 樓露天中庭。2026/7 新票價現場 ¥2,200/人（預購省更多），建議 19:00 準時離場。', jpy: 4400, unit: '¥2,200×2（預購¥3,960）', pinId: 'harukas' },
+          { time: '19:00–19:30', cat: 'transit', catName: '電梯緩衝', title: '展望台離場 → 搭電梯轉乘下至近鐵百貨 12F 報到／候位', detail: '預留 30 分鐘充裕時間消化 60F→16F→12F 轉乘電梯與週五晚間報到候位，從容入座。', jpy: 0, note: '緩衝 30 分鐘', pinId: 'rikyu' },
+          { time: '19:30–21:00', cat: 'food', catName: '牛舌大餐', title: '阿倍野 HARUKAS 12F「仙臺たんや 利久」厚切炭烤牛舌大餐', detail: '營業 11:00–22:00（L.O. 21:00）。必點極厚切炭烤牛舌定食配麥飯與牛尾湯；可電洽 06-6627-7011 或由官方 Hitosara 預約。', jpy: 7000, unit: '¥3,500×2（極厚切牛舌定食）', pinId: 'rikyu' },
           { time: '21:10–21:35', cat: 'transit', catName: '返回旅館', title: '御堂筋線 天王寺 → 難波 → 步行回旅館整理行李', detail: '3 站 7 分鐘直達難波，順路到超市買宵夜與零食打包裝箱。', jpy: 480, unit: '¥240×2', pinId: 'hotel' }
         ]
       },
@@ -772,7 +802,8 @@
           { time: '08:30–09:50', cat: 'food', catName: '市場早午餐', title: '黑門市場早午餐＋最後伴手禮採買', detail: '就在旅館旁！吃高橋食品超濃豆漿、石橋關東煮、現烤和牛串與水果，9:50 回房做最後檢查。', jpy: 4500, unit: '雙人早午餐', pinId: 'kuromon' },
           { time: '10:00–10:20', cat: 'transit', catName: '退房出發', title: '「11號公寓式旅館 2」退房 → 步行至南海難波站', detail: '推行李步行約 8 分鐘至南海難波站，搭 10:30 左右發車的南海「空港急行」。', jpy: 0, note: '10:00 前退房', pinId: 'hotel' },
           { time: '10:30–11:15', cat: 'transit', catName: '直達臨空城', title: '南海空港急行 難波 → 臨空城站 (Rinku-Town)', detail: '直達免轉車約 40 分鐘，下車即達關西機場對岸。', jpy: 1560, unit: '¥780×2', pinId: 'rinku' },
-          { time: '11:15–15:00', cat: 'shop', catName: '海景 Outlet', title: '臨空城站寄放行李 → Rinku Premium Outlets 血拚＋午餐', detail: '於車站 Rinku Papilio 人工寄放行李（¥500/件），逛 250 間海景品牌店＋美食街午餐，看海放空。', jpy: 5000, unit: '寄物¥1,000+午餐¥4,000', pinId: 'rinku' },
+          { time: '11:15–11:25', cat: 'luggage', catName: '行李寄放', title: '臨空城站 Rinku Papilio 人工寄放行李（2 件）', detail: '09:00–19:00 營業，人工寄放每件 ¥500（支援刷卡與現金），寄放後兩手空空輕鬆逛 Outlet！', jpy: 1000, unit: '¥500×2（人工寄物）', pinId: 'rinku' },
+          { time: '11:25–15:00', cat: 'food', catName: 'Outlet 午餐', title: 'Rinku Premium Outlets 250 品牌最後血拚＋海景午餐', detail: '關西最大海景 Outlet！逛完國際與日系品牌後於海景美食街享用午餐，14:50 步行回車站取行李。', jpy: 4000, unit: '雙人 Outlet 午餐', pinId: 'rinku' },
           { time: '15:00–15:20', cat: 'transit', catName: '前往機場', title: '取行李 → 搭南海電鐵 臨空城 → 關西機場 T1（1 站 5 分）', detail: '過跨海大橋僅 5 分鐘即抵關西機場站，出站直接連通第 1 航廈報到大廳。', jpy: 740, unit: '¥370×2', pinId: 'kix-in' },
           { time: '15:20–18:10', cat: 'flight', catName: '返程航班', title: '關西機場 T1 長榮 BR129 報到 → 安檢免稅採買 → 18:10 起飛', detail: '長榮酬賓機票報到託運行李，入關後最後補齊白色戀人／ROYCE 巧克力，預計 20:25 抵達桃園 T2！', jpy: 0, note: '酬賓機票已訂' }
         ]
@@ -871,7 +902,7 @@
     }
 
     function renderBudgetAndTimeline() {
-      const totals = { transit: 0, spot: 0, food: 0, other: 0 };
+      const totals = { transit: 0, spot: 0, food: 0, luggage: 0 };
       const container = document.getElementById('days-container');
       container.innerHTML = '';
 
@@ -882,7 +913,7 @@
           if (it.cat === 'transit') totals.transit += it.jpy;
           else if (it.cat === 'spot' || it.cat === 'onsen') totals.spot += it.jpy;
           else if (it.cat === 'food') totals.food += it.jpy;
-          else totals.other += it.jpy;
+          else if (it.cat === 'luggage') totals.luggage += it.jpy;
         });
 
         if (activeDay !== 'all' && Number(activeDay) !== dayObj.day) return;
@@ -897,11 +928,18 @@
           </div>
           <table class="timeline-table">
             <tbody>
-              ${dayObj.items.map((it, i) => {
-                const pin = it.pinId ? MAP_PINS.find((p) => p.id === it.pinId) : null;
-                const gmapLink = pin
-                  ? `<a class="item-gmap" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pin.query)}" target="_blank" rel="noopener noreferrer">地圖 ↗</a>`
-                  : '';
+              ${dayObj.items.map((it) => {
+                let gmapLink = '';
+                if (it.navLinks && it.navLinks.length) {
+                  gmapLink = it.navLinks.map((n) =>
+                    `<a class="item-gmap" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(n.query)}" target="_blank" rel="noopener noreferrer">${n.label} ↗</a>`
+                  ).join('');
+                } else if (it.pinId) {
+                  const pin = MAP_PINS.find((p) => p.id === it.pinId);
+                  if (pin) {
+                    gmapLink = `<a class="item-gmap" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pin.query)}" target="_blank" rel="noopener noreferrer">地圖 ↗</a>`;
+                  }
+                }
                 const priceHtml = it.jpy > 0
                   ? `<span class="price-main">${fmtJpy(it.jpy)}</span><span class="price-sub">${it.unit || '雙人'} · ${fmtTwd(it.jpy)}</span>`
                   : `<span class="price-main">¥0</span><span class="price-sub">${it.note || '免費'}</span>`;
@@ -923,7 +961,7 @@
         container.appendChild(block);
       });
 
-      const grand = totals.transit + totals.spot + totals.food + totals.other;
+      const grand = totals.transit + totals.spot + totals.food + totals.luggage;
       document.getElementById('cover-total-jpy').textContent = `${fmtJpy(grand)} / 雙人`;
       document.getElementById('cover-total-twd').textContent = `${fmtTwd(grand)}（平均每人 ${fmtTwd(grand / 2)}，不含機酒購物）`;
 
@@ -932,7 +970,7 @@
         { label: '🚃 當地交通（含 Rapi:t＆巴士）', jpy: totals.transit },
         { label: '🎫 景點門票＆美術館／遊船', jpy: totals.spot },
         { label: '🍣 雙人餐飲＆咖啡早午餐', jpy: totals.food },
-        { label: '🧳 臨空城寄物＆Outlet 餐飲', jpy: totals.other },
+        { label: '🧳 臨空城人工寄物（2 件）', jpy: totals.luggage },
         { label: '✨ 5 天 4 夜雙人總計', jpy: grand, total: true }
       ];
       bGrid.innerHTML = cards.map((c) => `
