@@ -8,12 +8,12 @@ const REPO_OWNER = 'freewind0000-ship-it';
 const REPO_NAME = 'taipei-101-ai-hub';
 const RAW_HANDOFF_URL = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/HANDOFF.md`;
 
-const { DioramaRenderer, hexToVec3 } = window.DioramaEngine;
+const { DioramaRenderer, hexToVec3 } = (typeof window !== 'undefined' && window.DioramaEngine) || {};
 
 /* Color Cache Helper */
 const RGB_CACHE = {};
 function C(hex) {
-  if (!RGB_CACHE[hex]) RGB_CACHE[hex] = hexToVec3(hex);
+  if (!RGB_CACHE[hex]) RGB_CACHE[hex] = hexToVec3 ? hexToVec3(hex) : [0.5, 0.5, 0.5];
   return RGB_CACHE[hex];
 }
 
@@ -24,11 +24,18 @@ const BRAND_SVGS = {
   'Codex-Alpha': `<svg viewBox="0 0 24 24" fill="none"><path d="M8.5 8L4 12l4.5 4M15.5 8L20 12l-4.5 4M13.5 6l-3 12" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   'Codex-Beta': `<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" stroke="#0f766e" stroke-width="2"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15H17" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   ChatGPT: `<svg viewBox="0 0 24 24" fill="none"><g stroke="#111827" stroke-width="1.7"><circle cx="12" cy="8" r="3.8"/><circle cx="15.5" cy="10" r="3.8"/><circle cx="15.5" cy="14" r="3.8"/><circle cx="12" cy="16" r="3.8"/><circle cx="8.5" cy="14" r="3.8"/><circle cx="8.5" cy="10" r="3.8"/></g></svg>`,
-  Gemini: `<svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gmG" x1="3" y1="3" x2="21" y2="21"><stop offset="0%" stop-color="#3b82f6"/><stop offset="55%" stop-color="#14b8a6"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs><path d="M12 2.5C12.7 8.4 15.6 11.3 21.5 12 15.6 12.7 12.7 15.6 12 21.5 11.3 15.6 8.4 12.7 2.5 12 8.4 11.3 11.3 8.4 12 2.5z" fill="url(#gmG)"/></svg>`,
+  Gemini: `<svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gmG-__UID__" x1="3" y1="3" x2="21" y2="21"><stop offset="0%" stop-color="#3b82f6"/><stop offset="55%" stop-color="#14b8a6"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs><path d="M12 2.5C12.7 8.4 15.6 11.3 21.5 12 15.6 12.7 12.7 15.6 12 21.5 11.3 15.6 8.4 12.7 2.5 12 8.4 11.3 11.3 8.4 12 2.5z" fill="url(#gmG-__UID__)"/></svg>`,
   Muse: `<svg viewBox="0 0 24 24" fill="none"><path d="M4.5 16.5c1.1-4.8 2.4-9 3.6-9 .9 0 1 2.5.4 6.5 1.7-4.3 3.3-6.5 4.6-6.5.9 0 1 2.4.4 6.3 1.7-4.1 3.2-6.3 4.4-6.3 1 0 1.3 1.9.9 5.5-.3 2.1.4 3.2 1.7 3.2" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   Grok: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="6.8" stroke="#111827" stroke-width="2.1"/><path d="M5.2 18.8L18.8 5.2" stroke="#111827" stroke-width="2.1" stroke-linecap="round"/></svg>`,
   'Grok Bot': `<svg viewBox="0 0 24 24" fill="none"><rect x="4.5" y="6.5" width="15" height="12" rx="4" fill="#334155"/><circle cx="9.5" cy="12.5" r="1.6" fill="#38bdf8"/><circle cx="14.5" cy="12.5" r="1.6" fill="#38bdf8"/><path d="M12 3.5v3" stroke="#334155" stroke-width="2" stroke-linecap="round"/></svg>`
 };
+
+let svgUidSeq = 0;
+function getBrandSvg(id, fallback = '') {
+  const tpl = BRAND_SVGS[id] || fallback;
+  if (!tpl) return '';
+  return tpl.includes('__UID__') ? tpl.replace(/__UID__/g, String(++svgUidSeq)) : tpl;
+}
 
 const WAYPOINTS = {
   ceoDesk: { x: -10.2, z: 4.9, zone: 'ceo' },
@@ -325,6 +332,7 @@ function buildStaticWorld() {
   const add = (mesh, x, y, z, sx, sy, sz, hex, opts = {}) => {
     items.push({
       mesh, x, y, z, sx, sy, sz,
+      static: true,
       rx: opts.rx || 0,
       ry: opts.ry || 0,
       rz: opts.rz || 0,
@@ -638,7 +646,7 @@ function buildStaticWorld() {
    Dynamic Per-Frame Items: Animated Monitors, Damper, Swim Rings & 9 Smooth Designer-Toy Characters!
    ========================================================================== */
 
-function buildDynamicItems(nowSec) {
+function buildDynamicItems(nowSec, dtScale = 1) {
   const dyn = [];
   const add = (mesh, x, y, z, sx, sy, sz, hex, opts = {}) => {
     dyn.push({
@@ -679,8 +687,11 @@ function buildDynamicItems(nowSec) {
   });
 
   // 4. Step & Sculpt All 9 High-Detail Non-Voxel Designer-Toy Characters!
+  const turnAlpha = 1 - Math.pow(1 - 0.22, dtScale);
+  const deskTurnAlpha = 1 - Math.pow(1 - 0.18, dtScale);
+
   simAgents.forEach((ag, idx) => {
-    stepAgentAI(ag, idx);
+    stepAgentAI(ag, idx, dtScale);
 
     const dx = ag.targetX - ag.x;
     const dz = ag.targetZ - ag.z;
@@ -688,7 +699,7 @@ function buildDynamicItems(nowSec) {
     const isMoving = dist > 0.05;
 
     if (isMoving) {
-      const speed = ag.inPool ? 0.032 : 0.062;
+      const speed = (ag.inPool ? 0.032 : 0.062) * dtScale;
       ag.x += (dx / dist) * Math.min(speed, dist);
       ag.z += (dz / dist) * Math.min(speed, dist);
       const desiredYaw = Math.atan2(dx, dz);
@@ -696,10 +707,13 @@ function buildDynamicItems(nowSec) {
       let diff = desiredYaw - ag.facing;
       while (diff > Math.PI) diff -= Math.PI * 2;
       while (diff < -Math.PI) diff += Math.PI * 2;
-      ag.facing += diff * 0.22;
-      ag.walkPhase += 0.22;
+      ag.facing += diff * turnAlpha;
+      ag.walkPhase += 0.22 * dtScale;
     } else if (!ag.isBoss && Math.hypot(ag.x - ag.roster.desk.x, ag.z - (ag.roster.desk.z + 1.15)) < 0.25) {
-      ag.facing += (Math.PI - ag.facing) * 0.18;
+      let diff = Math.PI - ag.facing;
+      while (diff > Math.PI) diff -= Math.PI * 2;
+      while (diff < -Math.PI) diff += Math.PI * 2;
+      ag.facing += diff * deskTurnAlpha;
     }
 
     const insidePoolWater = ag.x > -6.8 && ag.x < 4.6 && ag.z > -13.0 && ag.z < -9.3;
@@ -899,12 +913,12 @@ function buildCharacterHead(part, ag, idx, headY, nowSec) {
 }
 
 /* Autonomous Character Waypoint Decision Logic */
-function stepAgentAI(ag, idx) {
+function stepAgentAI(ag, idx, dtScale = 1) {
   if (ag.userOverrideTimer > 0) {
-    ag.userOverrideTimer--;
+    ag.userOverrideTimer = Math.max(0, ag.userOverrideTimer - dtScale);
     return;
   }
-  ag.nextMoveTimer--;
+  ag.nextMoveTimer -= dtScale;
   if (ag.nextMoveTimer > 0) return;
 
   ag.nextMoveTimer = 240 + Math.floor(Math.random() * 260);
@@ -969,20 +983,38 @@ function stepAgentAI(ag, idx) {
    HANDOFF.md Markdown Parser & Overlay Pin Synchronization
    ========================================================================== */
 
+const AGENT_MATCH_PATTERNS = AI_ROSTER.flatMap((seat) => {
+  const keys = new Set([seat.id.toLowerCase(), ...seat.aliases.map((a) => a.toLowerCase())]);
+  return [...keys].map((pattern) => ({ pattern, seatId: seat.id }));
+}).sort((a, b) => b.pattern.length - a.pattern.length);
+
 function normalizeAgentId(rawText) {
-  if (!rawText) return '';
+  if (!rawText || typeof rawText !== 'string') return '';
   const cleaned = rawText.replace(/`/g, '').trim().toLowerCase();
-  const ordered = [...AI_ROSTER].sort((a, b) => b.id.length - a.id.length);
-  for (const seat of ordered) {
-    if (cleaned.includes(seat.id.toLowerCase())) return seat.id;
-    for (const alias of seat.aliases) if (cleaned.includes(alias)) return seat.id;
+  if (!cleaned) return '';
+  for (const { pattern, seatId } of AGENT_MATCH_PATTERNS) {
+    if (cleaned.includes(pattern)) return seatId;
   }
   return '';
 }
 
+function getNextHandoffNumber(entries) {
+  if (!Array.isArray(entries) || entries.length === 0) return 1;
+  let maxNum = 0;
+  for (const entry of entries) {
+    const m = entry && typeof entry.header === 'string' && entry.header.match(/#\s*(\d+)/);
+    if (m) {
+      const n = parseInt(m[1], 10);
+      if (Number.isFinite(n) && n > maxNum) maxNum = n;
+    }
+  }
+  return maxNum > 0 ? maxNum + 1 : entries.length + 1;
+}
+
 function parseHandoffMarkdown(md) {
+  const src = typeof md === 'string' ? md : '';
   const getMeta = (label) => {
-    const m = md.match(new RegExp(`\\*\\*${label}\\*\\*[：:]\\s*(.+)`));
+    const m = src.match(new RegExp(`\\*\\*${label}\\*\\*[：:][ \\t]*([^\\r\\n]*)`));
     return m ? m[1].replace(/`/g, '').trim() : '';
   };
 
@@ -992,15 +1024,22 @@ function parseHandoffMarkdown(md) {
   const globalStatus = (getMeta('全局狀態') || '進行中').split('（')[0].trim();
   const updatedAt = getMeta('最後更新時間') || '剛剛';
 
-  const strippedMd = md.replace(/```[\s\S]*?```/g, '');
+  const strippedMd = src.replace(/```[\s\S]*?```/g, '');
   const entries = strippedMd.split(/^###\s+\[/m).slice(1).map((chunk) => {
     const full = '[' + chunk;
     const header = full.split('\n')[0].trim();
-    const nm = full.match(/\*\*下一棒點名\*\*[：:]\s*(.+)/);
-    const nextRaw = nm ? nm[1].replace(/`/g, '').trim() : '待指派';
+    const nm = full.match(/\*\*下一棒點名\*\*[：:][ \t]*([^\r\n]*)/);
+    const nextRaw = (nm && nm[1].replace(/`/g, '').trim()) || '待指派';
     const extract = (p) => {
-      const m = full.match(new RegExp(`-\\s*\\*\\*${p}[^*]*\\*\\*[：:]?([\\s\\S]*?)(?=\\n-\\s*\\*\\*[1-4]\\.|$)`));
-      return m ? m[1].split('\n').map((l) => l.replace(/^\s*-\s*/, '').trim()).filter((l) => l && !l.startsWith('---')) : [];
+      const m = full.match(
+        new RegExp(`-\\s*\\*\\*${p}[^*]*\\*\\*[：:]?([\\s\\S]*?)(?=\\n-\\s*\\*\\*[1-4]\\.|\\n#{1,6}\\s|\\n---+\\s*(?:\\n|$)|$)`)
+      );
+      return m
+        ? m[1]
+            .split('\n')
+            .map((l) => l.replace(/^\s*-\s*/, '').trim())
+            .filter((l) => l && !/^---+$/.test(l))
+        : [];
     };
     return {
       header,
@@ -1014,11 +1053,14 @@ function parseHandoffMarkdown(md) {
     };
   });
 
+  const resolvedBaton = normalizeAgentId(rawBaton) || (entries[0] && entries[0].nextSeatId) || '';
+  const resolvedLast = normalizeAgentId(rawLast) || (entries[0] && entries[0].signerSeatId) || '';
+
   return {
     projectName,
-    currentBatonRaw: rawBaton || 'ChatGPT',
-    currentBaton: normalizeAgentId(rawBaton) || (entries[0] && entries[0].nextSeatId) || 'ChatGPT',
-    lastSigner: normalizeAgentId(rawLast) || (entries[0] && entries[0].signerSeatId) || 'Antigravity',
+    currentBatonRaw: rawBaton || (entries[0] && entries[0].nextRaw) || '待指派',
+    currentBaton: resolvedBaton,
+    lastSigner: resolvedLast,
     globalStatus,
     updatedAt,
     entries
@@ -1028,13 +1070,13 @@ function parseHandoffMarkdown(md) {
 function applyHandoffToSimulation() {
   simAgents.forEach((ag) => {
     if (ag.isBoss) return;
-    if (ag.id === handoffState.currentBaton) {
+    if (handoffState.currentBaton && ag.id === handoffState.currentBaton) {
       ag.inPool = false;
       ag.targetX = ag.roster.desk.x;
       ag.targetZ = ag.roster.desk.z + 1.15;
       ag.currentZone = 'meeting';
       ag.speech = '🔥 接棒趕工中！';
-    } else if (ag.id === handoffState.lastSigner) {
+    } else if (handoffState.lastSigner && ag.id === handoffState.lastSigner) {
       ag.inPool = false;
       ag.targetX = WAYPOINTS.meetingW.x;
       ag.targetZ = WAYPOINTS.meetingW.z;
@@ -1044,10 +1086,28 @@ function applyHandoffToSimulation() {
   });
 }
 
-let renderer, canvas, overlayEl;
+let renderer = null, canvas = null, overlayEl = null;
 let viewW = 800, viewH = 500;
+let rafId = null;
+let lastFrameTs = 0;
+let isPageVisible = true;
+const frameItemsBuffer = [];
 const pinDomMap = new Map();
 const deskSignDomMap = new Map();
+
+const STATIC_DESK_SIGNS = [
+  { id: 'sign-ceo', x: -10.2, y: 0.92, z: 3.18, isCeo: true, label: '執行長 FREEWIND', agentId: null },
+  { id: 'sign-pool-arch', x: -7.8, y: 2.95, z: -8.25, isArch: true, label: '泳池入口', agentId: null },
+  ...AI_ROSTER.map((r) => ({
+    id: `sign-${r.id}`,
+    x: r.desk.x - 1.05,
+    y: 1.86,
+    z: r.desk.z - 1.62,
+    name: r.name,
+    sub: r.title,
+    agentId: r.id
+  }))
+];
 
 const STATIC_ZONE_ORBS = [
   { id: 'orb-pool', icon: '🏊', x: -5.2, y: 2.35, z: -9.0, zone: 'pool', title: '101 高空無邊際泳池' },
@@ -1056,21 +1116,9 @@ const STATIC_ZONE_ORBS = [
 ];
 
 function syncOverlayPins() {
-  const deskSigns = [
-    { id: 'sign-ceo', x: -10.2, y: 0.92, z: 3.18, isCeo: true, label: '執行長 FREEWIND', agentId: null },
-    { id: 'sign-pool-arch', x: -7.8, y: 2.95, z: -8.25, isArch: true, label: '泳池入口', agentId: null },
-    ...AI_ROSTER.map((r) => ({
-      id: `sign-${r.id}`,
-      x: r.desk.x - 1.05,
-      y: 1.86,
-      z: r.desk.z - 1.62,
-      name: r.name,
-      sub: r.title,
-      agentId: r.id
-    }))
-  ];
+  if (!renderer || !overlayEl) return;
 
-  deskSigns.forEach((ds) => {
+  STATIC_DESK_SIGNS.forEach((ds) => {
     let el = deskSignDomMap.get(ds.id);
     if (!el) {
       el = document.createElement('div');
@@ -1096,10 +1144,10 @@ function syncOverlayPins() {
 
     const proj = renderer.projectToScreen(ds.x, ds.y, ds.z);
     if (!proj || proj.sx < -60 || proj.sx > viewW + 60 || proj.sy < -60 || proj.sy > viewH + 60) {
-      el.style.display = 'none';
+      if (el.style.display !== 'none') el.style.display = 'none';
       return;
     }
-    el.style.display = 'block';
+    if (el.style.display !== 'block') el.style.display = 'block';
     const sc = Math.max(0.68, Math.min(1.06, 26 / proj.depth));
     el.style.transform = `translate(${proj.sx.toFixed(1)}px, ${proj.sy.toFixed(1)}px) translate(-50%, -100%) scale(${sc.toFixed(3)})`;
     el.style.zIndex = String(Math.max(1, Math.round(440 - proj.depth * 5)));
@@ -1122,25 +1170,25 @@ function syncOverlayPins() {
     }
     const proj = renderer.projectToScreen(orb.x, orb.y, orb.z);
     if (!proj || proj.sx < -50 || proj.sx > viewW + 50 || proj.sy < -50 || proj.sy > viewH + 50) {
-      el.style.display = 'none';
+      if (el.style.display !== 'none') el.style.display = 'none';
       return;
     }
-    el.style.display = 'flex';
+    if (el.style.display !== 'flex') el.style.display = 'flex';
     const sc = Math.max(0.74, Math.min(1.12, 27 / proj.depth));
     el.style.transform = `translate(${proj.sx.toFixed(1)}px, ${proj.sy.toFixed(1)}px) translate(-50%, -100%) scale(${sc.toFixed(3)})`;
     el.style.zIndex = String(Math.max(1, Math.round(470 - proj.depth * 5)));
   });
 
   simAgents.forEach((ag) => {
-    let el = pinDomMap.get(ag.id);
-    if (!el) {
-      el = document.createElement('div');
+    let entry = pinDomMap.get(ag.id);
+    if (!entry) {
+      const el = document.createElement('div');
       el.className = 'ai-pin-3d';
       el.title = `${ag.name}（${ag.title}）— 點擊跟隨`;
       el.innerHTML = `
         <div class="ai-speech-pill" style="display:none"></div>
         <div class="ai-pin-icon">
-          ${BRAND_SVGS[ag.id] || BRAND_SVGS.Antigravity}
+          ${getBrandSvg(ag.id, BRAND_SVGS.Antigravity)}
           <span class="ai-pin-status-dot"></span>
         </div>
       `;
@@ -1153,32 +1201,55 @@ function syncOverlayPins() {
         focusCameraOnPoint(ag.x, ag.z, 18.5);
       });
       overlayEl.appendChild(el);
-      pinDomMap.set(ag.id, el);
+      entry = {
+        el,
+        speechEl: el.querySelector('.ai-speech-pill'),
+        lastSpeech: null,
+        lastWorking: null,
+        lastHanded: null,
+        lastSelected: null
+      };
+      pinDomMap.set(ag.id, entry);
     }
 
+    const { el, speechEl } = entry;
     const proj = renderer.projectToScreen(ag.x, ag._headTopY || 2.0, ag.z);
     if (!proj || proj.sx < -80 || proj.sx > viewW + 80 || proj.sy < -80 || proj.sy > viewH + 80) {
-      el.style.display = 'none';
+      if (el.style.display !== 'none') el.style.display = 'none';
       return;
     }
 
-    el.style.display = 'flex';
+    if (el.style.display !== 'flex') el.style.display = 'flex';
     const clampScale = Math.max(0.75, Math.min(1.14, 28 / proj.depth));
     el.style.transform = `translate(${proj.sx.toFixed(1)}px, ${proj.sy.toFixed(1)}px) translate(-50%, -100%) scale(${clampScale.toFixed(3)})`;
     el.style.zIndex = String(Math.max(2, Math.round(520 - proj.depth * 5)));
 
     const isWorking = !ag.isBoss && handoffState.currentBaton === ag.id;
     const isHanded = !ag.isBoss && !isWorking && handoffState.lastSigner === ag.id;
-    el.classList.toggle('is-working', isWorking);
-    el.classList.toggle('is-handed', isHanded);
-    el.classList.toggle('is-selected', selectedAgentId === ag.id);
+    const isSelected = selectedAgentId === ag.id;
 
-    const speechEl = el.querySelector('.ai-speech-pill');
-    if (ag.speech) {
-      speechEl.style.display = 'block';
-      speechEl.textContent = ag.speech;
-    } else {
-      speechEl.style.display = 'none';
+    if (entry.lastWorking !== isWorking) {
+      el.classList.toggle('is-working', isWorking);
+      entry.lastWorking = isWorking;
+    }
+    if (entry.lastHanded !== isHanded) {
+      el.classList.toggle('is-handed', isHanded);
+      entry.lastHanded = isHanded;
+    }
+    if (entry.lastSelected !== isSelected) {
+      el.classList.toggle('is-selected', isSelected);
+      entry.lastSelected = isSelected;
+    }
+
+    const nextSpeech = ag.speech || '';
+    if (entry.lastSpeech !== nextSpeech) {
+      if (nextSpeech) {
+        speechEl.style.display = 'block';
+        speechEl.textContent = nextSpeech;
+      } else {
+        speechEl.style.display = 'none';
+      }
+      entry.lastSpeech = nextSpeech;
     }
   });
 }
@@ -1187,15 +1258,38 @@ function syncOverlayPins() {
    Main 60fps WebGL Render Loop & Interactive Camera Controls
    ========================================================================== */
 
+function startRenderLoop() {
+  if (!renderer || !isPageVisible || rafId !== null) return;
+  lastFrameTs = 0;
+  rafId = requestAnimationFrame(tickFrame);
+}
+
+function stopRenderLoop() {
+  if (rafId !== null) {
+    cancelAnimationFrame(rafId);
+    rafId = null;
+  }
+  lastFrameTs = 0;
+}
+
 function tickFrame(ts) {
+  rafId = null;
+  if (!renderer || !isPageVisible) return;
+
+  const dtSec = lastFrameTs ? Math.min(0.05, Math.max(0.001, (ts - lastFrameTs) * 0.001)) : 1 / 60;
+  lastFrameTs = ts;
+  const dtScale = dtSec * 60;
   const nowSec = ts * 0.001;
 
-  cam.yaw += (camTarget.yaw - cam.yaw) * 0.13;
-  cam.pitch += (camTarget.pitch - cam.pitch) * 0.13;
-  cam.dist += (camTarget.dist - cam.dist) * 0.14;
-  cam.tx += (camTarget.tx - cam.tx) * 0.14;
-  cam.ty += (camTarget.ty - cam.ty) * 0.14;
-  cam.tz += (camTarget.tz - cam.tz) * 0.14;
+  const camAlpha = 1 - Math.pow(1 - 0.13, dtScale);
+  const distAlpha = 1 - Math.pow(1 - 0.14, dtScale);
+
+  cam.yaw += (camTarget.yaw - cam.yaw) * camAlpha;
+  cam.pitch += (camTarget.pitch - cam.pitch) * camAlpha;
+  cam.dist += (camTarget.dist - cam.dist) * distAlpha;
+  cam.tx += (camTarget.tx - cam.tx) * distAlpha;
+  cam.ty += (camTarget.ty - cam.ty) * distAlpha;
+  cam.tz += (camTarget.tz - cam.tz) * distAlpha;
 
   const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
   const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
@@ -1209,16 +1303,21 @@ function tickFrame(ts) {
     target: [cam.tx, cam.ty, cam.tz]
   };
 
-  const dynamicItems = buildDynamicItems(nowSec);
-  const allItems = staticWorldItems.concat(dynamicItems);
+  const dynamicItems = buildDynamicItems(nowSec, dtScale);
+  frameItemsBuffer.length = 0;
+  for (let i = 0; i < staticWorldItems.length; i++) frameItemsBuffer.push(staticWorldItems[i]);
+  for (let i = 0; i < dynamicItems.length; i++) frameItemsBuffer.push(dynamicItems[i]);
 
-  renderer.render(allItems, camera, ENVIRONMENTS[timeMode] || ENVIRONMENTS.day, nowSec);
+  renderer.render(frameItemsBuffer, camera, ENVIRONMENTS[timeMode] || ENVIRONMENTS.day, nowSec);
   syncOverlayPins();
 
-  requestAnimationFrame(tickFrame);
+  if (isPageVisible) {
+    rafId = requestAnimationFrame(tickFrame);
+  }
 }
 
 function handleResize() {
+  if (!renderer) return;
   const rect = document.getElementById('viewport-stage').getBoundingClientRect();
   viewW = Math.max(300, rect.width);
   viewH = Math.max(300, rect.height);
@@ -1400,7 +1499,7 @@ function renderBottomSheet() {
     card.innerHTML = `
       <div class="agent-card-top">
         <div class="agent-id-group">
-          <div class="agent-badge-mini">${BRAND_SVGS[r.id] || ''}</div>
+          <div class="agent-badge-mini">${getBrandSvg(r.id)}</div>
           <div>
             <div class="agent-card-name">${r.name}</div>
             <div class="agent-card-role">${r.title} · ${r.ioMode}</div>
@@ -1463,11 +1562,17 @@ function renderBottomSheet() {
   });
 }
 
+let toastTimer = null;
 function showToast(text) {
   const el = document.getElementById('toast-msg');
+  if (!el) return;
   el.textContent = text;
   el.classList.add('is-shown');
-  setTimeout(() => el.classList.remove('is-shown'), 2300);
+  if (toastTimer !== null) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.classList.remove('is-shown');
+    toastTimer = null;
+  }, 2300);
 }
 
 async function copyToClipboard(text, label) {
@@ -1485,7 +1590,7 @@ async function copyToClipboard(text, label) {
   }
 }
 
-async function syncFromGitHub(preferRemote = false) {
+async function syncFromGitHub(preferRemote = false, options = {}) {
   const qs = `?t=${Date.now()}`;
   const urls = preferRemote
     ? [RAW_HANDOFF_URL + qs, './HANDOFF.md' + qs]
@@ -1498,7 +1603,9 @@ async function syncFromGitHub(preferRemote = false) {
         const txt = await res.text();
         if (txt.includes('CURRENT_STATUS')) {
           handoffState = parseHandoffMarkdown(txt);
-          selectedAgentId = handoffState.currentBaton || 'ChatGPT';
+          if (!options.keepSelection && handoffState.currentBaton) {
+            selectedAgentId = handoffState.currentBaton;
+          }
           applyHandoffToSimulation();
           renderBottomSheet();
           return true;
@@ -1509,13 +1616,31 @@ async function syncFromGitHub(preferRemote = false) {
     }
   }
   handoffState = parseHandoffMarkdown(FALLBACK_HANDOFF_MD);
+  if (!options.keepSelection && handoffState.currentBaton) {
+    selectedAgentId = handoffState.currentBaton;
+  }
   applyHandoffToSimulation();
   renderBottomSheet();
   return false;
 }
 
 function buildGeneratedMarkdown() {
-  const nextNum = String(handoffState.entries.length + 1).padStart(3, '0');
+  const unverifiedEl = document.getElementById('f-c3');
+  const unverifiedLines = unverifiedEl.value
+    .split('\n')
+    .map((l) => l.replace(/^-\s*/, '').trim())
+    .filter(Boolean);
+  const invalidUnverified =
+    unverifiedLines.length === 0 ||
+    unverifiedLines.every((l) => /^(無|暫無|none|n\/a)$/i.test(l));
+
+  if (invalidUnverified) {
+    showToast('⚠️ 依交接鐵律 #2：「3. 我沒驗證的地方」為必填且不可填無');
+    unverifiedEl.focus();
+    return null;
+  }
+
+  const nextNum = String(getNextHandoffNumber(handoffState.entries)).padStart(3, '0');
   const now = new Date();
   const pad = (n) => String(n).padStart(2, '0');
   const ts = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
@@ -1537,124 +1662,173 @@ ${bullets('f-c1', '已完成本棒次交辦事項')}
 - **2. 還在猜（尚未證實的假設，下一棒請勿直接當成事實）**：
 ${bullets('f-c2', '暫無未驗證假設')}
 - **3. 我沒驗證的地方（未測試的邊界情境，請品質長／下一棒重點檢查）**：
-${bullets('f-c3', '尚未進行極端邊界壓力測試')}
+${unverifiedLines.map((l) => `  - ${l}`).join('\n')}
 - **4. 需要老闆拍板（需人類裁決的選項；若無請填「暫無」）**：
 ${bullets('f-c4', '暫無')}`;
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  canvas = document.getElementById('office-3d-canvas');
-  overlayEl = document.getElementById('overlay-3d-layer');
-  renderer = new DioramaRenderer(canvas);
+function showWebGLFallback(stageEl, reason) {
+  const box = document.createElement('div');
+  box.className = 'webgl-fallback-banner';
+  box.innerHTML = `
+    <strong>🏙️ 3D 露台檢視模式暫時無法啟動</strong>
+    <span>${escapeHtml(reason || '目前瀏覽器或裝置未啟用 WebGL')}</span>
+    <span style="font-size:0.82rem;opacity:0.85;">下方交接本同步、派工指令與 5 格交接產生器皆可正常使用。</span>
+  `;
+  stageEl.appendChild(box);
+}
 
-  buildStaticWorld();
-  handleResize();
-  window.addEventListener('resize', handleResize);
-  bindViewportControls();
+if (typeof document !== 'undefined') {
+  document.addEventListener('DOMContentLoaded', () => {
+    const stageEl = document.getElementById('viewport-stage');
+    canvas = document.getElementById('office-3d-canvas');
+    overlayEl = document.getElementById('overlay-3d-layer');
 
-  document.querySelectorAll('.hud-time-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      timeMode = btn.dataset.timeVal;
-      document.documentElement.setAttribute('data-time', timeMode);
-      document.querySelectorAll('.hud-time-btn').forEach((b) =>
-        b.classList.toggle('is-active', b.dataset.timeVal === timeMode)
-      );
+    try {
+      if (!DioramaRenderer) throw new Error('WebGL 引擎腳本未載入');
+      renderer = new DioramaRenderer(canvas);
+      buildStaticWorld();
+      handleResize();
+      window.addEventListener('resize', handleResize);
+      bindViewportControls();
+    } catch (err) {
+      console.error('3D 場景初始化失敗，切換為純看板模式：', err);
+      renderer = null;
+      showWebGLFallback(stageEl, err && err.message);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      isPageVisible = !document.hidden;
+      if (isPageVisible) startRenderLoop();
+      else stopRenderLoop();
     });
-  });
 
-  document.getElementById('btn-vista-101').addEventListener('click', () => {
-    camTarget.tx = -6.0;
-    camTarget.tz = -7.5;
-    camTarget.yaw = 0.38;
-    camTarget.pitch = 0.28;
-    camTarget.dist = 33;
-  });
-
-  document.getElementById('btn-vista-xinyi').addEventListener('click', () => {
-    camTarget.tx = 3.5;
-    camTarget.tz = 1.5;
-    camTarget.yaw = -2.25;
-    camTarget.pitch = 0.33;
-    camTarget.dist = 34;
-  });
-
-  const panBtn = document.getElementById('btn-toggle-pan');
-  panBtn.addEventListener('click', () => {
-    singleFingerPanMode = !singleFingerPanMode;
-    panBtn.classList.toggle('is-active-mode', singleFingerPanMode);
-    panBtn.textContent = singleFingerPanMode ? '✢ 平移中' : '✢ 平移模式';
-    document.getElementById('hud-gesture-hint').textContent = singleFingerPanMode
-      ? '平移模式：單指拖曳可自由移動辦公室位置（再點一次切回旋轉）'
-      : '單指拖曳旋轉・雙指（或切換平移）移動畫面・點選 AI 圖標跟隨視角';
-  });
-
-  document.getElementById('btn-cam-reset').addEventListener('click', () => {
-    camTarget.yaw = 0.54;
-    camTarget.pitch = 0.58;
-    camTarget.dist = 29.5;
-    camTarget.tx = 0;
-    camTarget.tz = 0.6;
-  });
-  document.getElementById('btn-cam-zoomout').addEventListener('click', () => {
-    camTarget.dist = Math.min(50, camTarget.dist + 5);
-  });
-  document.getElementById('btn-cam-zoomin').addEventListener('click', () => {
-    camTarget.dist = Math.max(11, camTarget.dist - 5);
-  });
-
-  const tabZones = document.getElementById('tab-btn-zones');
-  const tabDiscuss = document.getElementById('tab-btn-discuss');
-  const panelZones = document.getElementById('panel-zones');
-  const panelDiscuss = document.getElementById('panel-discuss');
-
-  tabZones.addEventListener('click', () => {
-    tabZones.classList.add('is-active');
-    tabDiscuss.classList.remove('is-active');
-    panelZones.classList.remove('is-hidden');
-    panelDiscuss.classList.remove('is-visible');
-  });
-
-  tabDiscuss.addEventListener('click', () => {
-    tabDiscuss.classList.add('is-active');
-    tabZones.classList.remove('is-active');
-    panelZones.classList.add('is-hidden');
-    panelDiscuss.classList.add('is-visible');
-  });
-
-  document.querySelectorAll('.zone-sq-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeZoneFilter = btn.dataset.zone;
-      document.querySelectorAll('.zone-sq-btn').forEach((b) =>
-        b.classList.toggle('is-active', b.dataset.zone === activeZoneFilter)
-      );
-
-      if (activeZoneFilter === 'all') focusCameraOnPoint(0, 0.6, 29.5, 0.58);
-      else if (activeZoneFilter === 'ceo') focusCameraOnPoint(-10.0, 3.2, 19.5, 0.52);
-      else if (activeZoneFilter === 'meeting') focusCameraOnPoint(0, -3.4, 18.5, 0.54);
-      else if (activeZoneFilter === 'cafe') focusCameraOnPoint(8.8, -4.0, 17.5, 0.48);
-      else if (activeZoneFilter === 'pool') focusCameraOnPoint(-1.5, -11.1, 19.5, 0.44);
-
-      renderBottomSheet();
+    window.addEventListener('beforeunload', () => {
+      stopRenderLoop();
+      if (renderer && typeof renderer.dispose === 'function') {
+        renderer.dispose();
+      }
     });
-  });
 
-  const syncBtn = document.getElementById('btn-sync-gh');
-  if (syncBtn) {
-    syncBtn.addEventListener('click', async () => {
-      const ok = await syncFromGitHub(true);
-      showToast(ok ? '✓ 已與 GitHub 最新 HANDOFF.md 同步' : '已使用本機快取交接本');
+    document.querySelectorAll('.hud-time-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        timeMode = btn.dataset.timeVal;
+        document.documentElement.setAttribute('data-time', timeMode);
+        document.querySelectorAll('.hud-time-btn').forEach((b) =>
+          b.classList.toggle('is-active', b.dataset.timeVal === timeMode)
+        );
+      });
     });
-  }
 
-  const modal = document.getElementById('composer-modal');
-  document.getElementById('btn-open-composer').addEventListener('click', () => modal.classList.add('is-open'));
-  document.getElementById('btn-close-modal').addEventListener('click', () => modal.classList.remove('is-open'));
-  modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('is-open'); });
+    document.getElementById('btn-vista-101').addEventListener('click', () => {
+      camTarget.tx = -6.0;
+      camTarget.tz = -7.5;
+      camTarget.yaw = 0.38;
+      camTarget.pitch = 0.28;
+      camTarget.dist = 33;
+    });
 
-  document.getElementById('btn-copy-md').addEventListener('click', () => {
-    copyToClipboard(buildGeneratedMarkdown(), '標準 5 格交接 Markdown');
+    document.getElementById('btn-vista-xinyi').addEventListener('click', () => {
+      camTarget.tx = 3.5;
+      camTarget.tz = 1.5;
+      camTarget.yaw = -2.25;
+      camTarget.pitch = 0.33;
+      camTarget.dist = 34;
+    });
+
+    const panBtn = document.getElementById('btn-toggle-pan');
+    panBtn.addEventListener('click', () => {
+      singleFingerPanMode = !singleFingerPanMode;
+      panBtn.classList.toggle('is-active-mode', singleFingerPanMode);
+      panBtn.textContent = singleFingerPanMode ? '✢ 平移中' : '✢ 平移模式';
+      document.getElementById('hud-gesture-hint').textContent = singleFingerPanMode
+        ? '平移模式：單指拖曳可自由移動辦公室位置（再點一次切回旋轉）'
+        : '單指拖曳旋轉・雙指（或切換平移）移動畫面・點選 AI 圖標跟隨視角';
+    });
+
+    document.getElementById('btn-cam-reset').addEventListener('click', () => {
+      camTarget.yaw = 0.54;
+      camTarget.pitch = 0.58;
+      camTarget.dist = 29.5;
+      camTarget.tx = 0;
+      camTarget.tz = 0.6;
+    });
+    document.getElementById('btn-cam-zoomout').addEventListener('click', () => {
+      camTarget.dist = Math.min(50, camTarget.dist + 5);
+    });
+    document.getElementById('btn-cam-zoomin').addEventListener('click', () => {
+      camTarget.dist = Math.max(11, camTarget.dist - 5);
+    });
+
+    const tabZones = document.getElementById('tab-btn-zones');
+    const tabDiscuss = document.getElementById('tab-btn-discuss');
+    const panelZones = document.getElementById('panel-zones');
+    const panelDiscuss = document.getElementById('panel-discuss');
+
+    tabZones.addEventListener('click', () => {
+      tabZones.classList.add('is-active');
+      tabZones.setAttribute('aria-selected', 'true');
+      tabDiscuss.classList.remove('is-active');
+      tabDiscuss.setAttribute('aria-selected', 'false');
+      panelZones.classList.remove('is-hidden');
+      panelDiscuss.classList.remove('is-visible');
+    });
+
+    tabDiscuss.addEventListener('click', () => {
+      tabDiscuss.classList.add('is-active');
+      tabDiscuss.setAttribute('aria-selected', 'true');
+      tabZones.classList.remove('is-active');
+      tabZones.setAttribute('aria-selected', 'false');
+      panelZones.classList.add('is-hidden');
+      panelDiscuss.classList.add('is-visible');
+    });
+
+    document.querySelectorAll('.zone-sq-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeZoneFilter = btn.dataset.zone;
+        document.querySelectorAll('.zone-sq-btn').forEach((b) =>
+          b.classList.toggle('is-active', b.dataset.zone === activeZoneFilter)
+        );
+
+        if (activeZoneFilter === 'all') focusCameraOnPoint(0, 0.6, 29.5, 0.58);
+        else if (activeZoneFilter === 'ceo') focusCameraOnPoint(-10.0, 3.2, 19.5, 0.52);
+        else if (activeZoneFilter === 'meeting') focusCameraOnPoint(0, -3.4, 18.5, 0.54);
+        else if (activeZoneFilter === 'cafe') focusCameraOnPoint(8.8, -4.0, 17.5, 0.48);
+        else if (activeZoneFilter === 'pool') focusCameraOnPoint(-1.5, -11.1, 19.5, 0.44);
+
+        renderBottomSheet();
+      });
+    });
+
+    const syncBtn = document.getElementById('btn-sync-gh');
+    if (syncBtn) {
+      syncBtn.addEventListener('click', async () => {
+        const ok = await syncFromGitHub(true, { keepSelection: true });
+        showToast(ok ? '✓ 已與 GitHub 最新 HANDOFF.md 同步' : '已使用本機快取交接本');
+      });
+    }
+
+    const modal = document.getElementById('composer-modal');
+    document.getElementById('btn-open-composer').addEventListener('click', () => modal.classList.add('is-open'));
+    document.getElementById('btn-close-modal').addEventListener('click', () => modal.classList.remove('is-open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('is-open'); });
+
+    document.getElementById('btn-copy-md').addEventListener('click', () => {
+      const md = buildGeneratedMarkdown();
+      if (md) copyToClipboard(md, '標準 5 格交接 Markdown');
+    });
+
+    syncFromGitHub(false);
+    startRenderLoop();
   });
+}
 
-  syncFromGitHub(false);
-  requestAnimationFrame(tickFrame);
-});
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    AI_ROSTER,
+    normalizeAgentId,
+    parseHandoffMarkdown,
+    getNextHandoffNumber,
+    getBrandSvg
+  };
+}

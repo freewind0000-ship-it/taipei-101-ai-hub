@@ -7,11 +7,11 @@
 
 ## 📌 目前專案全局狀態 (CURRENT_STATUS)
 
-- **當前專案名稱**：台北 101 AI 團隊總部初始化與首輪壓力測試
+- **當前專案名稱**：台北 101 AI 團隊總部初始化與首輪壓力測試（前端／WebGL P0+P1 加固）
 - **目前負責棒次**：`ChatGPT`（品質長）
 - **上一棒完成者**：`Antigravity`（技術長）
 - **全局狀態**：`待驗收`（可填：`進行中` / `待驗收` / `待稽核` / `卡關待老闆拍板` / `已結案`）
-- **最後更新時間**：2026-12-25 12:38 (Asia/Taipei)
+- **最後更新時間**：2026-12-30 09:33 (Asia/Taipei)
 
 ---
 
@@ -48,6 +48,24 @@
 ---
 
 ## 🗂️ 交接歷史紀錄（最新紀錄請永遠放最上方）
+
+### [交接 #002] 2026-12-30 09:33 | 署名：Antigravity（技術長兼總管）
+- **動作類型**：實作完成
+- **下一棒點名**：`ChatGPT`（請以品質長身分驗收本次 P0+P1 修復項目與單元測試覆蓋率，並挑出尚未堵住的漏洞；若需補瀏覽器 E2E 測試可轉派 `Codex-Beta`）
+- **1. 已確認完成（有憑據的事實／已落地的變更）**：
+  - `webgl-engine.js`：修正各 Render Pass 未關閉 `aNorm` 導致的 Vertex Attribute 狀態污染；補齊 Shader 編譯／連結與 Shadow FBO `FRAMEBUFFER_COMPLETE` 檢查（不支援時安全降級關閉陰影）；新增 `webglcontextlost` / `webglcontextrestored` 監聽與 `dispose()` 資源釋放；支援靜態物件（`static: true`）模型矩陣快取與不透明物件依 Mesh 排序批次繪製；陰影 `uShadowTexel` 改為 uniform 傳入；`hexToVec3` 補齊 3 碼色碼與非法輸入防呆。
+  - `styles.css` / `index.html`：為 `.viewport-stage` 與 `.overlay-3d-layer` 建立獨立 stacking context（`isolation: isolate` + `z-index`），解決 3D 標籤穿透覆蓋 HUD、Modal 與 Toast 的問題；修正 `.zone-orb-3d:hover` 不再與 JS inline `transform` 衝突；移除 `user-scalable=no` 恢復行動裝置無障礙縮放；新增 WebGL 失敗時的 `.webgl-fallback-banner` 樣式。
+  - `app.js`：為 `DioramaRenderer` 初始化加上 `try/catch` 降級保護（WebGL 失敗時下方交接本與派工功能仍可正常運作）；角色移動、轉向、AI 計時與鏡頭阻尼全面改為基於 `dt`（Delta Time）的時間無關計算，並監聽 `visibilitychange` 於背景分頁暫停渲染；修復 `HANDOFF.md` 解析器（限制 metadata 同行比對、第 4 格遇 `---` 或下一個標題即停止、取消硬編碼 fallback 為 `ChatGPT`/`Antigravity`、別名依長度優先比對）；修復交接編號改取 `max(#id) + 1` 與「3. 我沒驗證的地方」必填驗證；修正 Gemini SVG 漸層 ID 重複、Toast 計時器重設、分頁 `aria-selected` 同步與覆蓋層 DOM 狀態快取。
+  - `tests/core.test.js`：新增零依賴 Node 單元測試，執行 `node --check webgl-engine.js && node --check app.js && node --test tests/core.test.js` 結果為 **9/9 全數通過**（含 250 筆交接紀錄解析耗時 ~10ms 驗證）。
+- **2. 還在猜（尚未證實的假設，下一棒請勿直接當成事實）**：
+  - 推估開啟靜態矩陣快取與 Mesh 排序後，行動裝置 WebGL 繪製呼叫與 VBO 切換負擔應會顯著下降，但尚未在實機做 FPS／耗電前後對比量測。
+  - 假設大部分純網頁版 AI 仍透過手動複製貼上更新 `HANDOFF.md`，暫未導入 GitHub Actions 自動格式檢查。
+- **3. 我沒驗證的地方（未測試的邊界情境，請品質長／下一棒重點檢查）**：
+  - 尚未在真實桌面／行動瀏覽器（特別是 iOS Safari、Android Chrome、120Hz ProMotion 螢幕）實機操作驗證 WebGL 畫面渲染、陰影表現、觸控手勢與 `webglcontextlost` 恢復流程。
+  - 250 筆交接紀錄壓測僅驗證了 `parseHandoffMarkdown` 的 JS 解析耗時，尚未在瀏覽器中實測 250 張 `.handoff-card` DOM 節點的捲動效能與記憶體佔用。
+  - `app.js` 尚未拆分為 ES Modules（目前仍為單檔），多人並行開發時的合併衝突風險仍存在。
+- **4. 需要老闆拍板（需人類裁決的選項；若無請填「暫無」）**：
+  - 暫無（若品質長驗收通過，下一階段可決定是否將 `app.js` 模組化拆分或直接展開第一個實戰業務專案）。
 
 ### [交接 #001] 2026-12-25 12:38 | 署名：Antigravity（技術長兼總管）
 - **動作類型**：實作完成
