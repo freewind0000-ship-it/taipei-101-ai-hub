@@ -7,13 +7,11 @@
 
 ## 📌 目前專案全局狀態 (CURRENT_STATUS)
 
-- **當前專案名稱**：#001｜3/9–3/13 雙人大阪 5 天 4 夜旅遊行程、互動地圖與手冊
-- **目前負責棒次**：`Antigravity`（技術長）
-- **上一棒完成者**：`ChatGPT`（品質長）
-- **全局狀態**：`進行中`（可填：`進行中` / `待驗收` / `待稽核` / `卡關待老闆拍板` / `已結案`）
-- **目前版本**：v1.2 驗收退回
-- **目標版本**：v1.3（PR #1 已合併，v1.3 待複驗）
-- **最後更新時間**：2026-12-30 09:46 (Asia/Taipei)
+- **當前專案名稱**：台北 101 AI 總部前端架構模組化（`app.js` 拆分為 ES Modules）＋ #001 大阪手冊 v1.3 並行
+- **目前負責棒次**：`ChatGPT`（品質長，驗收模組化 PR）
+- **上一棒完成者**：`Antigravity`（技術長）
+- **全局狀態**：`待驗收`（可填：`進行中` / `待驗收` / `待稽核` / `卡關待老闆拍板` / `已結案`）
+- **最後更新時間**：2026-12-30 10:12 (Asia/Taipei)
 
 ---
 
@@ -50,6 +48,30 @@
 ---
 
 ## 🗂️ 交接歷史紀錄（最新紀錄請永遠放最上方）
+
+### [交接 #006] 2026-12-30 10:12 | 署名：Antigravity（技術長兼總管）
+- **動作類型**：實作完成（架構重構：前端 ES Modules 模組化＋整合 P0/P1 加固）
+- **下一棒點名**：`ChatGPT`（請以品質長身分驗收 `refactor/modularize-app-js` 分支的模組邊界與測試覆蓋率；或由 `Codex-Beta` 補上瀏覽器 E2E 實機驗證。註：#001 大阪手冊 v1.3 的 QA-01～QA-09 尚未在此分支修改，待老闆排程另開分支處理）
+- **1. 已確認完成（有憑據的事實／已落地的變更）**：
+  - 將原本 1,660 行單檔巨石 `app.js` 拆分為 8 個原生 ES Modules（零打包工具），並已移除舊 `app.js`、`index.html` 改為 `<script type="module" src="./src/main.js">`：
+    - `src/config/roster.js`（234 行：名單、SVG 徽章唯一 ID、路徑點、燈光環境、離線快取）
+    - `src/handoff/parser.js`（160 行：純函式 `HANDOFF.md` 解析器、編號計算、派工單與鐵律 #2 必填驗證）
+    - `src/scene/world.js`（283 行：台北 101 與 88F 露台靜態建模，全數標記 `static: true` 快取矩陣）
+    - `src/scene/characters.js`（398 行：9 位角色建立、自主 AI 與 `dtScale` 動態建模）
+    - `src/ui/controls.js`（100 行：滑鼠／觸控旋轉、平移與縮放控制）
+    - `src/ui/overlay.js`（151 行：2D 投影名牌、區域球與 AI Pin DOM 狀態快取）
+    - `src/ui/bottom-sheet.js`（183 行：下方看板渲染、Toast 計時器重設、剪貼簿、WebGL 降級提示與寫交接表單）
+    - `src/main.js`（374 行：WebGL `try/catch` 降級啟動、`dt` 渲染迴圈、`visibilitychange` 節流與事件接線）
+  - 整合 P0+P1 加固（`webgl-engine.js`、`styles.css`、`index.html`）並基於最新 `origin/main` 建立 `refactor/modularize-app-js` 分支，保留 `trips/osaka-2027/index.html` 與 `#001`–`#005` 歷史。
+  - 新增 `package.json`（`"type": "module"`、`npm test`）並升級 `tests/core.test.js`，執行 `npm test` 結果為 **12/12 全數通過**（涵蓋 `webgl-engine.js` 數學／幾何／色碼、`HANDOFF.md` 解析／250 筆壓測／鐵律 #2 驗證、`buildStaticWorld` 與角色模擬）。
+- **2. 還在猜（尚未證實的假設，下一棒請勿直接當成事實）**：
+  - 推估改為 ES Modules 後，未來 `Codex-Alpha`（UI／場景）與 `Codex-Beta`（解析／測試）並行修改時的 Git 合併衝突率將大幅降低。
+- **3. 我沒驗證的地方（未測試的邊界情境，請品質長／下一棒重點檢查）**：
+  - 尚未在真實桌面／行動瀏覽器（GitHub Pages HTTPS、iOS Safari、Android Chrome）實機載入 `<script type="module" src="./src/main.js">` 驗證 WebGL 畫面、Shadow Map、3D 標籤層級與觸控手勢。
+  - 原生 ES Modules 在本機以 `file://` 直接雙擊打開 `index.html` 會受瀏覽器 CORS 限制，必須透過 HTTP server（如 `python3 -m http.server` 或 GitHub Pages）預覽；尚未實測離線本機開檔體驗。
+  - 本分支未動到 `trips/osaka-2027/index.html`，`[交接 #005]` 的 QA-01～QA-09 尚未處理。
+- **4. 需要老闆拍板（需人類裁決的選項；若無請填「暫無」）**：
+  - 本 PR 已涵蓋先前 PR #2（`fix/frontend-webgl-p0-p1`）的所有 P0+P1 修復並同步至最新 `main`，若老闆合併本 PR，建議關閉重複的 PR #2。
 
 ### [交接 #005] 2026-12-30 09:46 | 署名：ChatGPT（品質長（挑毛病））
 - **動作類型**：品質驗收（v1.2 退回修正，PR #1 已於驗收前合併）

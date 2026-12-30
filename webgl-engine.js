@@ -545,15 +545,18 @@
     }
 
     uniform sampler2D uShadowMap;
+    uniform float uShadowTexel;
+    uniform float uShadowEnabled;
 
     float sampleShadow(vec4 sc, float ndotl) {
+      if (uShadowEnabled < 0.5) return 1.0;
       vec3 proj = sc.xyz / sc.w;
       proj = proj * 0.5 + 0.5;
       if (proj.x < 0.02 || proj.x > 0.98 || proj.y < 0.02 || proj.y > 0.98 || proj.z > 0.995) {
         return 1.0;
       }
       float bias = max(0.0022 * (1.0 - ndotl), 0.0012);
-      float texel = 1.0 / 1024.0;
+      float texel = uShadowTexel;
       float lit = 0.0;
       for (int x = -1; x <= 1; x++) {
         for (int y = -1; y <= 1; y++) {
@@ -645,7 +648,7 @@
      WebGL Renderer Class
      ------------------------------------------------------------------------ */
   class DioramaRenderer {
-    constructor(canvas) {
+    constructor(canvas, options = {}) {
       this.canvas = canvas;
       const gl = canvas.getContext('webgl', {
         antialias: true,
@@ -657,6 +660,9 @@
       this.gl = gl;
       if (!gl) throw new Error('WebGL unavailable');
 
+      this.shadowSize = options.shadowSize || 1024;
+      this.shadowSupported = false;
+      this.contextLost = false;
       this.meshes = {};
       this.width = 800;
       this.height = 500;
@@ -669,10 +675,33 @@
       this.matLightView = Mat4.create();
       this.matLightVP = Mat4.create();
       this.tmpModel = Mat4.create();
+      this._opaqueItems = [];
+      this._transItems = [];
 
+      this._onContextLost = (e) => {
+        e.preventDefault();
+        this.contextLost = true;
+      };
+      this._onContextRestored = () => {
+        this.contextLost = false;
+        this.meshes = {};
+        try {
+          this._initResources();
+        } catch (err) {
+          console.error('WebGL context restore failed:', err);
+          this.contextLost = true;
+        }
+      };
+      this.canvas.addEventListener('webglcontextlost', this._onContextLost, false);
+      this.canvas.addEventListener('webglcontextrestored', this._onContextRestored, false);
+
+      this._initResources();
+    }
+
+    _initResources() {
       this._initShaders();
       this._initSkyQuad();
-      this._initShadowFBO(1024);
+      this._initShadowFBO(this.shadowSize);
       this._initCoreMeshes();
     }
 
@@ -682,17 +711,28 @@
       gl.shaderSource(s, src);
       gl.compileShader(s);
       if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-        console.error(gl.getShaderInfoLog(s));
+        const log = gl.getShaderInfoLog(s) || 'Unknown shader compile error';
+        gl.deleteShader(s);
+        throw new Error(`Shader compile failed: ${log}`);
       }
       return s;
     }
 
     _link(vsSrc, fsSrc) {
       const gl = this.gl;
+      const vs = this._compile(gl.VERTEX_SHADER, vsSrc);
+      const fs = this._compile(gl.FRAGMENT_SHADER, fsSrc);
       const p = gl.createProgram();
-      gl.attachShader(p, this._compile(gl.VERTEX_SHADER, vsSrc));
-      gl.attachShader(p, this._compile(gl.FRAGMENT_SHADER, fsSrc));
+      gl.attachShader(p, vs);
+      gl.attachShader(p, fs);
       gl.linkProgram(p);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+        const log = gl.getProgramInfoLog(p) || 'Unknown program link error';
+        gl.deleteProgram(p);
+        throw new Error(`Shader link failed: ${log}`);
+      }
       return p;
     }
 
@@ -736,7 +776,9 @@
         uRoughness: u('uRoughness'),
         uEmissive: u('uEmissive'),
         uMatType: u('uMatType'),
-        uShadowMap: u('uShadowMap')
+        uShadowMap: u('uShadowMap'),
+        uShadowTexel: u('uShadowTexel'),
+        uShadowEnabled: u('uShadowEnabled')
       };
     }
 
@@ -770,10 +812,27 @@
       gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
       gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, rb);
+
+      const status = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.bindRenderbuffer(gl.RENDERBUFFER, null);
+
+      if (status !== gl.FRAMEBUFFER_COMPLETE) {
+        console.warn(`Shadow FBO incomplete (0x${status.toString(16)}); disabling shadows.`);
+        gl.deleteFramebuffer(fbo);
+        gl.deleteRenderbuffer(rb);
+        gl.deleteTexture(tex);
+        this.shadowTex = null;
+        this.shadowRB = null;
+        this.shadowFBO = null;
+        this.shadowSupported = false;
+        return;
+      }
 
       this.shadowTex = tex;
+      this.shadowRB = rb;
       this.shadowFBO = fbo;
+      this.shadowSupported = true;
     }
 
     registerMesh(name, geom) {
@@ -830,6 +889,7 @@
     }
 
     render(items, camera, env, timeSec) {
+      if (this.contextLost) return;
       const gl = this.gl;
       const aspect = this.width / Math.max(1, this.height);
 
@@ -844,22 +904,24 @@
       Mat4.lookAt(this.matLightView, lightEye, [0, 0, 0], [0, 1, 0]);
       Mat4.multiply(this.matLightVP, this.matLightProj, this.matLightView);
 
-      const opaqueItems = [];
-      const transItems = [];
+      const opaqueItems = this._opaqueItems;
+      const transItems = this._transItems;
+      opaqueItems.length = 0;
+      transItems.length = 0;
 
       for (let i = 0; i < items.length; i++) {
         const it = items[i];
-        if (!it.matrix) {
-          it.matrix = Mat4.create();
+        if (!it.matrix || !it.static) {
+          if (!it.matrix) it.matrix = Mat4.create();
+          Mat4.composeTRS(
+            it.matrix,
+            it.x || 0, it.y || 0, it.z || 0,
+            it.rx || 0, it.ry || 0, it.rz || 0,
+            it.sx !== undefined ? it.sx : 1,
+            it.sy !== undefined ? it.sy : 1,
+            it.sz !== undefined ? it.sz : 1
+          );
         }
-        Mat4.composeTRS(
-          it.matrix,
-          it.x || 0, it.y || 0, it.z || 0,
-          it.rx || 0, it.ry || 0, it.rz || 0,
-          it.sx !== undefined ? it.sx : 1,
-          it.sy !== undefined ? it.sy : 1,
-          it.sz !== undefined ? it.sz : 1
-        );
         if ((it.alpha !== undefined ? it.alpha : 1) < 0.99) {
           const dx = (it.x || 0) - camera.eye[0];
           const dy = (it.y || 0) - camera.eye[1];
@@ -871,36 +933,42 @@
         }
       }
 
+      // Sort opaque items by mesh name to minimize VBO/IBO rebinds across both passes
+      opaqueItems.sort((a, b) => (a.mesh < b.mesh ? -1 : a.mesh > b.mesh ? 1 : 0));
+
       // ------------------------------------------------------------------
       // PASS 1: Directional Soft Shadow Map Pass
       // ------------------------------------------------------------------
-      gl.bindFramebuffer(gl.FRAMEBUFFER, this.shadowFBO);
-      gl.viewport(0, 0, this.shadowSize, this.shadowSize);
-      gl.clearColor(1, 1, 1, 1);
-      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.enable(gl.DEPTH_TEST);
-      gl.depthMask(true);
-      gl.enable(gl.CULL_FACE);
-      gl.cullFace(gl.BACK);
+      if (this.shadowSupported && this.shadowFBO) {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, this.shadowFBO);
+        gl.viewport(0, 0, this.shadowSize, this.shadowSize);
+        gl.clearColor(1, 1, 1, 1);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.enable(gl.DEPTH_TEST);
+        gl.depthMask(true);
+        gl.enable(gl.CULL_FACE);
+        gl.cullFace(gl.BACK);
 
-      gl.useProgram(this.progShadow);
-      gl.uniformMatrix4fv(this.shadowLoc.uLightVP, false, this.matLightVP);
-      gl.enableVertexAttribArray(this.shadowLoc.aPos);
+        gl.useProgram(this.progShadow);
+        gl.uniformMatrix4fv(this.shadowLoc.uLightVP, false, this.matLightVP);
+        if (this.shadowLoc.aPos >= 0) gl.enableVertexAttribArray(this.shadowLoc.aPos);
 
-      let lastMesh = null;
-      for (let i = 0; i < opaqueItems.length; i++) {
-        const it = opaqueItems[i];
-        if (it.castShadow === false) continue;
-        const m = this.meshes[it.mesh];
-        if (!m) continue;
-        if (m !== lastMesh) {
-          gl.bindBuffer(gl.ARRAY_BUFFER, m.vbo);
-          gl.vertexAttribPointer(this.shadowLoc.aPos, 3, gl.FLOAT, false, 24, 0);
-          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ibo);
-          lastMesh = m;
+        let lastMesh = null;
+        for (let i = 0; i < opaqueItems.length; i++) {
+          const it = opaqueItems[i];
+          if (it.castShadow === false) continue;
+          const m = this.meshes[it.mesh];
+          if (!m) continue;
+          if (m !== lastMesh) {
+            gl.bindBuffer(gl.ARRAY_BUFFER, m.vbo);
+            gl.vertexAttribPointer(this.shadowLoc.aPos, 3, gl.FLOAT, false, 24, 0);
+            gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ibo);
+            lastMesh = m;
+          }
+          gl.uniformMatrix4fv(this.shadowLoc.uModel, false, it.matrix);
+          gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0);
         }
-        gl.uniformMatrix4fv(this.shadowLoc.uModel, false, it.matrix);
-        gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0);
+        if (this.shadowLoc.aPos >= 0) gl.disableVertexAttribArray(this.shadowLoc.aPos);
       }
 
       // ------------------------------------------------------------------
@@ -916,14 +984,17 @@
       gl.disable(gl.CULL_FACE);
       gl.useProgram(this.progSky);
       gl.bindBuffer(gl.ARRAY_BUFFER, this.skyVBO);
-      gl.enableVertexAttribArray(this.skyLoc.aPos);
-      gl.vertexAttribPointer(this.skyLoc.aPos, 2, gl.FLOAT, false, 0, 0);
+      if (this.skyLoc.aPos >= 0) {
+        gl.enableVertexAttribArray(this.skyLoc.aPos);
+        gl.vertexAttribPointer(this.skyLoc.aPos, 2, gl.FLOAT, false, 0, 0);
+      }
       gl.uniform3fv(this.skyLoc.uSkyTop, env.skyTop);
       gl.uniform3fv(this.skyLoc.uSkyMid, env.skyMid);
       gl.uniform3fv(this.skyLoc.uSkyBot, env.skyBot);
       gl.uniform1f(this.skyLoc.uNightFactor, env.nightFactor);
       gl.uniform1f(this.skyLoc.uTime, timeSec);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
+      if (this.skyLoc.aPos >= 0) gl.disableVertexAttribArray(this.skyLoc.aPos);
 
       // 2B. Opaque Smooth Meshes
       gl.enable(gl.DEPTH_TEST);
@@ -943,13 +1014,17 @@
       gl.uniform3fv(this.mainLoc.uFogColor, env.skyBot);
       gl.uniform1f(this.mainLoc.uTime, timeSec);
       gl.uniform1f(this.mainLoc.uNightFactor, env.nightFactor);
+      gl.uniform1f(this.mainLoc.uShadowTexel, 1.0 / this.shadowSize);
+      gl.uniform1f(this.mainLoc.uShadowEnabled, this.shadowSupported ? 1.0 : 0.0);
 
-      gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, this.shadowTex);
-      gl.uniform1i(this.mainLoc.uShadowMap, 0);
+      if (this.shadowSupported && this.shadowTex) {
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, this.shadowTex);
+        gl.uniform1i(this.mainLoc.uShadowMap, 0);
+      }
 
-      gl.enableVertexAttribArray(this.mainLoc.aPos);
-      gl.enableVertexAttribArray(this.mainLoc.aNorm);
+      if (this.mainLoc.aPos >= 0) gl.enableVertexAttribArray(this.mainLoc.aPos);
+      if (this.mainLoc.aNorm >= 0) gl.enableVertexAttribArray(this.mainLoc.aNorm);
 
       const drawBatch = (list) => {
         let prev = null;
@@ -987,18 +1062,51 @@
         gl.depthMask(true);
         gl.disable(gl.BLEND);
       }
+
+      if (this.mainLoc.aPos >= 0) gl.disableVertexAttribArray(this.mainLoc.aPos);
+      if (this.mainLoc.aNorm >= 0) gl.disableVertexAttribArray(this.mainLoc.aNorm);
+    }
+
+    dispose() {
+      const gl = this.gl;
+      this.canvas.removeEventListener('webglcontextlost', this._onContextLost, false);
+      this.canvas.removeEventListener('webglcontextrestored', this._onContextRestored, false);
+      Object.values(this.meshes).forEach((m) => {
+        gl.deleteBuffer(m.vbo);
+        gl.deleteBuffer(m.ibo);
+      });
+      this.meshes = {};
+      if (this.skyVBO) gl.deleteBuffer(this.skyVBO);
+      if (this.shadowTex) gl.deleteTexture(this.shadowTex);
+      if (this.shadowRB) gl.deleteRenderbuffer(this.shadowRB);
+      if (this.shadowFBO) gl.deleteFramebuffer(this.shadowFBO);
+      if (this.progSky) gl.deleteProgram(this.progSky);
+      if (this.progShadow) gl.deleteProgram(this.progShadow);
+      if (this.progMain) gl.deleteProgram(this.progMain);
     }
   }
 
   function hexToVec3(hex) {
-    const n = parseInt(hex.slice(1), 16);
+    if (typeof hex !== 'string') return [0.5, 0.5, 0.5];
+    let clean = hex.trim().replace(/^#/, '');
+    if (clean.length === 3) {
+      clean = clean[0] + clean[0] + clean[1] + clean[1] + clean[2] + clean[2];
+    }
+    if (!/^[0-9a-fA-F]{6}$/.test(clean)) return [0.5, 0.5, 0.5];
+    const n = parseInt(clean, 16);
     return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
   }
 
-  global.DioramaEngine = {
+  const api = {
     DioramaRenderer,
     Geometry,
     Mat4,
     hexToVec3
   };
-})(window);
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = api;
+  } else {
+    global.DioramaEngine = api;
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
